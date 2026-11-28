@@ -14,7 +14,7 @@ class GlobalSettingInfoSeeder extends Seeder
     public function run(): void
     {
         $setting_data = [
-            'app_name' => 'Nirvan',
+            'app_name' => 'SkillGro',
             'version' => '3.4.0',
             'logo' => 'uploads/website-images/logo.svg',
             'timezone' => 'Asia/Dhaka',

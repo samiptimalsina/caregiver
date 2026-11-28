@@ -44,11 +44,6 @@
         <!-- work-area-end -->
     @endif
 
-    @if ($sectionSetting?->testimonial_section)
-        <!-- testimonial-area -->
-        @include('frontend.home.university.sections.testimonial-area')
-        <!-- testimonial-area-end -->
-    @endif
 
     @if ($sectionSetting?->counter_section)
         <!-- fact-area -->

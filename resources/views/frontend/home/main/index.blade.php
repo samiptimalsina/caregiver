@@ -64,12 +64,6 @@
         <!-- features-area-end -->
     @endif
 
-    @if ($sectionSetting?->testimonial_section)
-        <!-- testimonial-area -->
-        @include('frontend.home.university.sections.testimonial-area')
-        <!-- testimonial-area-end -->
-    @endif
-
     @if ($sectionSetting?->banner_section)
         <!-- instructor-area-two -->
         @include('frontend.home.main.sections.instructor-area-two')

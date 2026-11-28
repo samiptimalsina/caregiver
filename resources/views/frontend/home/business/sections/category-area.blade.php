@@ -4,8 +4,8 @@
         <div class="row justify-content-center">
             <div class="col-xl-6 col-lg-8">
                 <div class="section__title text-center mb-50">
-                    <span class="sub-title">{{ __('Our Courses') }}</span>
-                    <h2 class="title bold">{{ __('Professional Training Programs for a Better Future') }}</h2>
+                    <span class="sub-title">{{ __('Our Top Categories') }}</span>
+                    <h2 class="title bold">{{ __('Your Creative and Passionate Business Coach') }}</h2>
                 </div>
             </div>
         </div>

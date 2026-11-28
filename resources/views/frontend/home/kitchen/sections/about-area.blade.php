@@ -6,17 +6,15 @@
                     <img src="{{ asset($aboutSection?->global_content?->image) }}" alt="img">
                     <img src="{{ asset($aboutSection?->global_content?->image_two) }}" alt="img" data-aos="fade-left"
                         data-aos-delay="400">
-                    @if ($aboutSection?->global_content?->course_success)
-                        <div class="about__success" data-aos="fade-up" data-aos-delay="400">
-                            <div class="icon">
-                                <img src="{{ asset($aboutSection?->global_content?->image_three) }}" alt="shape">
-                            </div>
-                            <div class="content">
-                                <h2 class="title">{{$aboutSection?->global_content?->course_success}}%</h2>
-                                <span>{{__("Course Success")}}</span>
-                            </div>
+                    <div class="about__success" data-aos="fade-up" data-aos-delay="400">
+                        <div class="icon">
+                            <img src="{{ asset($aboutSection?->global_content?->image_three) }}" alt="shape">
                         </div>
-                    @endif
+                        <div class="content">
+                            <h2 class="title">{{$aboutSection?->global_content?->course_success}}%</h2>
+                            <span>{{__("Course Success")}}</span>
+                        </div>
+                    </div>
                     <div class="shape">
                         <img src="{{ asset('frontend/img/others/h8_about_img_shape.svg') }}" alt="shape" class="alltuchtopdown">
                     </div>

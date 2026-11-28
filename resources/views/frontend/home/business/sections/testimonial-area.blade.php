@@ -37,7 +37,7 @@
                                                 <i class="fas fa-star"></i>
                                             @endfor
                                         </div>
-                                        <p>“ {{ $testimonial?->translation_comment }} ”</p>
+                                        <p>“ {{ $testimonial?->translation_content }} ”</p>
                                         <div class="testimonial__bottom-two">
                                             <h4 class="title">{{ $testimonial?->translation_name }}</h4>
                                             <span>{{ $testimonial?->translation_designation }}</span>

@@ -25,11 +25,6 @@
         @include('frontend.home.kitchen.sections.about-area')
         <!-- about-area-end -->
     @endif
-    @if ($sectionSetting?->faq_section)
-        <!-- faq-area -->
-        @include('frontend.home.main.sections.faq-area')
-        <!-- faq-area-end -->
-    @endif
     @if ($sectionSetting?->banner_section)
         <!-- instructor-area-two -->
         @include('frontend.home.kitchen.sections.join-us')

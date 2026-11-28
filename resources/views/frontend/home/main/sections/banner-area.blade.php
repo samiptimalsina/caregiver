@@ -28,27 +28,23 @@
                     <img src="{{ asset('frontend/img/banner/banner_shape02.png') }}" alt="shape"
                         class="shape small-shape tg-motion-effects3">
 
-                    @if ($hero?->translation_content?->total_student)
-                        <div class="about__enrolled students aos-init aos-animate" data-aos="fade-right"
-                            data-aos-delay="200">
-                            <p class="title"><span>{{ $hero?->translation_content?->total_student }}</span>
-                                {{ __('Enrolled Students') }}</p>
-                            <img src="{{ asset($hero?->global_content?->enroll_students_image) }}" alt="img">
+                    <div class="about__enrolled students aos-init aos-animate" data-aos="fade-right"
+                        data-aos-delay="200">
+                        <p class="title"><span>{{ $hero?->translation_content?->total_student }}</span>
+                            {{ __('Enrolled Students') }}</p>
+                        <img src="{{ asset($hero?->global_content?->enroll_students_image) }}" alt="img">
+                    </div>
+                    <div class="banner__student instructor aos-init aos-animate" data-aos="fade-left"
+                        data-aos-delay="200">
+                        <div class="icon">
+                            <img src="{{ asset('frontend/img/banner/h2_banner_icon.svg') }}" alt="img"
+                                class="injectable">
                         </div>
-                    @endif
-                    @if ($hero?->translation_content?->total_instructor)
-                        <div class="banner__student instructor aos-init aos-animate" data-aos="fade-left"
-                            data-aos-delay="200">
-                            <div class="icon">
-                                <img src="{{ asset('frontend/img/banner/h2_banner_icon.svg') }}" alt="img"
-                                    class="injectable">
-                            </div>
-                            <div class="content">
-                                <span>{{ __('Total Instructors') }}</span>
-                                <h4 class="title">{{ $hero?->translation_content?->total_instructor }}</h4>
-                            </div>
+                        <div class="content">
+                            <span>{{ __('Total Instructors') }}</span>
+                            <h4 class="title">{{ $hero?->translation_content?->total_instructor }}</h4>
                         </div>
-                    @endif
+                    </div>
                     <div class="banner__author">
                         <img src="{{ asset('frontend/img/banner/banner_shape02.svg') }}" alt="shape"
                             class="arrow-shape tg-motion-effects3">

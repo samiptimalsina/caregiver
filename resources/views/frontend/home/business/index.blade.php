@@ -33,12 +33,6 @@
         <!-- about-area-end -->
     @endif
 
-    @if ($sectionSetting?->faq_section)
-        <!-- faq-area -->
-        @include('frontend.home.main.sections.faq-area')
-        <!-- faq-area-end -->
-    @endif
-
     @if ($sectionSetting?->top_category_section)
         <!-- categories-area -->
         @include('frontend.home.business.sections.category-area')

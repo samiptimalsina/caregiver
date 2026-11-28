@@ -7,28 +7,22 @@
                         <img src="{{ asset($hero?->global_content?->banner_image) }}" alt="img">
                         <span class="svg-icon" id="banner-svg" data-svg-icon="{{ asset('frontend/img/banner/h6_banner_img_shape03.svg') }}"></span>
                     </div>
-                    @if ($hero?->translation_content?->total_student)
-                        <div class="about__enrolled about__enrolled-two" data-aos="fade-right" data-aos-delay="1000">
-                            <img src="{{ asset($hero?->global_content?->enroll_students_image) }}" alt="img">
-                            <p class="title">{{ $hero?->translation_content?->total_student }} {{ __('Enrolled Students') }}</p>
+                    <div class="about__enrolled about__enrolled-two" data-aos="fade-right" data-aos-delay="1000">
+                        <img src="{{ asset($hero?->global_content?->enroll_students_image) }}" alt="img">
+                        <p class="title">{{ $hero?->translation_content?->total_student }} {{ __('Enrolled Students') }}</p>
+                    </div>
+                    <div class="banner__review" data-aos="fade-left" data-aos-delay="1000">
+                        <div class="icon">
+                            <img src="{{ asset('frontend/img/icons/star.svg') }}" alt="" class="injectable">
                         </div>
-                    @endif
-                    @if ($hero?->translation_content?->average_reviews)
-                        <div class="banner__review" data-aos="fade-left" data-aos-delay="1000">
-                            <div class="icon">
-                                <img src="{{ asset('frontend/img/icons/star.svg') }}" alt="" class="injectable">
-                            </div>
-                            <h6 class="title">{{ $hero?->translation_content?->average_reviews }}/5 <span> {{__('Real Reviews')}}</span></h6>
+                        <h6 class="title">{{ $hero?->translation_content?->average_reviews }}/5 <span> {{__('Real Reviews')}}</span></h6>
+                    </div>
+                    <div class="banner__courses" data-aos="fade-up" data-aos-delay="1000">
+                        <div class="icon">
+                            <i class="flaticon-book"></i>
                         </div>
-                    @endif
-                    @if ($hero?->translation_content?->total_courses)
-                        <div class="banner__courses" data-aos="fade-up" data-aos-delay="1000">
-                            <div class="icon">
-                                <i class="flaticon-book"></i>
-                            </div>
-                            <h6 class="title">{{ $hero?->translation_content?->total_courses }} <span>{{__('Courses')}}</span></h6>
-                        </div>
-                    @endif
+                        <h6 class="title">{{ $hero?->translation_content?->total_courses }} <span>{{__('Courses')}}</span></h6>
+                    </div>
                     <div class="shape-wrap">
                         <img src="{{ asset('frontend/img/banner/h6_banner_img_shape01.svg') }}" alt="shape">
                         <img src="{{ asset('frontend/img/banner/h6_banner_img_shape02.svg') }}" alt="shape" class="alltuchtopdown">

@@ -20,11 +20,6 @@
         @include('frontend.home.yoga.sections.about-area')
         <!-- about-area-end -->
     @endif
-    @if ($sectionSetting?->faq_section)
-        <!-- faq-area -->
-        @include('frontend.home.main.sections.faq-area')
-        <!-- faq-area-end -->
-    @endif
     @if ($sectionSetting?->featured_course_section)
         <!-- course-area -->
         @include('frontend.home.yoga.sections.course-area')

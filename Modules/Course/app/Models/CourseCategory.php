@@ -21,7 +21,6 @@ class CourseCategory extends Model {
         'status',
         'order',
         'parent_id',
-        'show_at_trending',
     ];
 
     function scopeActive() {

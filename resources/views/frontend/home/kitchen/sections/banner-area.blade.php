@@ -42,17 +42,15 @@
                         <img src="{{ asset($hero?->global_content?->banner_background) }}" alt=""
                             class="rotateme">
                     </div>
-                    @if ($hero?->translation_content?->total_student)
-                        <div class="about__enrolled" data-aos="fade-right" data-aos-delay="200">
-                            <p class="title"><span>{{ $hero?->translation_content?->total_student }}</span>
-                                {{ __('Enrolled Students') }}</p>
-                            <img src="{{ asset($hero?->global_content?->enroll_students_image) }}" alt="img">
-                        </div>
-                    @endif
+                    <div class="about__enrolled" data-aos="fade-right" data-aos-delay="200">
+                        <p class="title"><span>{{ $hero?->translation_content?->total_student }}</span>
+                            {{ __('Enrolled Students') }}</p>
+                        <img src="{{ asset($hero?->global_content?->enroll_students_image) }}" alt="img">
+                    </div>
                     @if ($hero?->translation_content?->total_courses)
                         <div class="banner__all-recipe" data-aos="fade-left" data-aos-delay="200">
                             <h2 class="count">{{ $hero?->translation_content?->total_courses }}</h2>
-                            <span>{{ __('Caregiver Courses') }}</span>
+                            <span>{{ __('All Recipes') }}</span>
                         </div>
                     @endif
                 </div>

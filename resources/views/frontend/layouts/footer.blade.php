@@ -14,7 +14,7 @@
                 <div class="col-xl-3 col-lg-4 col-md-6">
                     <div class="footer__widget">
                         <div class="logo mb-35">
-                            <a href="{{ route('home') }}"><img src="{{ asset($footerSetting?->logo ?: $setting?->logo) }}" alt="Logo"></a>
+                            <a href="{{ route('home') }}"><img src="{{ !empty($footerSetting?->logo) ? asset($footerSetting?->logo) : asset($setting?->logo) }}" alt="img"></a>
                         </div>
                         <div class="footer__content">
                             <p>{{ $footerSetting?->footer_text }}</p>
@@ -67,6 +67,16 @@
                                     </li>
                                 @endforeach
                             </ul>
+                        </div>
+                        <div class="app-download">
+                            @if ($footerSetting?->google_play_link)
+                                <a href="{{ $footerSetting->google_play_link }}"><img
+                                        src="{{ asset('frontend/img/others/google-play.svg') }}" alt="img"></a>
+                            @endif
+                            @if ($footerSetting?->apple_store_link)
+                                <a href="{{ $footerSetting->apple_store_link }}"><img
+                                        src="{{ asset('frontend/img/others/apple-store.svg') }}" alt="img"></a>
+                            @endif
                         </div>
                     </div>
                 </div>

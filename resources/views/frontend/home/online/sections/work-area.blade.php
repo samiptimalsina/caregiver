@@ -13,12 +13,10 @@
                                 fill="currentcolor" />
                         </svg>
                     </a>
-                    @if ($hero?->translation_content?->total_student)
-                        <div class="about__enrolled" data-aos="fade-right" data-aos-delay="200">
-                            <p class="title"><span>{{ $hero?->translation_content?->total_student }}</span> {{ __('Enrolled Students') }}</p>
-                            <img src="{{ asset($hero?->global_content?->enroll_students_image) }}" alt="img">
-                        </div>
-                    @endif
+                    <div class="about__enrolled" data-aos="fade-right" data-aos-delay="200">
+                        <p class="title"><span>{{ $hero?->translation_content?->total_student }}</span> {{ __('Enrolled Students') }}</p>
+                        <img src="{{ asset($hero?->global_content?->enroll_students_image) }}" alt="img">
+                    </div>
                 </div>
             </div>
             <div class="col-lg-6">
