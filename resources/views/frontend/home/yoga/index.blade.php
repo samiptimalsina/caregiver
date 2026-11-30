@@ -10,6 +10,11 @@
         @include('frontend.home.yoga.sections.banner-area')
         <!-- banner-area-end -->
     @endif
+    @if ($sectionSetting?->brands_section)
+        <!-- brand-area -->
+        @include('frontend.home.main.sections.brand-area')
+        <!-- brand-area-end -->
+    @endif
     @if ($sectionSetting?->our_features_section)
         <!-- features-area -->
         @include('frontend.home.yoga.sections.features-area')
@@ -34,11 +39,6 @@
         <!-- instructor-area -->
         @include('frontend.home.yoga.sections.instructor-area')
         <!-- instructor-area-end -->
-    @endif
-    @if ($sectionSetting?->brands_section)
-        <!-- brand-area -->
-        @include('frontend.home.main.sections.brand-area')
-        <!-- brand-area-end -->
     @endif
     @if ($sectionSetting?->top_category_section)
         <!-- categories-area -->

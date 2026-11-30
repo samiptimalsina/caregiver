@@ -513,6 +513,39 @@
         },
     });
 
+    var premiumBrandSlider = document.querySelector('.premium-brand-swiper');
+    if (premiumBrandSlider) {
+        var premiumBrandCount = Number(premiumBrandSlider.dataset.brandCount);
+        new Swiper(premiumBrandSlider, {
+            slidesPerView: 3,
+            spaceBetween: 20,
+            speed: 650,
+            loop: premiumBrandCount > 3,
+            autoplay: premiumBrandCount > 1 ? {
+                delay: 3200,
+                disableOnInteraction: false,
+                pauseOnMouseEnter: true,
+            } : false,
+            navigation: {
+                nextEl: '.premium-brand-next',
+                prevEl: '.premium-brand-prev',
+            },
+            breakpoints: {
+                0: {
+                    slidesPerView: 1,
+                    spaceBetween: 14,
+                },
+                576: {
+                    slidesPerView: 2,
+                    spaceBetween: 16,
+                },
+                992: {
+                    slidesPerView: 3,
+                    spaceBetween: 20,
+                },
+            },
+        });
+    }
 
     /*==================================
         SVG Draw

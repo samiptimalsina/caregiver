@@ -1,24 +1,39 @@
-<section class="premium-brand-area" aria-label="{{ __('Trusted brands') }}">
+@if ($brands->isNotEmpty())
+<section class="premium-brand-area" aria-label="{{ __('Trusted partners') }}">
     <div class="container">
         <div class="premium-brand-heading">
-            <span class="premium-brand-kicker">{{ __('Trusted partners') }}</span>
-            <h2>{{ __('Care with standards you can trust') }}</h2>
+            <div>
+                <span class="premium-brand-kicker">{{ __('Trusted partners') }}</span>
+                <h2>{{ __('Care with standards you can trust') }}</h2>
+            </div>
+            <div class="premium-brand-controls">
+                <button class="premium-brand-prev" type="button" aria-label="{{ __('Previous partners') }}">
+                    <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                </button>
+                <button class="premium-brand-next" type="button" aria-label="{{ __('Next partners') }}">
+                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                </button>
+            </div>
         </div>
-        <div class="premium-brand-grid">
-            @foreach ($brands as $brand)
-                <a class="premium-brand-card" href="{{ $brand?->url ?: '#' }}" @if ($brand?->url) target="_blank" rel="noopener" @endif>
-                    <div class="premium-brand-logo">
-                        <img src="{{ asset($brand?->image) }}" alt="{{ $brand?->name }}">
+        <div class="swiper-container premium-brand-swiper" data-brand-count="{{ $brands->count() }}">
+            <div class="swiper-wrapper">
+                @foreach ($brands as $brand)
+                    <div class="swiper-slide">
+                        <a class="premium-brand-card" href="{{ $brand?->url ?: '#' }}" @if ($brand?->url) target="_blank" rel="noopener" @endif>
+                            <div class="premium-brand-logo">
+                                <img src="{{ asset($brand?->image) }}" alt="{{ $brand?->name }}">
+                            </div>
+                            <div class="premium-brand-copy">
+                                <h3>{{ $brand?->name }}</h3>
+                                @if ($brand?->description)
+                                    <p>{{ $brand->description }}</p>
+                                @endif
+                            </div>
+                            <span class="premium-brand-arrow" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
+                        </a>
                     </div>
-                    <div class="premium-brand-copy">
-                        <h3>{{ $brand?->name }}</h3>
-                        @if ($brand?->description)
-                            <p>{{ $brand->description }}</p>
-                        @endif
-                    </div>
-                    <span class="premium-brand-arrow" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
-                </a>
-            @endforeach
+                @endforeach
+            </div>
         </div>
     </div>
 </section>
@@ -27,95 +42,116 @@
     .premium-brand-area {
         position: relative;
         z-index: 2;
-        padding: 38px 0;
-        background: #fff;
-        border-top: 1px solid #edf0e9;
-        border-bottom: 1px solid #edf0e9;
+        overflow: hidden;
+        padding: 48px 0;
+        background: linear-gradient(120deg, #f8faf5 0%, #f0f4eb 100%);
     }
     .premium-brand-heading {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        margin-bottom: 22px;
+        gap: 20px;
+        margin-bottom: 24px;
     }
     .premium-brand-kicker {
-        color: #7c8d64;
-        font-size: 12px;
+        display: block;
+        margin-bottom: 7px;
+        color: #71845d;
+        font-size: 11px;
         font-weight: 700;
-        letter-spacing: .14em;
+        letter-spacing: .16em;
         text-transform: uppercase;
     }
     .premium-brand-heading h2 {
         margin: 0;
         color: #17332a;
-        font-size: 25px;
-        letter-spacing: -.02em;
+        font-size: 27px;
+        font-weight: 600;
+        letter-spacing: -.035em;
     }
-    .premium-brand-grid {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 14px;
+    .premium-brand-controls {
+        display: flex;
+        flex: 0 0 auto;
+        gap: 9px;
+    }
+    .premium-brand-controls button {
+        width: 42px;
+        height: 42px;
+        color: #17332a;
+        background: #fff;
+        border: 1px solid #e4e9de;
+        border-radius: 50%;
+        transition: color .2s ease, background .2s ease, border-color .2s ease;
+    }
+    .premium-brand-controls button:hover {
+        color: #fff;
+        background: #17332a;
+        border-color: #17332a;
+    }
+    .premium-brand-swiper {
+        overflow: visible;
     }
     .premium-brand-card {
-        min-height: 132px;
+        min-height: 142px;
         display: grid;
-        grid-template-columns: 78px 1fr 24px;
+        grid-template-columns: 82px minmax(0, 1fr) 28px;
         align-items: center;
-        gap: 14px;
-        padding: 18px;
+        gap: 16px;
+        padding: 20px;
         color: #17332a;
-        background: #f7f8f4;
-        border: 1px solid #edf0e9;
-        border-radius: 18px;
-        box-shadow: 0 10px 30px rgba(23, 51, 42, .04);
+        background: rgba(255, 255, 255, .92);
+        border: 1px solid rgba(222, 230, 215, .9);
+        border-radius: 20px;
+        box-shadow: 0 12px 32px rgba(23, 51, 42, .055);
         transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
     }
     .premium-brand-card:hover {
-        transform: translateY(-4px);
+        transform: translateY(-3px);
         color: #17332a;
-        border-color: #dce4d2;
-        box-shadow: 0 18px 36px rgba(23, 51, 42, .10);
+        border-color: #cedbc2;
+        box-shadow: 0 18px 38px rgba(23, 51, 42, .11);
     }
     .premium-brand-logo {
-        height: 78px;
+        width: 82px;
+        height: 82px;
         display: flex;
         align-items: center;
         justify-content: center;
         padding: 10px;
-        background: #fff;
-        border-radius: 14px;
-        box-shadow: inset 0 0 0 1px #edf0e9;
+        background: #f7f9f4;
+        border: 1px solid #edf1e9;
+        border-radius: 17px;
     }
     .premium-brand-logo img {
         max-width: 100%;
-        max-height: 52px;
+        max-height: 58px;
         object-fit: contain;
     }
     .premium-brand-copy {
         min-width: 0;
     }
     .premium-brand-copy h3 {
-        margin: 0 0 5px;
+        margin: 0 0 6px;
         color: #17332a;
-        font-size: 16px;
+        font-size: 17px;
         line-height: 1.25;
     }
     .premium-brand-copy p {
         display: -webkit-box;
         overflow: hidden;
         margin: 0;
-        color: #6d776f;
-        font-size: 12px;
+        color: #707c72;
+        font-size: 13px;
         line-height: 1.45;
         -webkit-line-clamp: 2;
         -webkit-box-orient: vertical;
     }
     .premium-brand-arrow {
-        width: 24px;
-        height: 24px;
+        width: 28px;
+        height: 28px;
         display: grid;
         place-items: center;
-        color: #7c8d64;
+        color: #71845d;
         border: 1px solid #dfe5d8;
         border-radius: 50%;
         font-size: 9px;
@@ -126,14 +162,12 @@
         background: #17332a;
         border-color: #17332a;
     }
-    @media (max-width: 1199px) {
-        .premium-brand-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
     @media (max-width: 575px) {
-        .premium-brand-area { padding: 28px 0; }
-        .premium-brand-heading { align-items: flex-start; flex-direction: column; gap: 7px; }
-        .premium-brand-heading h2 { font-size: 21px; }
-        .premium-brand-grid { grid-template-columns: 1fr; }
-        .premium-brand-card { min-height: 112px; }
+        .premium-brand-area { padding: 34px 0; }
+        .premium-brand-heading h2 { max-width: 280px; font-size: 22px; }
+        .premium-brand-card { min-height: 124px; }
+        .premium-brand-logo { width: 70px; height: 70px; }
+        .premium-brand-card { grid-template-columns: 70px minmax(0, 1fr) 26px; gap: 12px; padding: 15px; }
     }
 </style>
+@endif
