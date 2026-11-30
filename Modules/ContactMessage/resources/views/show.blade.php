@@ -25,13 +25,6 @@
                                         <td><a href="mailto:{{ html_decode($message->email) }}">{{ html_decode($message->email) }}</a></td>
                                     </tr>
 
-                                    @if ($message->phone)
-                                        <tr>
-                                            <td>{{ __('Phone') }}</td>
-                                            <td><a href="tel:{{ $message->phone }}">{{ html_decode($message->phone) }}</a></td>
-                                        </tr>
-                                    @endif
-
                                     <tr>
                                         <td>{{ __('Subject') }}</td>
                                         <td>{{ html_decode($message->subject) }}</td>

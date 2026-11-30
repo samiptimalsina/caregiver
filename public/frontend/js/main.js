@@ -117,6 +117,13 @@
             delay: 6000,
         },
     });
+    $('.slider__active').on('focusin', '.slider__search-form', function () {
+        swiper2.autoplay.stop();
+    }).on('focusout', '.slider__search-form', function (event) {
+        if (!this.contains(event.relatedTarget)) {
+            swiper2.autoplay.start();
+        }
+    });
 
 
     /*=============================================

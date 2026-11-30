@@ -29,13 +29,7 @@ class CheckOutController extends Controller
         Session::put('payable_amount', $payable_amount);
 
         $paymentService = app(\Modules\BasicPayment\app\Services\PaymentMethodService::class);
-        $activeGateways = array_intersect_key(
-            $paymentService->getActiveGatewaysWithDetails(),
-            array_flip([
-                \Modules\BasicPayment\app\Services\PaymentMethodService::BANK_PAYMENT,
-                \Modules\BasicPayment\app\Services\PaymentMethodService::OFFLINE_PAYMENT,
-            ])
-        );
+        $activeGateways = $paymentService->getActiveGatewaysWithDetails();
 
 
         return view('frontend.pages.checkout')->with([
