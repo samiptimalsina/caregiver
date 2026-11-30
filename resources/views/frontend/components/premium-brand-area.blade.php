@@ -25,9 +25,6 @@
                             </div>
                             <div class="premium-brand-copy">
                                 <h3>{{ $brand?->name }}</h3>
-                                @if ($brand?->description)
-                                    <p>{{ $brand->description }}</p>
-                                @endif
                             </div>
                             <span class="premium-brand-arrow" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
                         </a>
@@ -135,16 +132,6 @@
         color: #17332a;
         font-size: 17px;
         line-height: 1.25;
-    }
-    .premium-brand-copy p {
-        display: -webkit-box;
-        overflow: hidden;
-        margin: 0;
-        color: #707c72;
-        font-size: 13px;
-        line-height: 1.45;
-        -webkit-line-clamp: 2;
-        -webkit-box-orient: vertical;
     }
     .premium-brand-arrow {
         width: 28px;

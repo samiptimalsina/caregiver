@@ -14,12 +14,6 @@
         <!-- banner-area-end -->
     @endif
 
-    @if ($sectionSetting?->brands_section)
-        <!-- brand-area -->
-        @include('frontend.home.online.sections.brand-area')
-        <!-- brand-area-end -->
-    @endif
-
     @if ($sectionSetting?->our_features_section)
         <!-- features-area -->
         @include('frontend.home.online.sections.features-area')
@@ -30,6 +24,12 @@
         <!-- about-area -->
         @include('frontend.home.online.sections.about-area')
         <!-- about-area-end -->
+    @endif
+
+    @if ($sectionSetting?->brands_section)
+        <!-- brand-area -->
+        @include('frontend.home.online.sections.brand-area')
+        <!-- brand-area-end -->
     @endif
 
     @if ($sectionSetting?->featured_course_section)

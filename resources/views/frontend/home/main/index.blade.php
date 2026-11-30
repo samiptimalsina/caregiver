@@ -11,12 +11,6 @@
         <!-- banner-area-end -->
     @endif
 
-    @if ($sectionSetting?->brands_section)
-        <!-- brand-area -->
-        @include('frontend.home.main.sections.brand-area')
-        <!-- brand-area-end -->
-    @endif
-
     @if ($sectionSetting?->top_category_section)
         <!-- categories-area -->
         @include('frontend.home.main.sections.category-area')
@@ -27,6 +21,12 @@
         <!-- about-area -->
         @include('frontend.home.main.sections.about-area')
         <!-- about-area-end -->
+    @endif
+
+    @if ($sectionSetting?->brands_section)
+        <!-- brand-area -->
+        @include('frontend.home.main.sections.brand-area')
+        <!-- brand-area-end -->
     @endif
 
     @if ($sectionSetting?->featured_course_section)

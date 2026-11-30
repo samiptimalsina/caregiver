@@ -10,15 +10,15 @@
         @include('frontend.home.business.sections.banner-area')
         <!-- banner-area-end -->
     @endif
-    @if ($sectionSetting?->brands_section)
-        <!-- brand-area -->
-        @include('frontend.home.business.sections.brand-area')
-        <!-- brand-area-end -->
-    @endif
     @if ($sectionSetting?->our_features_section)
         <!-- features-area -->
         @include('frontend.home.business.sections.features-area')
         <!-- features-area-end -->
+    @endif
+    @if ($sectionSetting?->brands_section)
+        <!-- brand-area -->
+        @include('frontend.home.business.sections.brand-area')
+        <!-- brand-area-end -->
     @endif
     @if ($sectionSetting?->featured_course_section)
         <!-- course-area -->
