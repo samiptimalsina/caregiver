@@ -37,6 +37,7 @@ class BrandController extends Controller
         checkAdminHasPermissionAndThrowException('brand.management');
         $request->validate([
             'name' => ['required', 'max:255'],
+            'description' => ['nullable', 'max:255'],
             'image' => ['required', 'image', 'max:2048','mimetypes:image/jpeg,image/png,image/gif,image/webp,image/svg+xml'],
             'url' => ['required', 'max:255'],
             'status' => ['required', 'boolean'],
@@ -46,6 +47,7 @@ class BrandController extends Controller
 
         Brand::create([
             'name' => $request->name,
+            'description' => $request->description,
             'image' =>  $fileName,
             'url' =>  $request->url,
             'status' => $request->status
@@ -72,13 +74,16 @@ class BrandController extends Controller
         checkAdminHasPermissionAndThrowException('brand.management');
         $request->validate([
             'name' => ['required', 'max:255'],
+            'description' => ['nullable', 'max:255'],
             'image' => ['nullable', 'image', 'max:2048','mimetypes:image/jpeg,image/png,image/gif,image/webp,image/svg+xml'],
+            'url' => ['required', 'max:255'],
             'status' => ['required', 'boolean'],
         ]);
 
         $brand = Brand::findOrFail($id);
         $brand->update([
             'name' => $request->name,
+            'description' => $request->description,
             'url' =>  $request->url,
             'status' => $request->status
         ]);

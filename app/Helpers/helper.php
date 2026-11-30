@@ -95,7 +95,7 @@ if (!function_exists('brands')) {
     function brands()
     {
         return Cache::rememberForever('brands', function () {
-            return Brand::select('name', 'image', 'url')->where('status', 1)->get();
+            return Brand::select('name', 'description', 'image', 'url')->where('status', 1)->get();
         });
     }
 }

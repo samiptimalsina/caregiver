@@ -58,6 +58,17 @@
                                                 @enderror
                                             </div>
                                         </div>
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <label for="description">{{ __('Short Description') }}</label>
+                                                <input type="text" id="description" name="description"
+                                                    value="{{ $brand->description }}" placeholder="{{ __('Enter a short brand description') }}"
+                                                    class="form-control" maxlength="255">
+                                                @error('description')
+                                                    <span class="text-danger">{{ $message }}</span>
+                                                @enderror
+                                            </div>
+                                        </div>
 
                                         <div class="col-md-12">
                                             <div class="form-group">

@@ -109,6 +109,118 @@
     // Nice select
     $(".select_js").niceSelect();
 })(jQuery);
+
+// Admin sidebar menu search
+(function () {
+    function initializeSidebarSearch() {
+        const searchInput = document.querySelector(
+            ".admin-sidebar-menu-search-input",
+        );
+        const menu = document.querySelector(".sidebar-menu");
+        const emptyMessage = document.querySelector(
+            ".admin-sidebar-menu-search-empty",
+        );
+
+        if (!searchInput || !menu || !emptyMessage) {
+            return;
+        }
+
+        function showDescendants(item) {
+            item.hidden = false;
+            Array.from(item.children).forEach(function (child) {
+                if (child.tagName === "UL") {
+                    Array.from(child.children).forEach(showDescendants);
+                }
+            });
+        }
+
+        function filterMenuItem(item, query) {
+            const links = Array.from(item.children).filter(function (child) {
+                return child.tagName === "A";
+            });
+            const childItems = Array.from(item.children)
+                .filter(function (child) {
+                    return child.tagName === "UL";
+                })
+                .flatMap(function (list) {
+                    return Array.from(list.children).filter(function (child) {
+                        return child.tagName === "LI";
+                    });
+                });
+            const matches = links.some(function (link) {
+                return link.textContent.toLowerCase().includes(query);
+            });
+
+            if (matches) {
+                childItems.forEach(showDescendants);
+                item.hidden = false;
+                return true;
+            }
+
+            const hasMatchingChild = childItems.reduce(function (hasMatch, child) {
+                return filterMenuItem(child, query) || hasMatch;
+            }, false);
+            item.hidden = !hasMatchingChild;
+            return hasMatchingChild;
+        }
+
+        function filterMenu() {
+            const query = searchInput.value.trim().toLowerCase();
+            const items = Array.from(menu.children).filter(function (item) {
+                return item.tagName === "LI";
+            });
+            const groups = [];
+            let currentGroup = null;
+
+            items.forEach(function (item) {
+                if (item.classList.contains("menu-header")) {
+                    currentGroup = { header: item, items: [] };
+                    groups.push(currentGroup);
+                } else if (currentGroup) {
+                    currentGroup.items.push(item);
+                } else {
+                    groups.push({ header: null, items: [item] });
+                }
+            });
+
+            let hasResults = false;
+            groups.forEach(function (group) {
+                let groupHasResults = false;
+                group.items.forEach(function (item) {
+                    if (!query) {
+                        showDescendants(item);
+                        groupHasResults = true;
+                    } else {
+                        groupHasResults =
+                            filterMenuItem(item, query) || groupHasResults;
+                    }
+                });
+
+                if (group.header) {
+                    group.header.hidden = Boolean(query) && !groupHasResults;
+                }
+                hasResults = groupHasResults || hasResults;
+            });
+
+            emptyMessage.classList.toggle("d-none", !query || hasResults);
+        }
+
+        searchInput.addEventListener("input", filterMenu);
+        searchInput.addEventListener("keydown", function (event) {
+            if (event.key === "Escape") {
+                searchInput.value = "";
+                filterMenu();
+            }
+        });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initializeSidebarSearch);
+    } else {
+        initializeSidebarSearch();
+    }
+})();
+
 // addon side menu hide and show
 document.addEventListener("DOMContentLoaded", function () {
     const addonMenu = document.querySelector(".addon_menu");

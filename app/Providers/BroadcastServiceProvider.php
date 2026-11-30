@@ -21,7 +21,7 @@ class BroadcastServiceProvider extends ServiceProvider
     private function pusherConfig(): void
     {
         $setting = Cache::get('setting');
-        if($setting && $setting?->pusher_status == 'active'){
+        if (is_object($setting) && isset($setting->pusher_status) && $setting->pusher_status == 'active') {
             config(['broadcasting.connections.pusher.key' => $setting?->pusher_app_key]);
             config(['broadcasting.connections.pusher.secret' => $setting?->pusher_app_secret]);
             config(['broadcasting.connections.pusher.app_id' => $setting?->pusher_app_id]);
