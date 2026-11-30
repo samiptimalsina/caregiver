@@ -41,9 +41,12 @@
         z-index: 2;
         overflow: hidden;
         padding: 42px 0 46px;
-        background:
-            radial-gradient(ellipse at 92% 10%, rgba(196, 163, 91, .16), transparent 32%),
-            linear-gradient(115deg, #102c26 0%, #173a30 62%, #214536 100%);
+        background: linear-gradient(
+            115deg,
+            var(--tg-common-color-dark-2) 0%,
+            var(--tg-common-color-black) 58%,
+            var(--tg-common-color-dark) 100%
+        );
     }
     .premium-brand-area::before {
         position: absolute;
