@@ -176,6 +176,36 @@
     <!-- all-courses-end -->
 @endsection
 
+@push('styles')
+    <style>
+        .all-courses-area .courses__item-bottom {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: flex-start;
+            gap: 14px;
+        }
+
+        .all-courses-area .courses__item-bottom .price {
+            order: 0;
+            max-width: 100%;
+            font-size: clamp(16px, 1.5vw, 20px);
+            line-height: 1.2;
+            overflow-wrap: anywhere;
+        }
+
+        .all-courses-area .courses__item-bottom .button {
+            order: 1;
+            max-width: 100%;
+        }
+
+        .all-courses-area .courses__item-bottom .button a {
+            width: fit-content;
+            max-width: 100%;
+        }
+    </style>
+@endpush
+
 @push('scripts')
     <script src="{{ asset('frontend/js/default/course-page.js') }}"></script>
 @endpush

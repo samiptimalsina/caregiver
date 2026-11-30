@@ -47,6 +47,18 @@
             var(--tg-common-color-black) 58%,
             var(--tg-common-color-dark) 100%
         );
+        background:
+            radial-gradient(
+                ellipse at 92% 10%,
+                color-mix(in srgb, var(--tg-theme-secondary) 20%, transparent),
+                transparent 34%
+            ),
+            linear-gradient(
+                115deg,
+                var(--tg-common-color-dark-2) 0%,
+                var(--tg-common-color-black) 58%,
+                var(--tg-common-color-dark) 100%
+            );
     }
     .premium-brand-area::before {
         position: absolute;
@@ -72,15 +84,20 @@
     }
     .premium-brand-heading {
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
         gap: 20px;
         margin-bottom: 22px;
     }
+    .premium-brand-heading > div:first-child {
+        min-width: 0;
+        flex: 1 1 220px;
+    }
     .premium-brand-kicker {
         display: block;
         margin-bottom: 7px;
-        color: #d3b878;
+        color: var(--tg-theme-secondary);
         font-size: 11px;
         font-weight: 700;
         letter-spacing: .19em;
@@ -96,21 +113,30 @@
     .premium-brand-controls {
         display: flex;
         flex: 0 0 auto;
-        gap: 9px;
+        gap: 7px;
+        margin-left: auto;
     }
     .premium-brand-controls button {
-        width: 42px;
-        height: 42px;
-        color: #f5f1e7;
-        background: rgba(255, 255, 255, .07);
-        border: 1px solid rgba(255, 255, 255, .2);
+        width: 36px;
+        height: 36px;
+        display: grid;
+        flex: 0 0 36px;
+        place-items: center;
+        padding: 0;
+        color: #fff;
+        background: var(--tg-theme-primary);
+        border: 1px solid var(--tg-theme-primary);
         border-radius: 50%;
         transition: color .2s ease, background .2s ease, border-color .2s ease;
     }
     .premium-brand-controls button:hover {
-        color: #173a30;
-        background: #d3b878;
-        border-color: #d3b878;
+        color: var(--tg-common-color-black);
+        background: var(--tg-theme-secondary);
+        border-color: var(--tg-theme-secondary);
+    }
+    .premium-brand-controls button:focus-visible {
+        outline: 2px solid var(--tg-theme-secondary);
+        outline-offset: 3px;
     }
     .premium-brand-swiper {
         overflow: visible;
@@ -133,7 +159,7 @@
         transform: translateY(-2px);
         color: #fff;
         background: rgba(255, 255, 255, .09);
-        border-color: rgba(211, 184, 120, .65);
+        border-color: color-mix(in srgb, var(--tg-theme-secondary) 70%, transparent);
         box-shadow: 0 18px 38px rgba(5, 20, 16, .2);
     }
     .premium-brand-logo {
@@ -166,19 +192,20 @@
         height: 28px;
         display: grid;
         place-items: center;
-        color: #d3b878;
-        border: 1px solid rgba(211, 184, 120, .45);
+        color: var(--tg-theme-secondary);
+        border: 1px solid color-mix(in srgb, var(--tg-theme-secondary) 50%, transparent);
         border-radius: 50%;
         font-size: 9px;
         transition: background .25s ease, color .25s ease;
     }
     .premium-brand-card:hover .premium-brand-arrow {
-        color: #173a30;
-        background: #d3b878;
-        border-color: #d3b878;
+        color: var(--tg-common-color-black);
+        background: var(--tg-theme-secondary);
+        border-color: var(--tg-theme-secondary);
     }
     @media (max-width: 575px) {
         .premium-brand-area { padding: 32px 0 36px; }
+        .premium-brand-heading > div:first-child { flex-basis: 100%; }
         .premium-brand-heading h2 { max-width: 280px; font-size: 22px; }
         .premium-brand-card { min-height: 100px; }
         .premium-brand-logo { width: 62px; height: 62px; }
