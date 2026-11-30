@@ -518,6 +518,7 @@
         var premiumBrandCount = Number(premiumBrandSlider.dataset.brandCount);
         new Swiper(premiumBrandSlider, {
             slidesPerView: 3,
+            centeredSlides: premiumBrandCount < 3,
             spaceBetween: 20,
             speed: 650,
             loop: premiumBrandCount > 3,

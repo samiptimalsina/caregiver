@@ -40,28 +40,52 @@
         position: relative;
         z-index: 2;
         overflow: hidden;
-        padding: 48px 0;
-        background: linear-gradient(120deg, #f8faf5 0%, #f0f4eb 100%);
+        padding: 42px 0 46px;
+        background:
+            radial-gradient(ellipse at 92% 10%, rgba(196, 163, 91, .16), transparent 32%),
+            linear-gradient(115deg, #102c26 0%, #173a30 62%, #214536 100%);
+    }
+    .premium-brand-area::before {
+        position: absolute;
+        top: -110px;
+        right: 14%;
+        width: 250px;
+        height: 250px;
+        border: 1px solid rgba(255, 255, 255, .08);
+        border-radius: 50%;
+        content: "";
+        pointer-events: none;
+    }
+    .premium-brand-area::after {
+        position: absolute;
+        top: -76px;
+        right: calc(14% + 34px);
+        width: 180px;
+        height: 180px;
+        border: 1px solid rgba(255, 255, 255, .06);
+        border-radius: 50%;
+        content: "";
+        pointer-events: none;
     }
     .premium-brand-heading {
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 20px;
-        margin-bottom: 24px;
+        margin-bottom: 22px;
     }
     .premium-brand-kicker {
         display: block;
         margin-bottom: 7px;
-        color: #71845d;
+        color: #d3b878;
         font-size: 11px;
         font-weight: 700;
-        letter-spacing: .16em;
+        letter-spacing: .19em;
         text-transform: uppercase;
     }
     .premium-brand-heading h2 {
         margin: 0;
-        color: #17332a;
+        color: #fff;
         font-size: 27px;
         font-weight: 600;
         letter-spacing: -.035em;
@@ -74,62 +98,63 @@
     .premium-brand-controls button {
         width: 42px;
         height: 42px;
-        color: #17332a;
-        background: #fff;
-        border: 1px solid #e4e9de;
+        color: #f5f1e7;
+        background: rgba(255, 255, 255, .07);
+        border: 1px solid rgba(255, 255, 255, .2);
         border-radius: 50%;
         transition: color .2s ease, background .2s ease, border-color .2s ease;
     }
     .premium-brand-controls button:hover {
-        color: #fff;
-        background: #17332a;
-        border-color: #17332a;
+        color: #173a30;
+        background: #d3b878;
+        border-color: #d3b878;
     }
     .premium-brand-swiper {
         overflow: visible;
     }
     .premium-brand-card {
-        min-height: 142px;
+        min-height: 112px;
         display: grid;
-        grid-template-columns: 82px minmax(0, 1fr) 28px;
+        grid-template-columns: 68px minmax(0, 1fr) 28px;
         align-items: center;
-        gap: 16px;
-        padding: 20px;
-        color: #17332a;
-        background: rgba(255, 255, 255, .92);
-        border: 1px solid rgba(222, 230, 215, .9);
-        border-radius: 20px;
-        box-shadow: 0 12px 32px rgba(23, 51, 42, .055);
+        gap: 15px;
+        padding: 16px 18px;
+        color: #fff;
+        background: rgba(255, 255, 255, .055);
+        border: 1px solid rgba(255, 255, 255, .14);
+        border-radius: 14px;
+        box-shadow: 0 14px 34px rgba(5, 20, 16, .12);
         transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
     }
     .premium-brand-card:hover {
-        transform: translateY(-3px);
-        color: #17332a;
-        border-color: #cedbc2;
-        box-shadow: 0 18px 38px rgba(23, 51, 42, .11);
+        transform: translateY(-2px);
+        color: #fff;
+        background: rgba(255, 255, 255, .09);
+        border-color: rgba(211, 184, 120, .65);
+        box-shadow: 0 18px 38px rgba(5, 20, 16, .2);
     }
     .premium-brand-logo {
-        width: 82px;
-        height: 82px;
+        width: 68px;
+        height: 68px;
         display: flex;
         align-items: center;
         justify-content: center;
-        padding: 10px;
-        background: #f7f9f4;
-        border: 1px solid #edf1e9;
-        border-radius: 17px;
+        padding: 9px;
+        background: #f8f7f1;
+        border: 1px solid rgba(255, 255, 255, .32);
+        border-radius: 13px;
     }
     .premium-brand-logo img {
         max-width: 100%;
-        max-height: 58px;
+        max-height: 50px;
         object-fit: contain;
     }
     .premium-brand-copy {
         min-width: 0;
     }
     .premium-brand-copy h3 {
-        margin: 0 0 6px;
-        color: #17332a;
+        margin: 0;
+        color: #fff;
         font-size: 17px;
         line-height: 1.25;
     }
@@ -138,23 +163,23 @@
         height: 28px;
         display: grid;
         place-items: center;
-        color: #71845d;
-        border: 1px solid #dfe5d8;
+        color: #d3b878;
+        border: 1px solid rgba(211, 184, 120, .45);
         border-radius: 50%;
         font-size: 9px;
         transition: background .25s ease, color .25s ease;
     }
     .premium-brand-card:hover .premium-brand-arrow {
-        color: #fff;
-        background: #17332a;
-        border-color: #17332a;
+        color: #173a30;
+        background: #d3b878;
+        border-color: #d3b878;
     }
     @media (max-width: 575px) {
-        .premium-brand-area { padding: 34px 0; }
+        .premium-brand-area { padding: 32px 0 36px; }
         .premium-brand-heading h2 { max-width: 280px; font-size: 22px; }
-        .premium-brand-card { min-height: 124px; }
-        .premium-brand-logo { width: 70px; height: 70px; }
-        .premium-brand-card { grid-template-columns: 70px minmax(0, 1fr) 26px; gap: 12px; padding: 15px; }
+        .premium-brand-card { min-height: 100px; }
+        .premium-brand-logo { width: 62px; height: 62px; }
+        .premium-brand-card { grid-template-columns: 62px minmax(0, 1fr) 26px; gap: 12px; padding: 14px; }
     }
 </style>
 @endif

@@ -410,3 +410,25 @@
         </div>
     </div>
 </section>
+
+@push('styles')
+    <style>
+        .home_business.courses-area-six .courses__nav .courses-button-prev,
+        .home_business.courses-area-six .courses__nav .courses-button-next {
+            background: transparent;
+            color: #173a30;
+            border: 1.5px solid rgba(23, 58, 48, .42);
+            box-shadow: none;
+        }
+
+        .home_business.courses-area-six .courses__nav .courses-button-prev:hover,
+        .home_business.courses-area-six .courses__nav .courses-button-next:hover,
+        .home_business.courses-area-six .courses__nav .courses-button-prev:focus-visible,
+        .home_business.courses-area-six .courses__nav .courses-button-next:focus-visible {
+            color: #fff;
+            background: #173a30;
+            border-color: #173a30;
+            box-shadow: 0 5px 14px rgba(23, 58, 48, .2);
+        }
+    </style>
+@endpush
