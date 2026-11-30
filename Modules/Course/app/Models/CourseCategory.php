@@ -18,6 +18,7 @@ class CourseCategory extends Model {
     protected $fillable = [
         'slug',
         'icon',
+        'cover_image',
         'status',
         'order',
         'parent_id',

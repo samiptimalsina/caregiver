@@ -58,10 +58,14 @@ class CourseCategoryController extends Controller
     public function store(CourseCategoryStoreRequest $request): RedirectResponse
     {
         $iconPath = file_upload($request->icon);
+        $coverImagePath = $request->hasFile('cover_image')
+            ? file_upload($request->cover_image, 'uploads/custom-images/')
+            : null;
 
         $category = new CourseCategory();
         $category->slug = $request->slug;
         $category->icon = $iconPath;
+        $category->cover_image = $coverImagePath;
         $category->status = $request->status;
         $category->show_at_trending = $request->show_at_trending;
         $category->save();
@@ -104,6 +108,13 @@ class CourseCategoryController extends Controller
             $iconPath = file_upload($request->icon, 'uploads/custom-images/', $category->icon);
             $category->icon = $iconPath;
         }
+        if ($request->hasFile('cover_image')) {
+            $category->cover_image = file_upload(
+                $request->cover_image,
+                'uploads/custom-images/',
+                $category->cover_image
+            );
+        }
         $category->status = $request->status;
         $category->show_at_trending = $request->show_at_trending;
         $category->save();
@@ -129,9 +140,9 @@ class CourseCategoryController extends Controller
             return redirect()->route('admin.course-category.index')->with(['messege' => 'Category can not be deleted because it has sub categories', 'alert-type' => 'error']);
         }
         
-        if ($category->icon) {
-            if (\File::exists(public_path($category->icon))) {
-                unlink(public_path($category->icon));
+        foreach ([$category->icon, $category->cover_image] as $image) {
+            if ($image && \File::exists(public_path($image))) {
+                unlink(public_path($image));
             }
         }
         $category->translations()->delete();

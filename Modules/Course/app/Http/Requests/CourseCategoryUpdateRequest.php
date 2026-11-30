@@ -14,6 +14,7 @@ class CourseCategoryUpdateRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'max:255'],
             'icon' => ['nullable', 'image', 'max:255','mimetypes:image/jpeg,image/png,image/gif,image/webp,image/svg+xml'],
+            'cover_image' => ['nullable', 'image', 'max:5120','mimetypes:image/jpeg,image/png,image/gif,image/webp'],
             'status' => ['nullable', 'boolean'],
             'code' => ['required', 'exists:languages,code'],
         ];

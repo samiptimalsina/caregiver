@@ -1,33 +1,43 @@
 <section class="business-category-area">
     <div class="container">
         <div class="business-category-heading">
+            <div class="business-category-flourish" aria-hidden="true">
+                <span></span>
+                <i class="fas fa-spa"></i>
+                <span></span>
+            </div>
             <span class="business-category-kicker">{{ __('Our Top Categories') }}</span>
             <h2>{{ __('Your Creative and Passionate Business Coach') }}</h2>
             <p>{{ __('Explore our popular categories and find the right course to grow your skills.') }}</p>
         </div>
 
-        <div class="row">
+        <div class="row business-category-grid">
             @foreach ($trendingCategories as $category)
-                <div class="col-lg-4 col-md-6">
+                <div class="col-xl-4 col-md-6">
                     <a class="business-category-card"
                         href="{{ route('courses', ['main_category' => $category->slug]) }}">
-                        <span class="business-category-art" aria-hidden="true">
-                            <span class="business-category-art-orbit"></span>
+                        <span class="business-category-image">
+                            @if ($category->cover_image)
+                                <img src="{{ asset($category->cover_image) }}"
+                                    alt="{{ $category->translation_name ?? $category?->name }}" loading="lazy">
+                            @else
+                                <span class="business-category-placeholder">
+                                    <img src="{{ asset($category->icon) }}" alt="" loading="lazy">
+                                </span>
+                            @endif
+                        </span>
+                        <span class="business-category-content">
                             <span class="business-category-icon">
-                                <img src="{{ asset($category->icon) }}" alt="">
+                                <img src="{{ asset($category->icon) }}" alt="" loading="lazy">
                             </span>
-                            <span class="business-category-dots"></span>
-                        </span>
-                        <span class="business-category-info">
-                            <span class="business-category-name">
-                                {{ $category->translation_name ?? $category?->name }}
+                            <span class="business-category-info">
+                                <span class="business-category-name">
+                                    {{ $category->translation_name ?? $category?->name }}
+                                </span>
+                                <span class="business-category-course-count">
+                                    {{ $category?->total_courses }} {{ __('Courses') }}
+                                </span>
                             </span>
-                            <span class="business-category-course-count">
-                                {{ $category?->total_courses }} {{ __('Courses') }}
-                            </span>
-                        </span>
-                        <span class="business-category-arrow" aria-hidden="true">
-                            <i class="fas fa-arrow-right"></i>
                         </span>
                     </a>
                 </div>
@@ -40,22 +50,39 @@
     .business-category-area {
         position: relative;
         overflow: hidden;
-        padding: 100px 0 90px;
+        padding: 88px 0 92px;
         background:
-            radial-gradient(ellipse at 0 0, color-mix(in srgb, var(--tg-theme-primary) 12%, transparent), transparent 28%),
-            radial-gradient(ellipse at 100% 100%, color-mix(in srgb, var(--tg-theme-secondary) 12%, transparent), transparent 26%),
-            var(--tg-common-color-white);
+            radial-gradient(ellipse at 0 0, color-mix(in srgb, var(--tg-theme-primary) 9%, transparent), transparent 30%),
+            radial-gradient(ellipse at 100% 100%, color-mix(in srgb, var(--tg-theme-secondary) 10%, transparent), transparent 28%),
+            #fff;
     }
 
     .business-category-heading {
-        max-width: 760px;
-        margin: 0 auto 42px;
+        max-width: 780px;
+        margin: 0 auto 38px;
         text-align: center;
     }
 
-    .business-category-kicker {
-        display: inline-block;
+    .business-category-flourish {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
         margin-bottom: 12px;
+        color: var(--tg-theme-primary);
+        font-size: 19px;
+    }
+
+    .business-category-flourish span {
+        width: 48px;
+        height: 3px;
+        background: color-mix(in srgb, var(--tg-theme-primary) 35%, transparent);
+        border-radius: 3px;
+    }
+
+    .business-category-kicker {
+        display: block;
+        margin-bottom: 8px;
         color: var(--tg-theme-primary);
         font-size: 13px;
         font-weight: 700;
@@ -66,195 +93,145 @@
     .business-category-heading h2 {
         margin: 0 0 12px;
         color: var(--tg-heading-color);
-        font-size: clamp(30px, 4vw, 46px);
+        font-size: clamp(30px, 4vw, 44px);
         font-weight: 700;
         letter-spacing: -.035em;
         line-height: 1.15;
     }
 
     .business-category-heading p {
-        max-width: 680px;
+        max-width: 700px;
         margin: 0 auto;
         color: var(--tg-body-color);
         font-size: 17px;
-        line-height: 1.55;
+        line-height: 1.5;
     }
 
-    .business-category-area .row {
-        row-gap: 24px;
+    .business-category-grid {
+        row-gap: 26px;
     }
 
     .business-category-card {
-        position: relative;
-        display: flex;
-        min-height: 250px;
-        flex-direction: column;
-        overflow: hidden;
+        display: block;
         height: 100%;
+        overflow: hidden;
         color: inherit;
-        background: var(--tg-common-color-white);
-        border: 1px solid color-mix(in srgb, var(--tg-theme-primary) 10%, transparent);
+        background: #fff;
+        border: 1px solid color-mix(in srgb, var(--tg-theme-primary) 14%, transparent);
         border-radius: 22px;
-        box-shadow: 0 10px 30px color-mix(in srgb, var(--tg-common-color-black) 8%, transparent);
+        box-shadow: 0 10px 28px color-mix(in srgb, var(--tg-theme-primary) 9%, transparent);
         text-decoration: none;
         transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
     }
 
     .business-category-card:hover {
-        transform: translateY(-5px);
+        transform: translateY(-4px);
         color: inherit;
-        border-color: color-mix(in srgb, var(--tg-theme-primary) 38%, var(--tg-common-color-white));
-        box-shadow: 0 18px 38px color-mix(in srgb, var(--tg-common-color-black) 14%, transparent);
+        border-color: color-mix(in srgb, var(--tg-theme-primary) 42%, transparent);
+        box-shadow: 0 16px 34px color-mix(in srgb, var(--tg-theme-primary) 15%, transparent);
     }
 
-    .business-category-art {
+    .business-category-image {
         position: relative;
-        display: grid;
-        min-height: 168px;
-        flex: 1 0 168px;
-        place-items: center;
+        display: block;
+        height: 178px;
         overflow: hidden;
-        background: linear-gradient(
-            135deg,
-            color-mix(in srgb, var(--tg-theme-primary) 12%, var(--tg-common-color-white)) 0%,
-            color-mix(in srgb, var(--tg-theme-secondary) 5%, var(--tg-common-color-white)) 56%,
-            color-mix(in srgb, var(--tg-theme-primary) 9%, var(--tg-common-color-white)) 100%
-        );
+        background:
+            radial-gradient(ellipse at 20% 20%, color-mix(in srgb, var(--tg-theme-secondary) 28%, #fff), transparent 55%),
+            color-mix(in srgb, var(--tg-theme-primary) 12%, #fff);
     }
 
-    .business-category-art::before {
-        position: absolute;
-        top: -74px;
-        left: -18px;
-        width: 220px;
-        height: 220px;
-        border: 1px solid color-mix(in srgb, var(--tg-theme-primary) 11%, transparent);
-        border-radius: 50%;
-        content: "";
+    .business-category-image > img {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+        transition: transform .35s ease;
     }
 
-    .business-category-art-orbit {
-        position: absolute;
-        right: -42px;
-        bottom: -132px;
-        width: 250px;
-        height: 250px;
-        background: color-mix(in srgb, var(--tg-theme-secondary) 12%, transparent);
-        border-radius: 50%;
+    .business-category-card:hover .business-category-image > img {
+        transform: scale(1.04);
+    }
+
+    .business-category-placeholder {
+        display: grid;
+        width: 100%;
+        height: 100%;
+        place-items: center;
+    }
+
+    .business-category-placeholder img {
+        max-width: 84px;
+        max-height: 84px;
+        object-fit: contain;
+    }
+
+    .business-category-content {
+        position: relative;
+        display: flex;
+        min-height: 78px;
+        align-items: center;
+        gap: 14px;
+        padding: 0 18px 14px;
     }
 
     .business-category-icon {
         position: relative;
-        z-index: 1;
         display: grid;
-        width: 96px;
-        height: 96px;
+        width: 62px;
+        height: 62px;
+        flex: 0 0 62px;
         place-items: center;
-        padding: 20px;
-        background: var(--tg-common-color-white);
-        border: 1px solid color-mix(in srgb, var(--tg-theme-primary) 12%, transparent);
+        margin-top: -24px;
+        background: var(--tg-theme-primary);
+        border: 4px solid #fff;
         border-radius: 50%;
-        box-shadow: 0 10px 25px color-mix(in srgb, var(--tg-theme-primary) 13%, transparent);
-        transition: transform .25s ease;
+        box-shadow: 0 4px 12px color-mix(in srgb, var(--tg-theme-primary) 24%, transparent);
     }
 
     .business-category-icon img {
-        display: block;
-        max-width: 100%;
-        max-height: 100%;
+        max-width: 34px;
+        max-height: 34px;
         object-fit: contain;
-    }
-
-    .business-category-card:hover .business-category-icon {
-        transform: scale(1.06);
-    }
-
-    .business-category-dots {
-        position: absolute;
-        top: 20px;
-        right: 22px;
-        width: 38px;
-        height: 38px;
-        background-image: radial-gradient(color-mix(in srgb, var(--tg-theme-primary) 24%, transparent) 3px, transparent 3px);
-        background-size: 14px 14px;
+        filter: brightness(0) invert(1);
     }
 
     .business-category-info {
         display: flex;
-        min-height: 78px;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        padding: 17px 20px 17px 22px;
+        min-width: 0;
+        flex-direction: column;
+        gap: 3px;
+        padding-top: 9px;
     }
 
     .business-category-name {
         color: var(--tg-heading-color);
         font-size: 18px;
-        font-weight: 600;
-        line-height: 1.3;
+        font-weight: 700;
+        line-height: 1.25;
     }
 
     .business-category-course-count {
-        flex: 0 0 auto;
-        padding: 6px 10px;
-        color: var(--tg-theme-primary);
-        background: color-mix(in srgb, var(--tg-theme-primary) 9%, var(--tg-common-color-white));
-        border-radius: 20px;
-        font-size: 12px;
+        color: var(--tg-theme-secondary);
+        font-size: 13px;
         font-weight: 600;
-        white-space: nowrap;
     }
 
-    .business-category-arrow {
-        position: absolute;
-        right: 18px;
-        bottom: 88px;
-        display: grid;
-        width: 34px;
-        height: 34px;
-        place-items: center;
-        color: var(--tg-common-color-white);
-        background: var(--tg-theme-primary);
-        border: 3px solid var(--tg-common-color-white);
-        border-radius: 50%;
-        font-size: 11px;
-        opacity: 0;
-        transform: translateX(-5px);
-        transition: opacity .2s ease, transform .2s ease;
-    }
-
-    .business-category-card:hover .business-category-arrow,
-    .business-category-card:focus-visible .business-category-arrow {
-        opacity: 1;
-        transform: translateX(0);
-    }
-
-    .business-category-card:focus-visible {
-        outline: 3px solid var(--tg-theme-primary);
-        outline-offset: 3px;
-    }
-
-    @media (max-width: 767.98px) {
+    @media (max-width: 575px) {
         .business-category-area {
-            padding: 72px 0 64px;
+            padding: 60px 0 64px;
         }
 
         .business-category-heading {
-            margin-bottom: 30px;
+            margin-bottom: 28px;
         }
 
         .business-category-heading p {
             font-size: 15px;
         }
 
-        .business-category-info {
-            padding-right: 16px;
-            padding-left: 18px;
-        }
-
-        .business-category-name {
-            font-size: 16px;
+        .business-category-image {
+            height: 190px;
         }
     }
 </style>

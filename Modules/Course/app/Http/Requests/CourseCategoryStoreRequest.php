@@ -15,6 +15,7 @@ class CourseCategoryStoreRequest extends FormRequest
             'name' => ['required', 'string', 'max:255'],
             'slug' => ['required', 'unique:course_categories,slug'],
             'icon' => ['required', 'image', 'max:255','mimetypes:image/jpeg,image/png,image/gif,image/webp,image/svg+xml'],
+            'cover_image' => ['nullable', 'image', 'max:5120','mimetypes:image/jpeg,image/png,image/gif,image/webp'],
             'status' => ['required', 'boolean'],
             'show_at_trending' => ['required', 'boolean'],
         ];
@@ -31,6 +32,8 @@ class CourseCategoryStoreRequest extends FormRequest
             'icon.required' => __('The icon field is required'),
             'icon.image' => __('The icon must be an image'),
             'icon.max' => __('The icon may not be greater than 255 characters.'),
+            'cover_image.image' => __('The cover image must be an image'),
+            'cover_image.max' => __('The cover image may not be greater than 5120 kilobytes.'),
             'status.required' => __('The status field is required'),
             'status.boolean' => __('The status must be a boolean'),
             'show_at_rending.required' => __('The show_at_rending field is required'),
