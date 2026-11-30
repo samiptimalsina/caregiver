@@ -30,8 +30,8 @@
                                         <thead>
                                             <tr>
                                                 <th>{{ __('SN') }}</th>
+                                                <th>{{ __('Image') }}</th>
                                                 <th>{{ __('Name') }}</th>
-                                                <th>{{ __('Short Description') }}</th>
                                                 <th>{{ __('Status') }}</th>
                                                 <th class="text-center">{{ __('Actions') }}</th>
                                             </tr>
@@ -40,8 +40,8 @@
                                             @forelse ($brands as $brand)
                                                 <tr>
                                                     <td>{{ $loop->index + 1 }}</td>
+                                                    <td class="bg-transparent-black"><img src="{{ asset($brand->image) }}" class="w_60px" alt="{{ $brand->name }}"></td>
                                                     <td>{{ $brand->name }}</td>
-                                                    <td>{{ $brand->description ?: '-' }}</td>
                                                     <td>
                                                         <input onchange="changeStatus({{ $brand->id }})"
                                                             id="status_toggle" type="checkbox"
