@@ -26,6 +26,9 @@
                                         <div class="instructor__thumb">
                                             <a href="{{ route('instructor-details', $instructor->id) }}"><img
                                                     src="{{ asset($instructor->image) }}" alt="{{ $instructor->name }}"></a>
+                                            <span class="instructor__verified" aria-label="Verified instructor">
+                                                <i class="fas fa-check"></i>
+                                            </span>
                                         </div>
                                         <div class="instructor__content">
                                             <h2 class="title"><a
@@ -95,18 +98,46 @@
         }
 
         .instructor-premium::after {
-            bottom: -180px;
-            left: -100px;
-            width: 420px;
-            height: 300px;
+            right: -210px;
+            bottom: -255px;
+            left: auto;
+            width: 520px;
+            height: 520px;
             border-radius: 50%;
             background: rgba(99, 82, 238, .055);
-            filter: blur(2px);
+            border: 90px solid rgba(99, 82, 238, .035);
+            box-shadow: 0 0 0 80px rgba(99, 82, 238, .025);
         }
 
         .instructor-premium > .container {
             position: relative;
             z-index: 1;
+        }
+
+        .instructor-premium > .container::after {
+            position: absolute;
+            left: 28%;
+            bottom: -22px;
+            width: 75px;
+            height: 54px;
+            border-top: 3px solid rgba(133, 120, 255, .58);
+            border-radius: 75% 0 0;
+            content: "";
+            transform: rotate(-12deg);
+            pointer-events: none;
+        }
+
+        .instructor-premium > .container::before {
+            position: absolute;
+            left: calc(28% + 70px);
+            bottom: 9px;
+            width: 12px;
+            height: 12px;
+            border-top: 3px solid rgba(133, 120, 255, .58);
+            border-right: 3px solid rgba(133, 120, 255, .58);
+            content: "";
+            transform: rotate(45deg);
+            pointer-events: none;
         }
 
         .instructor-premium .instructor__content-wrap {
@@ -155,10 +186,11 @@
 
         .instructor-premium .instructor__item {
             position: relative;
+            display: flex;
             min-height: 210px;
             gap: 20px;
             margin-bottom: 24px;
-            padding: 20px;
+            padding: 16px 20px 16px 16px;
             overflow: hidden;
             border: 1px solid rgba(106, 96, 210, .13);
             border-radius: 24px;
@@ -196,6 +228,23 @@
         .instructor-premium .instructor__thumb {
             width: 142px;
             z-index: 1;
+        }
+
+        .instructor-premium .instructor__verified {
+            position: absolute;
+            top: -2px;
+            right: 3px;
+            display: grid;
+            width: 30px;
+            height: 30px;
+            place-items: center;
+            border: 3px solid #fff;
+            border-radius: 50%;
+            background: #6258ed;
+            color: #fff;
+            font-size: 12px;
+            box-shadow: 0 5px 13px rgba(87, 81, 225, .22);
+            z-index: 3;
         }
 
         .instructor-premium .instructor__thumb::before {
