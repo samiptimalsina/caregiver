@@ -892,7 +892,7 @@ body {
     border-radius: 999px;
     background: #f4f2ff;
     color: #5547ff;
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 700;
 }
 
@@ -909,11 +909,11 @@ body {
 
 .business-testimonial-title {
     max-width: 590px;
-    margin-bottom: 24px;
+    margin-bottom: 18px;
     color: #222b58;
-    font-size: 54px;
-    line-height: 1.08;
-    font-weight: 800;
+    font-size: 46px;
+    line-height: 1.12;
+    font-weight: 700;
 }
 
 .business-testimonial-title span {
@@ -927,10 +927,10 @@ body {
 
 .business-testimonial-stars {
     display: flex;
-    gap: 8px;
-    margin-bottom: 22px;
+    gap: 7px;
+    margin-bottom: 18px;
     color: #ffb72b;
-    font-size: 30px;
+    font-size: 27px;
 }
 
 .business-testimonial-stars .is-empty {
@@ -940,10 +940,10 @@ body {
 .business-testimonial-quote {
     position: relative;
     display: flex;
-    gap: 18px;
+    gap: 14px;
     align-items: flex-start;
-    margin: 0 0 28px;
-    padding: 28px 30px;
+    margin: 0 0 24px;
+    padding: 22px 26px;
     border: 1px solid #eeedff;
     border-radius: 22px;
     background: #fff;
@@ -953,14 +953,14 @@ body {
 .business-testimonial-quote i {
     flex: 0 0 auto;
     color: #d4d1f4;
-    font-size: 33px;
+    font-size: 28px;
 }
 
 .business-testimonial-quote p {
     margin: 0;
     color: #30365f;
-    font-size: 22px;
-    line-height: 1.35;
+    font-size: 19px;
+    line-height: 1.5;
     font-style: italic;
     font-weight: 600;
 }
@@ -990,13 +990,13 @@ body {
 .business-testimonial-author h4 {
     margin: 0 0 4px;
     color: #222b58;
-    font-size: 24px;
-    font-weight: 800;
+    font-size: 21px;
+    font-weight: 700;
 }
 
 .business-testimonial-author span {
     color: #7f8198;
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 700;
 }
 
@@ -1101,11 +1101,11 @@ body {
     }
 
     .business-testimonial-title {
-        font-size: 38px;
+        font-size: 34px;
     }
 
     .business-testimonial-quote p {
-        font-size: 18px;
+        font-size: 17px;
     }
 
     .business-testimonial-controls {
