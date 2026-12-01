@@ -911,7 +911,7 @@ body {
     max-width: 590px;
     margin-bottom: 18px;
     color: #222b58;
-    font-size: 46px;
+    font-size: 35px;
     line-height: 1.12;
     font-weight: 700;
 }
@@ -1098,10 +1098,6 @@ body {
         left: 50%;
         bottom: 15px;
         transform: translateX(-50%);
-    }
-
-    .business-testimonial-title {
-        font-size: 34px;
     }
 
     .business-testimonial-quote p {

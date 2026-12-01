@@ -39,7 +39,7 @@
                                     </div>
                                     <blockquote class="business-testimonial-quote">
                                         <i class="fas fa-quote-left" aria-hidden="true"></i>
-                                        <p>{{ $testimonial?->translation_content }}</p>
+                                        <p>{{ $testimonial?->translation_comment }}</p>
                                     </blockquote>
                                     <div class="business-testimonial-author">
                                         <div class="business-testimonial-avatar">
