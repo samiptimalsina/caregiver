@@ -4,8 +4,11 @@
             <div class="col-xl-4">
                 <div class="instructor__content-wrap">
                     <div class="section__title mb-15">
-                        <span class="sub-title">{{ __('Skilled Introduce') }}</span>
-                        <h2 class="title">{!! clean(processText($featuredInstructorSection?->translation_title)) !!}</h2>
+                        <span class="sub-title"><i class="fas fa-graduation-cap" aria-hidden="true"></i>{{ __('Skilled Instructors') }}</span>
+                        @php
+                            $instructorTitle = clean(processText($featuredInstructorSection?->translation_title));
+                        @endphp
+                        <h2 class="title">{!! str_replace('One Place', '<span>One Place</span>', $instructorTitle) !!}</h2>
                     </div>
                     <p>{!! clean(processText($featuredInstructorSection?->translation_sub_title)) !!}</p>
                     <div class="tg-button-wrap">
@@ -73,10 +76,10 @@
             position: relative;
             isolation: isolate;
             overflow: hidden;
-            padding: 105px 0 90px;
+            padding: 92px 0 80px;
             background:
-                radial-gradient(ellipse at 92% 10%, rgba(105, 88, 255, .09), transparent 31%),
-                linear-gradient(115deg, #fff 12%, #faf9ff 58%, #fff 100%);
+                radial-gradient(ellipse at 96% 2%, rgba(105, 88, 255, .10), transparent 22%),
+                linear-gradient(115deg, #fff 8%, #fbfaff 55%, #fff 100%);
         }
 
         .instructor-premium::before,
@@ -88,12 +91,12 @@
         }
 
         .instructor-premium::before {
-            top: 10%;
-            right: 3%;
-            width: 120px;
-            height: 90px;
-            opacity: .48;
-            background-image: radial-gradient(rgba(99, 82, 238, .32) 2px, transparent 2px);
+            top: 40px;
+            right: 44px;
+            width: 140px;
+            height: 62px;
+            opacity: .56;
+            background-image: radial-gradient(rgba(99, 82, 238, .38) 2px, transparent 2px);
             background-size: 16px 16px;
         }
 
@@ -141,40 +144,68 @@
         }
 
         .instructor-premium .instructor__content-wrap {
-            width: 92%;
+            width: 91%;
             animation: instructor-premium-enter .7s both;
         }
 
         .instructor-premium .section__title .sub-title {
-            padding: 6px 17px;
-            background: rgba(99, 82, 238, .11);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 22px;
+            padding: 9px 18px 9px 12px;
+            border-radius: 999px;
+            background: #fff;
+            box-shadow: 0 8px 22px rgba(87, 81, 225, .09);
+            color: #5a54d8;
+            font-size: 16px;
             font-weight: 700;
             letter-spacing: .01em;
         }
 
+        .instructor-premium .section__title .sub-title i {
+            display: grid;
+            width: 34px;
+            height: 34px;
+            margin: -5px 0 -5px -8px;
+            place-items: center;
+            border-radius: 50%;
+            background: #e8e4ff;
+            color: #6258ed;
+            font-size: 16px;
+        }
+
         .instructor-premium .section__title .title {
-            max-width: 470px;
-            font-size: clamp(32px, 3.2vw, 46px);
-            line-height: 1.16;
-            letter-spacing: -.04em;
+            max-width: 430px;
+            margin: 0;
+            font-size: clamp(38px, 3.15vw, 48px);
+            line-height: 1.12;
+            letter-spacing: -.025em;
+        }
+
+        .instructor-premium .section__title .title span {
+            color: #6258ed;
+            background: linear-gradient(#6258ed, #6258ed) 0 95% / 100% 4px no-repeat;
         }
 
         .instructor-premium .instructor__content-wrap > p {
-            max-width: 440px;
-            margin: 20px 0 26px;
-            color: #5d5c78;
-            font-size: 17px;
-            line-height: 1.65;
+            max-width: 420px;
+            margin: 28px 0 28px;
+            color: #666681;
+            font-size: 18px;
+            line-height: 1.55;
         }
 
         .instructor-premium .tg-button-wrap .btn {
             display: inline-flex;
             align-items: center;
             gap: 12px;
-            padding: 15px 25px;
+            min-width: 214px;
+            justify-content: center;
+            padding: 17px 24px;
             border-radius: 999px;
-            background: linear-gradient(115deg, var(--tg-theme-primary), #4935d1);
-            box-shadow: 0 12px 26px rgba(87, 81, 225, .24);
+            background: linear-gradient(115deg, #5d58e9, #4b39d1);
+            box-shadow: 0 12px 28px rgba(87, 81, 225, .27);
             transition: transform .25s ease, box-shadow .25s ease;
         }
 
@@ -187,13 +218,13 @@
         .instructor-premium .instructor__item {
             position: relative;
             display: flex;
-            min-height: 210px;
-            gap: 20px;
-            margin-bottom: 24px;
-            padding: 16px 20px 16px 16px;
+            min-height: 204px;
+            gap: 16px;
+            margin-bottom: 28px;
+            padding: 0 18px 0 0;
             overflow: hidden;
             border: 1px solid rgba(106, 96, 210, .13);
-            border-radius: 24px;
+            border-radius: 27px;
             background: rgba(255, 255, 255, .9);
             box-shadow: 0 10px 28px rgba(45, 37, 132, .09);
             animation: instructor-premium-enter .7s both;
@@ -226,19 +257,22 @@
         }
 
         .instructor-premium .instructor__thumb {
-            width: 142px;
+            width: 190px;
+            height: 204px;
+            flex: 0 0 190px;
+            align-self: stretch;
             z-index: 1;
         }
 
         .instructor-premium .instructor__verified {
             position: absolute;
-            top: -2px;
-            right: 3px;
+            top: 8px;
+            right: 14px;
             display: grid;
-            width: 30px;
-            height: 30px;
+            width: 28px;
+            height: 28px;
             place-items: center;
-            border: 3px solid #fff;
+            border: 0;
             border-radius: 50%;
             background: #6258ed;
             color: #fff;
@@ -248,19 +282,21 @@
         }
 
         .instructor-premium .instructor__thumb::before {
-            width: 138px;
-            height: 138px;
-            background: linear-gradient(145deg, #f1efff, #e4e0ff);
+            width: 190px;
+            height: 204px;
+            border-radius: 26px 26px 62px 62px;
+            background: linear-gradient(145deg, #eef0ff, #e7e3ff);
+            bottom: 0;
         }
 
         .instructor-premium .instructor__thumb a {
             display: block;
-            width: 132px;
-            height: 132px;
+            width: 190px;
+            height: 204px;
             overflow: hidden;
-            border: 3px solid #fff;
-            border-radius: 50%;
-            box-shadow: 0 5px 16px rgba(87, 81, 225, .2);
+            border: 0;
+            border-radius: 26px 26px 62px 62px;
+            box-shadow: none;
         }
 
         .instructor-premium .instructor__thumb img {
@@ -274,11 +310,13 @@
             position: relative;
             z-index: 1;
             min-width: 0;
+            align-self: center;
+            padding: 12px 0;
         }
 
         .instructor-premium .instructor__content .title {
-            margin-bottom: 7px;
-            font-size: 21px;
+            margin-bottom: 4px;
+            font-size: 23px;
             line-height: 1.25;
         }
 
@@ -289,10 +327,8 @@
         .instructor-premium .instructor__content .designation {
             display: inline-block;
             margin-bottom: 10px;
-            padding: 5px 12px;
-            border-radius: 999px;
-            background: rgba(99, 82, 238, .1);
-            font-size: 14px;
+            color: #6258ed;
+            font-size: 15px;
             font-weight: 600;
         }
 
