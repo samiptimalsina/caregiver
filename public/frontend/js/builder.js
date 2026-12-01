@@ -307,6 +307,10 @@
             el: '.testimonial-pagination',
             clickable: true,
         },
+        navigation: {
+            nextEl: ".business-testimonial-next",
+            prevEl: ".business-testimonial-prev",
+        },
     });
     /*=============================================
             =        testimonial Active		      =
