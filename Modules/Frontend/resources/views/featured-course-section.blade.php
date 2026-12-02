@@ -29,6 +29,15 @@
                                     <div class="row">
                                         <div class="col-md-12">
                                             <div class="form-group">
+                                                <label for="course_section_sub_title">{{ __('Section Subtitle') }}</label>
+                                                <input type="text" name="course_section_sub_title"
+                                                    id="course_section_sub_title" class="form-control"
+                                                    value="{{ old('course_section_sub_title', $featured?->course_section_sub_title ?? '') }}">
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-12">
+                                            <div class="form-group">
                                                 <label for="name">{{ __('All Courses') }}<span
                                                         class="text-danger"></span></label>
                                                 <select name="all_category" class="form-control" readonly>

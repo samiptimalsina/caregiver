@@ -521,12 +521,12 @@
     if (premiumBrandSlider) {
         var premiumBrandCount = Number(premiumBrandSlider.dataset.brandCount);
         new Swiper(premiumBrandSlider, {
-            slidesPerView: 3,
-            centeredSlides: premiumBrandCount < 3,
+            slidesPerView: 4,
+            centeredSlides: premiumBrandCount < 4,
             spaceBetween: 20,
             speed: 650,
-            loop: premiumBrandCount > 3,
-            autoplay: premiumBrandCount > 1 ? {
+            loop: premiumBrandCount > 4,
+            autoplay: premiumBrandCount > 4 ? {
                 delay: 3200,
                 disableOnInteraction: false,
                 pauseOnMouseEnter: true,
@@ -545,7 +545,7 @@
                     spaceBetween: 16,
                 },
                 992: {
-                    slidesPerView: 3,
+                    slidesPerView: 4,
                     spaceBetween: 20,
                 },
             },

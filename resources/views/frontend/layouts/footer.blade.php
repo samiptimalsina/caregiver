@@ -3,6 +3,7 @@
     $footer_menu_one = menu_get_by_slug('footer-col-one');
     $footer_menu_two = menu_get_by_slug('footer-col-two-1PiTN');
     $footer_menu_three = menu_get_by_slug('footer-col-three');
+    $footerContact = $contact ?? \Modules\Frontend\app\Models\ContactSection::first();
 @endphp
 
 <footer
@@ -54,21 +55,15 @@
                     @endif
                 </div>
                 <div class="col-xl-3 col-lg-4 col-md-6">
+                    @if ($footerContact?->map)
                     <div class="footer__widget">
-                        <h4 class="footer__widget-title">{{ __('Get In Touch') }}</h4>
-                        <div class="footer__contact-content">
-                            <p>{{ $footerSetting?->get_in_touch_text }}</p>
-                            <ul class="list-wrap footer__social">
-                                @foreach (getSocialLinks() as $socialLink)
-                                    <li>
-                                        <a href="{{ $socialLink->link }}" target="_blank">
-                                            <img src="{{ asset($socialLink->icon) }}" alt="img">
-                                        </a>
-                                    </li>
-                                @endforeach
-                            </ul>
+                        <h4 class="footer__widget-title">{{ __('Our Location') }}</h4>
+                        <div class="contact-map" style="height: 200px; margin-top: 0;">
+                            <iframe src="{{ $footerContact->map }}" style="border:0;" allowfullscreen="" loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade" title="{{ __('Our Location') }}"></iframe>
                         </div>
                     </div>
+                    @endif
                 </div>
             </div>
         </div>

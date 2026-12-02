@@ -318,20 +318,30 @@ class CustomerController extends Controller {
     public function update(Request $request, $id) {
         checkAdminHasPermissionAndThrowException('customer.update');
 
+        $user = User::findOrFail($id);
         $rules = [
             'name'  => 'required',
             'email' => ['required', 'email', 'max:255'],
         ];
+        if ($user->role === 'instructor') {
+            $rules['image'] = ['nullable', 'image', 'mimes:jpeg,png,jpg,gif,webp', 'max:2048'];
+        }
         $customMessages = [
             'name.required'    => __('Name is required'),
             'address.required' => __('Address is required'),
             'email.required'   => __('Email is required'),
             'email.email'      => __('Email is not valid'),
             'email.max'        => __('Email maximum 255 character'),
+            'image.image'      => __('The profile image must be an image'),
+            'image.mimes'      => __('The profile image must be a JPG, PNG, GIF, or WEBP file'),
+            'image.max'        => __('The profile image may not be greater than 2048 kilobytes'),
         ];
         $request->validate($rules, $customMessages);
 
-        $user = User::findOrFail($id);
+        if ($user->role === 'instructor' && $request->hasFile('image')) {
+            $user->image = file_upload($request->file('image'), oldFile: $user->image);
+        }
+
         $user->name = $request->name;
         $user->email = $request->email;
         $user->phone = $request->phone;

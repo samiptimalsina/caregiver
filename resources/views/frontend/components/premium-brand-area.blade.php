@@ -6,14 +6,16 @@
                 <span class="premium-brand-kicker">{{ __('Trusted partners') }}</span>
                 <h2>{{ __('Care with standards you can trust') }}</h2>
             </div>
-            <div class="premium-brand-controls">
-                <button class="premium-brand-prev" type="button" aria-label="{{ __('Previous partners') }}">
-                    <i class="fas fa-arrow-left" aria-hidden="true"></i>
-                </button>
-                <button class="premium-brand-next" type="button" aria-label="{{ __('Next partners') }}">
-                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
-                </button>
-            </div>
+            @if ($brands->count() > 4)
+                <div class="premium-brand-controls">
+                    <button class="premium-brand-prev" type="button" aria-label="{{ __('Previous partners') }}">
+                        <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                    </button>
+                    <button class="premium-brand-next" type="button" aria-label="{{ __('Next partners') }}">
+                        <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                    </button>
+                </div>
+            @endif
         </div>
         <div class="swiper-container premium-brand-swiper" data-brand-count="{{ $brands->count() }}">
             <div class="swiper-wrapper">

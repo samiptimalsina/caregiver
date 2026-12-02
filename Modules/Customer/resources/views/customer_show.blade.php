@@ -90,6 +90,19 @@
                                                     value="{{ $user->name }}" class="form-control">
                                             </div>
                                         </div>
+                                        @if ($user->role === 'instructor')
+                                            <div class="col-md-12">
+                                                <div class="form-group">
+                                                    <label for="image">{{ __('Profile Image') }}</label>
+                                                    <input id="image" name="image" type="file"
+                                                        accept="image/jpeg,image/png,image/gif,image/webp"
+                                                        class="form-control">
+                                                    <small class="form-text text-muted">
+                                                        {{ __('Recommended: square image, 300 x 300 px. Maximum file size: 2 MB. JPG, PNG, GIF, or WEBP.') }}
+                                                    </small>
+                                                </div>
+                                            </div>
+                                        @endif
                                         <div class="col-md-6">
                                             <div class="form-group">
                                                 <label for="email">{{ __('Email') }} <code>*</code></label>

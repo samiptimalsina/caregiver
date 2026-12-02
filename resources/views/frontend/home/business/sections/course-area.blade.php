@@ -3,7 +3,7 @@
         <div class="section__title-wrap">
             <div class="row justify-content-center">
                 <div class="section__title text-center mb-50">
-                    <span class="sub-title">{{ __('10,000+ unique online courses') }}</span>
+                    <span class="sub-title">{{ $featuredCourse?->course_section_sub_title ?: __('10,000+ unique online courses') }}</span>
                     <h2 class="title bold">{{ __('Our Most Popular Courses') }}</h2>
                 </div>
                 <div class="courses__nav">

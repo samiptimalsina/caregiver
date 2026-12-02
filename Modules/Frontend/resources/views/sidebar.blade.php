@@ -13,6 +13,7 @@
                 'admin.contact-section.*',
                 'admin.newsletter-section.*',
                 'admin.featured-instructor-section.*',
+                'admin.gallery.*',
             ],
             'active',
         ) }}">
@@ -20,6 +21,9 @@
                 class="fas fa-puzzle-piece"></i><span>{{ __('Sections') }}</span></a>
 
         <ul class="dropdown-menu">
+            <li class="{{ isRoute('admin.gallery.*', 'active') }}">
+                <a class="nav-link" href="{{ route('admin.gallery.index') }}">{{ __('Media Gallery') }}</a>
+            </li>
             @if(DEFAULT_HOMEPAGE != ThemeList::BUSINESS->value)
                 <li class="{{ isRoute('admin.hero-section.*', 'active') }}">
                     <a class="nav-link" href="{{ route('admin.hero-section.index', ['code' => 'en']) }}">

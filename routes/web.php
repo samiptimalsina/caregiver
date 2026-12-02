@@ -33,6 +33,7 @@ use App\Http\Controllers\Frontend\InstructorAnnouncementController;
 use App\Http\Controllers\Frontend\InstructorLiveCredentialController;
 use App\Http\Controllers\Frontend\InstructorProfileSettingController;
 use Modules\PageBuilder\app\Http\Controllers\PageBuilderController;
+use Modules\Frontend\app\Http\Controllers\GalleryController;
 
 Route::group(['middleware' => 'maintenance.mode'], function () {
 
@@ -78,7 +79,7 @@ Route::group(['middleware' => 'maintenance.mode'], function () {
     Route::get('about-us', [AboutPageController::class, 'index'])->name('about-us');
     Route::get('faq', [PublicPagesController::class, 'faq'])->name('faq');
     Route::get('our-partners', [PublicPagesController::class, 'partners'])->name('partners');
-    Route::get('gallery', fn () => app(PageBuilderController::class)->show('gallery'))->name('gallery');
+    Route::get('gallery', [GalleryController::class, 'show'])->name('gallery');
     Route::get('notices', fn () => app(PageBuilderController::class)->show('notices'))->name('notices');
     Route::get('book-appointment', [AppointmentController::class, 'create'])->name('appointment.create');
     Route::post('book-appointment', [AppointmentController::class, 'store'])->name('appointment.store');
