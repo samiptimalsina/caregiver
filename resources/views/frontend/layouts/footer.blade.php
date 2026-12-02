@@ -49,10 +49,126 @@
         outline: 2px solid rgba(255, 255, 255, 0.85);
         outline-offset: 3px;
     }
+
+    .footer-contact-strip {
+        position: relative;
+        overflow: hidden;
+        padding: 18px 0;
+        background: linear-gradient(105deg, #111a38 0%, #111a38 62%, #3b9c3d 100%);
+    }
+
+    .footer-contact-strip__grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        align-items: center;
+    }
+
+    .footer-contact-strip__item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+        padding: 0 24px;
+        color: #fff;
+    }
+
+    .footer-contact-strip__item + .footer-contact-strip__item {
+        border-left: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .footer-contact-strip__icon {
+        display: inline-flex;
+        flex: 0 0 46px;
+        width: 46px;
+        height: 46px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: #a52bb7;
+        color: #fff;
+        font-size: 19px;
+    }
+
+    .footer-contact-strip__copy {
+        display: flex;
+        min-width: 0;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .footer-contact-strip__label {
+        color: rgba(255, 255, 255, 0.72);
+        font-size: 13px;
+        line-height: 1.2;
+    }
+
+    .footer-contact-strip__value,
+    .footer-contact-strip__value:hover {
+        overflow-wrap: anywhere;
+        color: #fff;
+        font-size: 15px;
+        font-weight: 500;
+        line-height: 1.35;
+    }
+
+    @media (max-width: 767.98px) {
+        .footer-contact-strip {
+            background: linear-gradient(145deg, #111a38, #247c42);
+        }
+
+        .footer-contact-strip__grid {
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        .footer-contact-strip__item {
+            padding: 0;
+        }
+
+        .footer-contact-strip__item + .footer-contact-strip__item {
+            border-left: 0;
+        }
+    }
 </style>
 
 <footer
     class="footer__area {{ $hasOverlappingFooter ? 'footer__area-two' : '' }}">
+
+    @if ($footerSetting?->address || $setting?->site_email || $footerSetting?->phone)
+        <div class="footer-contact-strip">
+            <div class="container">
+                <div class="footer-contact-strip__grid">
+                    @if ($footerSetting?->address)
+                        <div class="footer-contact-strip__item">
+                            <span class="footer-contact-strip__icon" aria-hidden="true"><i class="fas fa-map-marker-alt"></i></span>
+                            <span class="footer-contact-strip__copy">
+                                <span class="footer-contact-strip__label">{{ __('Visit Our Clinic') }}</span>
+                                <span class="footer-contact-strip__value">{{ $footerSetting->address }}</span>
+                            </span>
+                        </div>
+                    @endif
+                    @if ($setting?->site_email)
+                        <div class="footer-contact-strip__item">
+                            <span class="footer-contact-strip__icon" aria-hidden="true"><i class="fas fa-envelope"></i></span>
+                            <span class="footer-contact-strip__copy">
+                                <span class="footer-contact-strip__label">{{ __('General Inquiries') }}</span>
+                                <a class="footer-contact-strip__value" href="mailto:{{ $setting->site_email }}">{{ $setting->site_email }}</a>
+                            </span>
+                        </div>
+                    @endif
+                    @if ($footerSetting?->phone)
+                        <div class="footer-contact-strip__item">
+                            <span class="footer-contact-strip__icon" aria-hidden="true"><i class="fas fa-phone-alt"></i></span>
+                            <span class="footer-contact-strip__copy">
+                                <span class="footer-contact-strip__label">{{ __('Contact Us') }}</span>
+                                <a class="footer-contact-strip__value" href="tel:{{ preg_replace('/[^0-9+]/', '', $footerSetting->phone) }}">{{ $footerSetting->phone }}</a>
+                            </span>
+                        </div>
+                    @endif
+                </div>
+            </div>
+        </div>
+    @endif
 
     <div class="footer__top">
         <div class="container">
@@ -64,10 +180,6 @@
                         </div>
                         <div class="footer__content">
                             <p>{{ $footerSetting?->footer_text }}</p>
-                            <ul class="list-wrap">
-                                <li>{{ $footerSetting?->address }}</li>
-                                <li>{{ $footerSetting?->phone }}</li>
-                            </ul>
                         </div>
                     </div>
                 </div>
