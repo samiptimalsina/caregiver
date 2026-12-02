@@ -54,7 +54,7 @@
         position: relative;
         overflow: hidden;
         padding: 18px 0;
-        background: linear-gradient(105deg, #111a38 0%, #111a38 62%, #3b9c3d 100%);
+        background: transparent;
     }
 
     .footer-contact-strip__grid {
@@ -84,8 +84,8 @@
         align-items: center;
         justify-content: center;
         border-radius: 50%;
-        background: #a52bb7;
-        color: #fff;
+        background: var(--tg-theme-primary);
+        color: var(--tg-common-color-white, #fff);
         font-size: 19px;
     }
 
@@ -97,7 +97,7 @@
     }
 
     .footer-contact-strip__label {
-        color: rgba(255, 255, 255, 0.72);
+        color: color-mix(in srgb, var(--tg-common-color-white, #fff) 72%, transparent);
         font-size: 13px;
         line-height: 1.2;
     }
@@ -105,17 +105,13 @@
     .footer-contact-strip__value,
     .footer-contact-strip__value:hover {
         overflow-wrap: anywhere;
-        color: #fff;
+        color: var(--tg-common-color-white, #fff);
         font-size: 15px;
         font-weight: 500;
         line-height: 1.35;
     }
 
     @media (max-width: 767.98px) {
-        .footer-contact-strip {
-            background: linear-gradient(145deg, #111a38, #247c42);
-        }
-
         .footer-contact-strip__grid {
             grid-template-columns: 1fr;
             gap: 16px;
