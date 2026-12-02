@@ -25,6 +25,7 @@ class BannerSectionController extends Controller {
     public function update(Request $request) {
         checkAdminHasPermissionAndThrowException('section.management');
         $request->validate([
+            'status'           => ['required', 'boolean'],
             'instructor_image' => ['nullable', 'image', 'max:2048'],
             'student_image'    => ['nullable', 'image', 'max:2048'],
             'bg_image'         => ['nullable', 'image', 'max:2048'],
@@ -46,7 +47,10 @@ class BannerSectionController extends Controller {
         // Update global content
         $global_content = $this->updateSectionContent($section?->global_content, $request, ['video_url'], ['instructor_image', 'student_image','bg_image']);
 
-        $section->update(['global_content' => $global_content]);
+        $section->update([
+            'global_content' => $global_content,
+            'status' => $request->boolean('status'),
+        ]);
 
         return $this->redirectWithMessage(RedirectType::UPDATE->value);
     }

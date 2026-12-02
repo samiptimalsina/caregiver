@@ -1,3 +1,4 @@
+@if ($newsletterSection?->status)
 <section class="newsletter__area">
   <div class="container">
       <div class="row align-items-center">
@@ -29,3 +30,4 @@
           data-aos-delay="400">
   </div>
 </section>
+@endif

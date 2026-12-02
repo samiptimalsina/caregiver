@@ -13,7 +13,7 @@ class SectionHelper {
         return Cache::remember($cacheKey, now()->addHours($hours), function () use ($lang, $theme_name) {
             $sections = Section::whereHas("home", function ($q) use ($theme_name) {
                 $q->where('slug', $theme_name);
-            })->select('sections.id', 'sections.name', 'sections.global_content', 'sections.home_id')
+            })->select('sections.id', 'sections.name', 'sections.global_content', 'sections.home_id', 'sections.status')
                 ->selectRaw("t.content as translation_content")
                 ->leftJoin('section_translations as t', function ($q) {
                     $q->on('t.section_id', '=', 'sections.id')

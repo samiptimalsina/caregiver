@@ -27,9 +27,9 @@ class NewsLetterSectionController extends Controller {
     public function update(Request $request) {
         checkAdminHasPermissionAndThrowException('section.management');
         $request->validate([
-            'image' => 'required|image|mimetypes:image/jpeg,image/png,image/gif,image/webp,image/svg+xml|max:2048',
+            'status' => 'required|boolean',
+            'image' => 'nullable|image|mimetypes:image/jpeg,image/png,image/gif,image/webp,image/svg+xml|max:2048',
         ], [
-            'image.required' => __('The image is required.'),
             'image.image'    => __('The image is not valid.'),
             'image.max'      => __('The image is too large.'),
         ]);
@@ -38,7 +38,10 @@ class NewsLetterSectionController extends Controller {
         // Update global content
         $global_content = $this->updateSectionContent($section?->global_content, $request, [], ['image']);
 
-        $section->update(['global_content' => $global_content]);
+        $section->update([
+            'global_content' => $global_content,
+            'status' => $request->boolean('status'),
+        ]);
 
         return $this->redirectWithMessage(RedirectType::UPDATE->value);
     }

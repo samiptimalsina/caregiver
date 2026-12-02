@@ -45,7 +45,7 @@
         <!-- fact-area-end -->
     @endif
 
-    @if ($sectionSetting?->banner_section)
+    @if ($sectionSetting?->banner_section && $bannerSection?->status)
         <!-- instructor-area-two -->
         @include('frontend.home.university.sections.join-us-area')
         <!-- instructor-area-two-end -->

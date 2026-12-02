@@ -1,3 +1,4 @@
+@if ($newsletterSection?->status)
 <section class="newsletter__area-three">
     <div class="container">
         <div class="newsletter__inner-wrap newsletter__inner-wrap-two">
@@ -13,3 +14,4 @@
         </div>
     </div>
 </section>
+@endif

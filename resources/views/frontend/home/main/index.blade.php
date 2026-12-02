@@ -64,7 +64,7 @@
         <!-- features-area-end -->
     @endif
 
-    @if ($sectionSetting?->banner_section)
+    @if ($sectionSetting?->banner_section && $bannerSection?->status)
         <!-- instructor-area-two -->
         @include('frontend.home.main.sections.instructor-area-two')
         <!-- instructor-area-two-end -->

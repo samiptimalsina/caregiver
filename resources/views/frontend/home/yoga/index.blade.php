@@ -30,7 +30,7 @@
         @include('frontend.home.yoga.sections.course-area')
         <!-- course-area-end -->
     @endif
-    @if ($sectionSetting?->banner_section)
+    @if ($sectionSetting?->banner_section && $bannerSection?->status)
         <!-- instructor-area-two -->
         @include('frontend.home.yoga.sections.join-us')
         <!-- instructor-area-two-end -->
@@ -60,7 +60,7 @@
         @include('frontend.home.yoga.sections.blog-area')
         <!-- blog-area-end -->
     @endif
-    @if ($sectionSetting?->banner_section)
+    @if ($sectionSetting?->banner_section && $bannerSection?->status)
         <!-- instructor-area-two -->
         @include('frontend.home.yoga.sections.join-us-two')
         <!-- instructor-area-two-end -->

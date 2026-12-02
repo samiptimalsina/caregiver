@@ -96,7 +96,7 @@
             <!-- contact-map -->
             @if($contact?->map)
             <div class="contact-map">
-                <iframe src="{{ $contact?->map }}" style="border:0;" allowfullscreen="" loading="lazy"
+                <iframe src="{{ $contact?->map }}" style="border:0; filter:none;" allowfullscreen="" loading="lazy"
                     referrerpolicy="no-referrer-when-downgrade"></iframe>
             </div>
             @endif

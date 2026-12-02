@@ -59,7 +59,7 @@
                     <div class="footer__widget">
                         <h4 class="footer__widget-title">{{ __('Our Location') }}</h4>
                         <div class="contact-map" style="height: 200px; margin-top: 0;">
-                            <iframe src="{{ $footerContact->map }}" style="border:0;" allowfullscreen="" loading="lazy"
+                            <iframe src="{{ $footerContact->map }}" style="border:0; filter:none;" allowfullscreen="" loading="lazy"
                                 referrerpolicy="no-referrer-when-downgrade" title="{{ __('Our Location') }}"></iframe>
                         </div>
                     </div>

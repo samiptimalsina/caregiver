@@ -26,6 +26,16 @@
                                     enctype="multipart/form-data">
                                     @csrf
                                     @method('PUT')
+                                    <div class="form-group">
+                                        <label>{{ __('Show Banner Section on Frontend') }}</label>
+                                        <select name="status" class="form-control" required>
+                                            <option value="1" @selected(old('status', $bannerSection?->status ?? 1) == 1)>{{ __('Show') }}</option>
+                                            <option value="0" @selected(old('status', $bannerSection?->status ?? 1) == 0)>{{ __('Hide') }}</option>
+                                        </select>
+                                        @error('status')
+                                            <span class="text-danger">{{ $message }}</span>
+                                        @enderror
+                                    </div>
                                     <div class="row">
                                         <div class="col-md-3">
                                             <div class="form-group">

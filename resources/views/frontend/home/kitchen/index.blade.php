@@ -25,7 +25,7 @@
         @include('frontend.home.kitchen.sections.about-area')
         <!-- about-area-end -->
     @endif
-    @if ($sectionSetting?->banner_section)
+    @if ($sectionSetting?->banner_section && $bannerSection?->status)
         <!-- instructor-area-two -->
         @include('frontend.home.kitchen.sections.join-us')
         <!-- instructor-area-two-end -->

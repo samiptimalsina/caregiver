@@ -26,6 +26,16 @@
                                     enctype="multipart/form-data">
                                     @csrf
                                     @method('PUT')
+                                    <div class="form-group">
+                                        <label>{{ __('Show Newsletter Section on Frontend') }}</label>
+                                        <select name="status" class="form-control" required>
+                                            <option value="1" @selected(old('status', $newsletter?->status ?? 1) == 1)>{{ __('Show') }}</option>
+                                            <option value="0" @selected(old('status', $newsletter?->status ?? 1) == 0)>{{ __('Hide') }}</option>
+                                        </select>
+                                        @error('status')
+                                            <span class="text-danger">{{ $message }}</span>
+                                        @enderror
+                                    </div>
                                     <div class="col-md-3">
                                         <div class="form-group">
                                             <label>{{ __('Image') }} <br><code>({{ __('Recommended') }}: 290X280 PX)</code></label>

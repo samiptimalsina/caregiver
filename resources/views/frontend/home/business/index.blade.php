@@ -26,7 +26,7 @@
         <!-- course-area-end -->
     @endif
 
-    @if ($sectionSetting?->banner_section)
+    @if ($sectionSetting?->banner_section && $bannerSection?->status)
         <!-- instructor-area-two -->
         @include('frontend.home.business.sections.join-us')
         <!-- instructor-area-two-end -->
@@ -66,7 +66,7 @@
         @include('frontend.home.business.sections.blog-area')
         <!-- blog-area-end -->
     @endif
-    @if ($sectionSetting?->banner_section)
+    @if ($sectionSetting?->banner_section && $bannerSection?->status)
         <!-- instructor-area-two -->
         <section class="newsletter__area-two">
             <div class="container">
