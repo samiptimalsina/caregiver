@@ -138,7 +138,7 @@ export default (editor, { folderName, fileName }, baseUrl) => {
                         <div class="section__title-wrap">
                             <div class="row justify-content-center">
                                 <div class="section__title text-center mb-50">
-                                    <span class="sub-title">${this.get('sub_title')}</span>
+                                    <span class="sub-title"><!-- DYNAMIC_PART_START:course-three-subtitle -->${this.get('sub_title')}<!-- DYNAMIC_PART_END --></span>
                                     <h2 class="title bold">${this.get('title')}</h2>
                                 </div>
                             </div>
