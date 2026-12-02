@@ -9,6 +9,7 @@ use Modules\Currency\database\seeders\CurrencySeeder;
 use Modules\Language\database\seeders\LanguageSeeder;
 use Modules\GlobalSetting\database\seeders\SeoInfoSeeder;
 use Modules\Menubuilder\database\seeders\MenubuilderSeeder;
+use Modules\Menubuilder\database\seeders\GalleryMenuSeeder;
 use Modules\Frontend\database\seeders\HomePagesSectionSeeder;
 use Modules\GlobalSetting\database\seeders\SmsTemplateSeeder;
 use Modules\GlobalSetting\database\seeders\EmailTemplateSeeder;
@@ -49,6 +50,7 @@ class DatabaseSeeder extends Seeder
             CertificateBuilderItemSeeder::class,
             FeaturedInstructorSectionSeeder::class,
             MenubuilderSeeder::class,
+            GalleryMenuSeeder::class,
             InstructorRequestSeeder::class,
             BadgeSeeder::class,
             NirvanCaregiverContentSeeder::class,

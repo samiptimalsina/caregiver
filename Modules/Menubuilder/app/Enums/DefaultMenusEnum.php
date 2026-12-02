@@ -29,6 +29,10 @@ enum DefaultMenusEnum: string {
                 'url' => '/contact',
             ],
             (object) [
+                'name' => __('Gallery'),
+                'url' => '/gallery',
+            ],
+            (object) [
                 'name' => __('All Instructors'),
                 'url' => '/all-instructors',
             ],
