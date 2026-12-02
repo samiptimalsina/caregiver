@@ -4,10 +4,15 @@
     $footer_menu_two = menu_get_by_slug('footer-col-two-1PiTN');
     $footer_menu_three = menu_get_by_slug('footer-col-three');
     $footerContact = $contact ?? \Modules\Frontend\app\Models\ContactSection::first();
+    $hasOverlappingFooter = Route::is('home') && in_array(
+        Cache::get('setting')?->site_theme,
+        [\App\Enums\ThemeList::ONLINE->value, \App\Enums\ThemeList::KITCHEN->value],
+        true
+    );
 @endphp
 
 <footer
-    class="footer__area {{ Cache::get('setting')?->site_theme && Route::is('home') == 'theme-two' ? 'footer__area-two' : '' }}">
+    class="footer__area {{ $hasOverlappingFooter ? 'footer__area-two' : '' }}">
 
     <div class="footer__top">
         <div class="container">
@@ -62,6 +67,18 @@
                             <iframe src="{{ $footerContact->map }}" style="border:0; filter:none;" allowfullscreen="" loading="lazy"
                                 referrerpolicy="no-referrer-when-downgrade" title="{{ __('Our Location') }}"></iframe>
                         </div>
+                        @php($socialLinks = getSocialLinks())
+                        @if ($socialLinks->isNotEmpty())
+                            <ul class="list-wrap footer__social footer__social-two" style="margin-top: 18px; margin-bottom: 0;">
+                                @foreach ($socialLinks as $socialLink)
+                                    <li>
+                                        <a href="{{ $socialLink->link }}" target="_blank" rel="noopener noreferrer" aria-label="{{ __('Social media link') }}">
+                                            <img src="{{ asset($socialLink->icon) }}" alt="" style="width: 18px; height: 18px; object-fit: contain;">
+                                        </a>
+                                    </li>
+                                @endforeach
+                            </ul>
+                        @endif
                     </div>
                     @endif
                 </div>
