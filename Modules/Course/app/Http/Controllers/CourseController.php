@@ -12,6 +12,7 @@ use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Session;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 use Modules\Course\app\Http\Requests\CourseStoreRequest;
 use Modules\Course\app\Models\CourseCategory;
@@ -291,6 +292,63 @@ class CourseController extends Controller {
         $course->is_approved = $request->status;
         $course->save();
         return response(['status' => 'success', 'message' => __('Updated successfully')]);
+    }
+
+    public function bulkAction(Request $request)
+    {
+        checkAdminHasPermissionAndThrowException('course.management');
+
+        $validated = $request->validate([
+            'action' => ['required', Rule::in(['approve', 'delete'])],
+            'course_ids' => ['required', 'array', 'min:1'],
+            'course_ids.*' => [
+                'required',
+                'integer',
+                'distinct',
+                Rule::exists('courses', 'id')->whereNull('deleted_at'),
+            ],
+        ]);
+
+        $courses = Course::whereIn('id', $validated['course_ids'])->get();
+
+        if ($validated['action'] === 'approve') {
+            foreach ($courses as $course) {
+                $course->is_approved = 'approved';
+                $course->save();
+            }
+
+            return redirect()->back()->with([
+                'messege' => __(':count courses approved successfully.', ['count' => $courses->count()]),
+                'alert-type' => 'success',
+            ]);
+        }
+
+        $deleted = 0;
+        $enrolledCourseIds = Course::whereIn('id', $validated['course_ids'])
+            ->whereHas('enrollments')
+            ->pluck('id')
+            ->all();
+        $enrolledCourseIds = array_fill_keys($enrolledCourseIds, true);
+        $skipped = count($enrolledCourseIds);
+
+        foreach ($courses as $course) {
+            if (isset($enrolledCourseIds[$course->id])) {
+                continue;
+            }
+
+            $course->delete();
+            $deleted++;
+        }
+
+        $message = __(':count courses deleted.', ['count' => $deleted]);
+        if ($skipped > 0) {
+            $message .= ' ' . __(':count courses were not deleted because they have enrollments.', ['count' => $skipped]);
+        }
+
+        return redirect()->back()->with([
+            'messege' => $message,
+            'alert-type' => $deleted > 0 ? 'success' : 'error',
+        ]);
     }
 
     function destroy(string $id) {

@@ -126,10 +126,23 @@
                                 </div>
                             </div>
                             <div class="card-body">
+                                <form action="{{ route('admin.courses.bulk-action') }}" method="POST" id="course-bulk-form">
+                                    @csrf
+                                    <div class="d-flex justify-content-end align-items-center mb-3">
+                                        <select name="action" id="course-bulk-action" class="form-control mr-2" style="max-width: 220px" required>
+                                            <option value="">{{ __('Bulk Actions') }}</option>
+                                            <option value="approve">{{ __('Approve Selected') }}</option>
+                                            <option value="delete">{{ __('Delete Selected') }}</option>
+                                        </select>
+                                        <button type="submit" class="btn btn-primary">{{ __('Apply') }}</button>
+                                    </div>
                                 <div class="table-responsive max-h-400">
                                     <table class="table table-striped">
                                         <thead>
                                             <tr>
+                                                <th>
+                                                    <input type="checkbox" id="select-all-courses" aria-label="{{ __('Select all courses on this page') }}">
+                                                </th>
                                                 <th>{{ __('SN') }}</th>
                                                 <th class="course-table-title">{{ __('Title') }}</th>
                                                 <th>{{ __('Instructor') }}</th>
@@ -145,6 +158,10 @@
                                         <tbody>
                                             @forelse ($courses as $course)
                                                 <tr>
+                                                    <td>
+                                                        <input type="checkbox" class="course-select" name="course_ids[]"
+                                                            value="{{ $course->id }}" aria-label="{{ __('Select :course', ['course' => $course->title]) }}">
+                                                    </td>
                                                     <td>{{ $loop->index + 1 }}</td>
                                                     <td class="course-table-title">
                                                         <span>{{ truncate($course->title) }}</span>
@@ -214,7 +231,7 @@
                                                 </tr>
                                             @empty
                                                 <x-empty-table :name="__('Couse Filter')" route="admin.course-filter.create"
-                                                    create="no" :message="__('No data found!')" colspan="11"></x-empty-table>
+                                                    create="no" :message="__('No data found!')" colspan="12"></x-empty-table>
                                             @endforelse
                                         </tbody>
                                     </table>
@@ -222,6 +239,7 @@
                                 <div class="float-right">
                                     {{ $courses->links() }}
                                 </div>
+                                </form>
                             </div>
                         </div>
                     </div>
@@ -235,4 +253,34 @@
     <script src="{{ asset('global/js/jquery-ui.min.js') }}"></script>
     <script src="{{ asset('backend/js/default/courses.js') }}"></script>
     <script src="{{ asset('backend/js/sweetalert.js') }}"></script>
+    <script>
+        $(function () {
+            $('#select-all-courses').on('change', function () {
+                $('.course-select').prop('checked', this.checked);
+            });
+
+            $('.course-select').on('change', function () {
+                const checkboxes = $('.course-select');
+                const selectedCount = checkboxes.filter(':checked').length;
+                $('#select-all-courses')
+                    .prop('checked', selectedCount === checkboxes.length)
+                    .prop('indeterminate', selectedCount > 0 && selectedCount < checkboxes.length);
+            });
+
+            $('#course-bulk-form').on('submit', function (event) {
+                const action = $('#course-bulk-action').val();
+                const selectedCount = $('.course-select:checked').length;
+
+                if (!selectedCount) {
+                    event.preventDefault();
+                    toastr.error(@json(__('Select at least one course.')));
+                    return;
+                }
+
+                if (action === 'delete' && !window.confirm(@json(__('Delete the selected courses? Courses with enrollments will be skipped.')))) {
+                    event.preventDefault();
+                }
+            });
+        });
+    </script>
 @endpush
