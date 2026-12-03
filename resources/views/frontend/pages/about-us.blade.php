@@ -63,6 +63,124 @@
     </section>
     <!-- about-area-end -->
 
+    <!-- mission-vision-area -->
+    <section class="about-mission section-py-120">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-xl-7">
+                    <div class="section__title text-center mb-50">
+                        <span class="sub-title">{{ __('Our Purpose') }}</span>
+                        <h2 class="title">{{ __('Mission & Vision') }}</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-6">
+                    <div class="about-mission__card">
+                        <span class="about-mission__number">01</span>
+                        <h3>{{ __('Our Mission') }}</h3>
+                        <p>{{ __('Our mission is to empower individuals with comprehensive skills while nurturing them with life-saving techniques, quick response, values, ethics and overall personality development. Through rigorous theoretical classes, practical training and community engagement, we aim to create compassionate, confident and responsible leaders ready to provide excellent service, especially in the healthcare sector.') }}</p>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="about-mission__card">
+                        <span class="about-mission__number">02</span>
+                        <h3>{{ __('Our Vision') }}</h3>
+                        <p>{{ __('We envision a future where Nirvan generates enough skilled workers to meet growing local and global job demand. We aspire to build strong candidates dedicated to delivering the highest quality care in hospitals, elderly homes, rehabilitation centres, private companies and beyond, while establishing a trusted name in education and service.') }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- mission-vision-area-end -->
+
+    <!-- board-message-area -->
+    <section class="board-message section-py-120">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-xl-8">
+                    <div class="board-message__card">
+                        <span class="sub-title">{{ __('Message From Board Directors') }}</span>
+                        <h2 class="title">{{ __('A Career Built for Purpose') }}</h2>
+                        <p>{{ __('We would like to invite all the youths to Nirvan if they are struggling with finances and building a stable career in Nepal or abroad, and also if they are in search of peace and harmony with their body, mind and soul. As Nirvan, we aim a little higher than just uplifting careers because we believe in working towards holistic wellbeing and long-term contribution to the consciousness of humanity.') }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- board-message-area-end -->
+
+    <!-- board-directors-area -->
+    <section class="about-people section-py-120">
+        @php
+            $boardDirectors = [
+                ['name' => 'Amod Bhatta', 'role' => 'Board Member', 'description' => 'Strategic leader dedicated to advancing healthcare education in Nepal.'],
+                ['name' => 'Dr. Himal Bhatta', 'role' => 'Board Member', 'description' => 'Bringing medical expertise and strategic vision to our training programs.'],
+                ['name' => 'Dr. Jyoti Sah', 'role' => 'Board Member', 'description' => 'Dedicated to improving healthcare outcomes through quality education and training.'],
+                ['name' => 'Rajendra Chataut', 'role' => 'Board Member', 'description' => 'Passionate about building sustainable healthcare training ecosystems in Nepal.'],
+            ];
+        @endphp
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-xl-7">
+                    <div class="section__title text-center mb-50">
+                        <span class="sub-title">{{ __('Board of Directors') }}</span>
+                        <h2 class="title">{{ __('Our Leadership Team') }}</h2>
+                        <p>{{ __('Dedicated professionals guiding our mission to provide exceptional caregiver training and healthcare education.') }}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row justify-content-center">
+                @foreach ($boardDirectors as $index => $director)
+                    <div class="col-xl-3 col-lg-6 col-md-6">
+                        <article class="about-person-card">
+                            <span class="about-person-card__number">{{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}</span>
+                            <h3>{{ $director['name'] }}</h3>
+                            <span class="designation">{{ __($director['role']) }}</span>
+                            <p>{{ __($director['description']) }}</p>
+                        </article>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+    <!-- board-directors-area-end -->
+
+    <!-- expert-team-area -->
+    <section class="about-team section-py-120">
+        @php
+            $ourTeam = [
+                ['name' => 'RN Bishnu Khadka', 'role' => 'US Registered Nurse | NCLEX Instructor | Caregiver Instructor', 'description' => 'Committed to excellence in caregiver training and healthcare education with years of practical nursing experience.'],
+                ['name' => 'RN Bipana Budha Magar', 'role' => 'US Registered Nurse | NCLEX Instructor | Caregiver Instructor', 'description' => 'Dedicated to mentoring future nurses and caregivers through comprehensive, patient-centered education.'],
+                ['name' => 'Dr. Jiba Subedi', 'role' => 'Yoga Instructor', 'description' => 'Expert in holistic wellness and therapeutic yoga, integrating mind-body practices for caregiver well-being.'],
+                ['name' => 'Mr. Amod Bhatta', 'role' => 'Yoga Instructor', 'description' => 'Passionate about promoting physical and mental health through yoga, with a focus on stress relief and flexibility.'],
+            ];
+        @endphp
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-xl-7">
+                    <div class="section__title text-center mb-50">
+                        <span class="sub-title">{{ __('Our Team') }}</span>
+                        <h2 class="title">{{ __('Meet Our Expert Instructors') }}</h2>
+                        <p>{{ __('Learn from experienced healthcare professionals, certified trainers and industry experts dedicated to preparing you for a successful caregiving career.') }}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row justify-content-center">
+                @foreach ($ourTeam as $member)
+                    <div class="col-xl-3 col-lg-6 col-md-6">
+                        <article class="about-person-card about-team__card">
+                            <h3>{{ $member['name'] }}</h3>
+                            <span class="designation">{{ __($member['role']) }}</span>
+                            <p>{{ __($member['description']) }}</p>
+                        </article>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+    <!-- expert-team-area-end -->
+
     @include('frontend.components.premium-brand-area')
 
 
@@ -291,4 +409,80 @@
     </section>
     @endif
     <!-- newsletter-area-end -->
+@push('styles')
+<style>
+    .about-mission { background: #f7f7fb; }
+    .about-mission__card {
+        height: 100%;
+        position: relative;
+        padding: 42px 40px;
+        border-radius: 12px;
+        background: #fff;
+        border: 1px solid #ebeaf2;
+        box-shadow: 0 16px 40px rgba(24, 25, 28, .06);
+    }
+    .about-mission__number,
+    .about-person-card__number {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 46px;
+        height: 46px;
+        margin-bottom: 22px;
+        border-radius: 50%;
+        background: #6958d6;
+        color: #fff;
+        font-weight: 700;
+    }
+    .about-mission__card h3,
+    .about-person-card h3 {
+        margin-bottom: 12px;
+        color: #161439;
+        font-size: 24px;
+    }
+    .board-message {
+        background: #161439;
+        color: #fff;
+    }
+    .board-message__card {
+        padding: 20px 20px;
+        text-align: center;
+    }
+    .board-message__card .sub-title,
+    .board-message__card .title { color: #fff; }
+    .board-message__card p {
+        max-width: 760px;
+        margin: 0 auto;
+        color: #e8e7f1;
+        font-size: 18px;
+        line-height: 1.75;
+    }
+    .about-people { background: #fff; }
+    .about-team { background: #f7f7fb; }
+    .about-person-card {
+        height: 100%;
+        min-height: 250px;
+        margin-bottom: 24px;
+        padding: 32px 28px;
+        border-radius: 10px;
+        background: #fff;
+        border: 1px solid #ebeaf2;
+        text-align: left;
+    }
+    .about-team__card {
+        background: #fff;
+        min-height: 235px;
+    }
+    .about-person-card .designation {
+        display: block;
+        margin-bottom: 14px;
+        color: #6958d6;
+        font-weight: 600;
+    }
+    @media (max-width: 575px) {
+        .about-mission__card { padding: 30px 24px; }
+        .board-message__card p { font-size: 16px; }
+    }
+</style>
+@endpush
 @endsection
