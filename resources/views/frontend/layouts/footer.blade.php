@@ -69,11 +69,11 @@
         gap: 12px;
         min-width: 0;
         padding: 0 24px;
-        color: #fff;
+        color: var(--tg-common-color-white, #fff);
     }
 
     .footer-contact-strip__item + .footer-contact-strip__item {
-        border-left: 1px solid rgba(255, 255, 255, 0.08);
+        border-left: 1px solid color-mix(in srgb, var(--tg-common-color-white, #fff) 8%, transparent);
     }
 
     .footer-contact-strip__icon {
@@ -129,42 +129,6 @@
 
 <footer
     class="footer__area {{ $hasOverlappingFooter ? 'footer__area-two' : '' }}">
-
-    @if ($footerSetting?->address || $setting?->site_email || $footerSetting?->phone)
-        <div class="footer-contact-strip">
-            <div class="container">
-                <div class="footer-contact-strip__grid">
-                    @if ($footerSetting?->address)
-                        <div class="footer-contact-strip__item">
-                            <span class="footer-contact-strip__icon" aria-hidden="true"><i class="fas fa-map-marker-alt"></i></span>
-                            <span class="footer-contact-strip__copy">
-                                <span class="footer-contact-strip__label">{{ __('Visit Our Clinic') }}</span>
-                                <span class="footer-contact-strip__value">{{ $footerSetting->address }}</span>
-                            </span>
-                        </div>
-                    @endif
-                    @if ($setting?->site_email)
-                        <div class="footer-contact-strip__item">
-                            <span class="footer-contact-strip__icon" aria-hidden="true"><i class="fas fa-envelope"></i></span>
-                            <span class="footer-contact-strip__copy">
-                                <span class="footer-contact-strip__label">{{ __('General Inquiries') }}</span>
-                                <a class="footer-contact-strip__value" href="mailto:{{ $setting->site_email }}">{{ $setting->site_email }}</a>
-                            </span>
-                        </div>
-                    @endif
-                    @if ($footerSetting?->phone)
-                        <div class="footer-contact-strip__item">
-                            <span class="footer-contact-strip__icon" aria-hidden="true"><i class="fas fa-phone-alt"></i></span>
-                            <span class="footer-contact-strip__copy">
-                                <span class="footer-contact-strip__label">{{ __('Contact Us') }}</span>
-                                <a class="footer-contact-strip__value" href="tel:{{ preg_replace('/[^0-9+]/', '', $footerSetting->phone) }}">{{ $footerSetting->phone }}</a>
-                            </span>
-                        </div>
-                    @endif
-                </div>
-            </div>
-        </div>
-    @endif
 
     <div class="footer__top">
         <div class="container">
@@ -233,6 +197,41 @@
             </div>
         </div>
     </div>
+    @if ($footerSetting?->address || $setting?->site_email || $footerSetting?->phone)
+        <div class="footer-contact-strip">
+            <div class="container">
+                <div class="footer-contact-strip__grid">
+                    @if ($footerSetting?->address)
+                        <div class="footer-contact-strip__item">
+                            <span class="footer-contact-strip__icon" aria-hidden="true"><i class="fas fa-map-marker-alt"></i></span>
+                            <span class="footer-contact-strip__copy">
+                                <span class="footer-contact-strip__label">{{ __('Visit Our Clinic') }}</span>
+                                <span class="footer-contact-strip__value">{{ $footerSetting->address }}</span>
+                            </span>
+                        </div>
+                    @endif
+                    @if ($setting?->site_email)
+                        <div class="footer-contact-strip__item">
+                            <span class="footer-contact-strip__icon" aria-hidden="true"><i class="fas fa-envelope"></i></span>
+                            <span class="footer-contact-strip__copy">
+                                <span class="footer-contact-strip__label">{{ __('General Inquiries') }}</span>
+                                <a class="footer-contact-strip__value" href="mailto:{{ $setting->site_email }}">{{ $setting->site_email }}</a>
+                            </span>
+                        </div>
+                    @endif
+                    @if ($footerSetting?->phone)
+                        <div class="footer-contact-strip__item">
+                            <span class="footer-contact-strip__icon" aria-hidden="true"><i class="fas fa-phone-alt"></i></span>
+                            <span class="footer-contact-strip__copy">
+                                <span class="footer-contact-strip__label">{{ __('Contact Us') }}</span>
+                                <a class="footer-contact-strip__value" href="tel:{{ preg_replace('/[^0-9+]/', '', $footerSetting->phone) }}">{{ $footerSetting->phone }}</a>
+                            </span>
+                        </div>
+                    @endif
+                </div>
+            </div>
+        </div>
+    @endif
     <div class="footer__bottom">
         <div class="container">
             <div class="row align-items-center">

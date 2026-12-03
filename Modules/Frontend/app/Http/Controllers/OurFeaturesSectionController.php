@@ -12,6 +12,7 @@ use Modules\Frontend\app\Traits\UpdateSectionTraits;
 use Modules\Language\app\Enums\TranslationModels;
 use Modules\Language\app\Models\Language;
 use Modules\Language\app\Traits\GenerateTranslationTrait;
+use Modules\SiteAppearance\app\Models\SectionSetting;
 
 class OurFeaturesSectionController extends Controller {
     use GenerateTranslationTrait, RedirectHelperTrait, UpdateSectionTraits;
@@ -27,8 +28,9 @@ class OurFeaturesSectionController extends Controller {
         }
         $languages = allLanguages();
         $ourFeature = Section::getByName('our_features_section');
+        $sectionSetting = SectionSetting::first();
 
-        return view('frontend::' . DEFAULT_HOMEPAGE . '.our-features-section', compact('languages', 'code', 'ourFeature'));
+        return view('frontend::' . DEFAULT_HOMEPAGE . '.our-features-section', compact('languages', 'code', 'ourFeature', 'sectionSetting'));
     }
 
     /**
@@ -53,6 +55,11 @@ class OurFeaturesSectionController extends Controller {
         }
 
         $this->updateTranslations($section, $request, $request->only('code'), ['content' => $content]);
+
+        SectionSetting::updateOrCreate(
+            ['id' => 1],
+            ['our_features_section' => $request->boolean('our_features_section')]
+        );
 
         return $this->redirectWithMessage(RedirectType::UPDATE->value);
     }

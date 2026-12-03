@@ -17,6 +17,40 @@
                 <div class="mt-4 row">
                     <div class="col-12">
                         <div class="card">
+                            <div class="card-header">
+                                <h4>{{ __('Brand Section Text') }}</h4>
+                            </div>
+                            <div class="card-body">
+                                <form action="{{ route('admin.brand.section-text.update') }}" method="post">
+                                    @csrf
+                                    @method('PUT')
+                                    <div class="form-group">
+                                        <label for="brand_section_kicker">{{ __('Text above brands') }}</label>
+                                        <input type="text" id="brand_section_kicker" name="brand_section_kicker"
+                                            value="{{ old('brand_section_kicker', $setting?->brand_section_kicker ?? __('Trusted partners')) }}"
+                                            class="form-control" maxlength="255" required>
+                                        @error('brand_section_kicker')
+                                            <span class="text-danger">{{ $message }}</span>
+                                        @enderror
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="brand_section_title">{{ __('Brand section title') }}</label>
+                                        <input type="text" id="brand_section_title" name="brand_section_title"
+                                            value="{{ old('brand_section_title', $setting?->brand_section_title ?? __('Care with standards you can trust')) }}"
+                                            class="form-control" maxlength="255" required>
+                                        @error('brand_section_title')
+                                            <span class="text-danger">{{ $message }}</span>
+                                        @enderror
+                                    </div>
+                                    <x-admin.save-button :text="__('Save')"></x-admin.save-button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-4 row">
+                    <div class="col-12">
+                        <div class="card">
                             <div class="card-header d-flex justify-content-between">
                                 <h4>{{ __('Brand List') }}</h4>
                                 <div>
@@ -40,7 +74,9 @@
                                             @forelse ($brands as $brand)
                                                 <tr>
                                                     <td>{{ $loop->index + 1 }}</td>
-                                                    <td class="bg-transparent-black"><img src="{{ asset($brand->image) }}" class="w_60px" alt="{{ $brand->name }}"></td>
+                                                    <td class="bg-transparent-black"><img src="{{ asset($brand->image) }}"
+                                                            width="70" height="70" style="object-fit: contain"
+                                                            alt="{{ $brand->name }}"></td>
                                                     <td>{{ $brand->name }}</td>
                                                     <td>
                                                         <input onchange="changeStatus({{ $brand->id }})"

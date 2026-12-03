@@ -3,8 +3,8 @@
     <div class="container">
         <div class="premium-brand-heading">
             <div>
-                <span class="premium-brand-kicker">{{ __('Trusted partners') }}</span>
-                <h2>{{ __('Care with standards you can trust') }}</h2>
+                <span class="premium-brand-kicker">{{ $setting?->brand_section_kicker ?: __('Trusted partners') }}</span>
+                <h2>{{ $setting?->brand_section_title ?: __('Care with standards you can trust') }}</h2>
             </div>
             @if ($brands->count() > 4)
                 <div class="premium-brand-controls">

@@ -62,6 +62,8 @@
                                     @csrf
                                     @method('PUT')
 
+                                    @include('frontend::partials.our-features-visibility')
+
                                     <div class="row">
                                         <div class="col-md-2 {{ $code == $languages->first()->code ? '' : 'd-none' }}">
                                             <div class="form-group">

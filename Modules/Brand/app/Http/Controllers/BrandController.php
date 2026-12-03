@@ -6,7 +6,9 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Cache;
 use Modules\Brand\app\Models\Brand;
+use Modules\GlobalSetting\app\Models\Setting;
 
 class BrandController extends Controller
 {
@@ -18,6 +20,26 @@ class BrandController extends Controller
         checkAdminHasPermissionAndThrowException('brand.management');
         $brands = Brand::paginate();
         return view('brand::index', compact('brands'));
+    }
+
+    public function updateSectionText(Request $request)
+    {
+        checkAdminHasPermissionAndThrowException('brand.management');
+        $validated = $request->validate([
+            'brand_section_kicker' => ['required', 'string', 'max:255'],
+            'brand_section_title' => ['required', 'string', 'max:255'],
+        ]);
+
+        foreach ($validated as $key => $value) {
+            Setting::updateOrCreate(['key' => $key], ['value' => $value]);
+        }
+
+        Cache::forget('setting');
+
+        return redirect()->route('admin.brand.index')->with([
+            'messege' => __('Updated successfully'),
+            'alert-type' => 'success',
+        ]);
     }
 
     /**

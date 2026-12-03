@@ -58,7 +58,7 @@
                                         </div>
                                         <div class="col-md-12">
                                             <div class="form-group">
-                                                <label>{{ __('Image') }} <code>* ({{ __('Recommended') }}: 100X30 PX)</code></label>
+                                                <label>{{ __('Image') }} <code>* ({{ __('Recommended') }}: 70X70 PX)</code></label>
                                                 <div id="image-preview" class="image-preview brand-bg">
                                                     <label for="image-upload" id="image-label">{{ __('Image') }}</label>
                                                     <input type="file" name="image" id="image-upload">

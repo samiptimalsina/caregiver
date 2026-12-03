@@ -16,5 +16,6 @@ use Modules\Brand\app\Http\Controllers\BrandController;
 
 Route::group(['middleware' => ['auth:admin', 'translation'], 'prefix' => 'admin', 'as' => 'admin.'], function () {
     Route::put('brand/status-update/{id}', [BrandController::class, 'statusUpdate'])->name('brand.status-update');
+    Route::put('brand/section-text', [BrandController::class, 'updateSectionText'])->name('brand.section-text.update');
     Route::resource('brand', BrandController::class)->names('brand');
 });
