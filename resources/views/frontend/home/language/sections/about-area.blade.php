@@ -3,16 +3,13 @@
         <div class="row align-items-center justify-content-center">
             <div class="col-lg-6 col-md-10">
                 <div class="choose__img-three">
+                    @if ($aboutSection?->global_content?->video_url)
+                        @include('frontend.components.about-section-video', ['videoUrl' => $aboutSection->global_content->video_url])
+                    @else
                     @if (data_get($aboutSection?->global_content, 'show_image', true))
                         <img src="{{ asset($aboutSection?->global_content?->image) }}" alt="img">
-                        @if ($aboutSection?->global_content?->video_url)
-                            <a href="{{ $aboutSection?->global_content?->video_url }}" class="play-btn popup-video" aria-label="Watch introductory video"><i
-                                    class="fas fa-play"></i></a>
-                        @endif
-                    @elseif ($aboutSection?->global_content?->video_url)
-                        @include('frontend.components.about-section-video', ['videoUrl' => $aboutSection->global_content->video_url])
                     @endif
-
+                    @endif
                 </div>
             </div>
             <div class="col-lg-6">

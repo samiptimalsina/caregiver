@@ -3,6 +3,9 @@
         <div class="row align-items-center justify-content-center">
             <div class="col-lg-5 col-md-9">
                 <div class="about__images-four">
+                    @if ($aboutSection?->global_content?->video_url)
+                        @include('frontend.components.about-section-video', ['videoUrl' => $aboutSection->global_content->video_url])
+                    @else
                     @if (data_get($aboutSection?->global_content, 'show_image', true))
                         <img src="{{ asset($aboutSection?->global_content?->image)}}" alt="">
                         @if ($hero?->translation_content?->total_student)
@@ -10,12 +13,6 @@
                                 <p class="title"><span>{{ $hero?->translation_content?->total_student }}</span>
                                     {{ __('Enrolled Students') }}</p>
                                 <img src="{{ asset($hero?->global_content?->enroll_students_image)}}" alt="img">
-                            </div>
-                        @endif
-                        @if ($aboutSection?->global_content?->video_url)
-                            <div class="about__video" data-aos="fade-left" data-aos-delay="400">
-                                <a href="{{ $aboutSection?->global_content?->video_url }}" class="play-btn popup-video" aria-label="Watch introductory video"><i
-                                        class="fas fa-play"></i> {{ __('Watch our') }} <br> {{ __('Video') }}</a>
                             </div>
                         @endif
                         @if ($aboutSection?->global_content?->year_experience)
@@ -30,8 +27,7 @@
                             <img src="{{ asset('frontend/img/others/h3_about_shape02.svg') }}" alt="shape"
                                 data-aos="fade-right" data-aos-delay="200">
                         </div>
-                    @elseif ($aboutSection?->global_content?->video_url)
-                        @include('frontend.components.about-section-video', ['videoUrl' => $aboutSection->global_content->video_url])
+                    @endif
                     @endif
                 </div>
             </div>

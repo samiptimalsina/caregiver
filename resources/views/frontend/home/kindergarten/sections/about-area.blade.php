@@ -3,6 +3,9 @@
         <div class="row align-items-center justify-content-center">
             <div class="col-lg-6 col-md-8">
                 <div class="about__images-five">
+                    @if ($aboutSection?->global_content?->video_url)
+                        @include('frontend.components.about-section-video', ['videoUrl' => $aboutSection->global_content->video_url])
+                    @else
                     @if (data_get($aboutSection?->global_content, 'show_image', true))
                         <div class="about__mask-img-one">
                             <img src="{{ asset($aboutSection?->global_content?->image) }}"
@@ -20,8 +23,7 @@
                             <img src="{{ asset('frontend/img/others/h5_about_img_shape03.svg') }}" alt="shape"
                                 class="rotateme">
                         </div>
-                    @elseif ($aboutSection?->global_content?->video_url)
-                        @include('frontend.components.about-section-video', ['videoUrl' => $aboutSection->global_content->video_url])
+                    @endif
                     @endif
                 </div>
             </div>

@@ -3,6 +3,9 @@
         <div class="row align-items-center justify-content-center">
             <div class="col-lg-6 col-md-10">
                 <div class="about__images-six">
+                    @if ($aboutSection?->global_content?->video_url)
+                        @include('frontend.components.about-section-video', ['videoUrl' => $aboutSection->global_content->video_url])
+                    @else
                     @if (data_get($aboutSection?->global_content, 'show_image', true))
                         <img src="{{ asset($aboutSection?->global_content?->image) }}" alt="img">
                         <img src="{{ asset($aboutSection?->global_content?->image_two) }}" alt="img" data-aos="fade-left"
@@ -19,8 +22,7 @@
                         <div class="shape">
                             <img src="{{ asset('frontend/img/others/h8_about_img_shape.svg') }}" alt="shape" class="alltuchtopdown">
                         </div>
-                    @elseif ($aboutSection?->global_content?->video_url)
-                        @include('frontend.components.about-section-video', ['videoUrl' => $aboutSection->global_content->video_url])
+                    @endif
                     @endif
                 </div>
             </div>
