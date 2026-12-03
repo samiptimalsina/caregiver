@@ -106,7 +106,8 @@
                                                 <label for="video_url">{{ __('Video url') }}<span class="text-danger">({{ __('leave blank for hide') }})</span></label>
                                                 <input type="text" id="video_url" name="video_url"
                                                     value="{{ $aboutSection?->global_content?->video_url }}"
-                                                    placeholder="{{ __('Video url') }}" class="form-control">
+                                                    placeholder="{{ __('YouTube, Instagram, TikTok, Vimeo or video file URL') }}"
+                                                    maxlength="2048" class="form-control">
                                                 @error('video_url')
                                                     <span class="text-danger">{{ $message }}</span>
                                                 @enderror
