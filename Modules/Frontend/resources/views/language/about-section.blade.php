@@ -159,6 +159,7 @@
                                                 @enderror
                                             </div>
                                         </div>
+                                        @include('frontend::partials.about-board-directors')
                                         <div class="text-center col-12">
                                             <x-admin.save-button :text="__('Save')" />
                                         </div>

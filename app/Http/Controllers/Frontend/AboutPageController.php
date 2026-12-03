@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Frontend;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Session;
 use Illuminate\View\View;
+use Modules\Frontend\app\Helper\BoardDirectorHelper;
 use Modules\Faq\app\Helper\FaqHelper;
 use Modules\Frontend\app\Helper\SectionHelper;
 use Modules\Frontend\app\Models\Section;
@@ -18,6 +19,7 @@ class AboutPageController extends Controller {
 
         $hero = $sections->where('name', 'hero_section')->first();
         $aboutSection = $sections->where('name', 'about_section')->first();
+        $boardDirectors = data_get($aboutSection?->global_content, 'board_directors', BoardDirectorHelper::defaults());
         $ourFeatures = $sections->where('name', 'our_features_section')->first();
         $newsletterSection = $sections->where('name', 'newsletter_section')->first();
 
@@ -26,6 +28,6 @@ class AboutPageController extends Controller {
         $faqs = FaqHelper::getAll();
 
         $faqSection = $sections->where('name', 'faq_section')->first();
-        return view('frontend.pages.about-us', compact('aboutSection', 'ourFeatures', 'newsletterSection', 'hero', 'brands', 'reviews', 'faqSection', 'faqs'));
+        return view('frontend.pages.about-us', compact('aboutSection', 'boardDirectors', 'ourFeatures', 'newsletterSection', 'hero', 'brands', 'reviews', 'faqSection', 'faqs'));
     }
 }

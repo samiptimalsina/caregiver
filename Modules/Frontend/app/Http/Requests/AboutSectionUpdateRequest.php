@@ -43,6 +43,16 @@ class AboutSectionUpdateRequest extends FormRequest
             ];
         }
 
+        $rules += [
+            'board_directors_submitted' => ['sometimes', 'boolean'],
+            'board_directors' => ['sometimes', 'array', 'max: 20'],
+            'board_directors.*' => ['array'],
+            'board_directors.*.name' => ['required', 'string', 'max: 255'],
+            'board_directors.*.role' => ['nullable', 'string', 'max: 255'],
+            'board_directors.*.description' => ['nullable', 'string', 'max: 1000'],
+            'board_directors.*.image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif,webp', 'max:2048'],
+        ];
+
         return $rules;
     }
 

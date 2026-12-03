@@ -6,6 +6,8 @@ use App\Enums\RedirectType;
 use App\Enums\ThemeList;
 use App\Http\Controllers\Controller;
 use App\Traits\RedirectHelperTrait;
+use Illuminate\Http\UploadedFile;
+use Modules\Frontend\app\Helper\BoardDirectorHelper;
 use Modules\Frontend\app\Http\Requests\AboutSectionUpdateRequest;
 use Modules\Frontend\app\Models\Section;
 use Modules\Frontend\app\Models\SectionTranslation;
@@ -27,8 +29,9 @@ class AboutSectionController extends Controller {
         }
         $languages = allLanguages();
         $aboutSection = Section::getByName('about_section');
+        $boardDirectors = data_get($aboutSection?->global_content, 'board_directors', BoardDirectorHelper::defaults());
 
-        return view('frontend::' . DEFAULT_HOMEPAGE . '.about-section', compact('languages', 'code', 'aboutSection'));
+        return view('frontend::' . DEFAULT_HOMEPAGE . '.about-section', compact('languages', 'code', 'aboutSection', 'boardDirectors'));
     }
     /**
      * Update the specified resource in storage.
@@ -39,6 +42,30 @@ class AboutSectionController extends Controller {
 
         // Update global content
         $global_content = $this->updateSectionContent($section?->global_content, $request, ['button_url', 'video_url', 'show_image', 'year_experience', 'course_success', 'phone_number'], ['image', 'image_two', 'image_three']);
+        if ($request->boolean('board_directors_submitted')) {
+            $currentDirectors = (array) data_get($global_content, 'board_directors', []);
+            $boardDirectors = [];
+
+            foreach ($request->input('board_directors', []) as $index => $director) {
+                $name = trim($director['name'] ?? '');
+                $role = trim($director['role'] ?? '');
+                $description = trim($director['description'] ?? '');
+                $image = data_get($currentDirectors[$index] ?? null, 'image');
+                $uploadedImage = $request->file("board_directors.{$index}.image");
+
+                if ($name === '' && $role === '' && $description === '' && !$uploadedImage) {
+                    continue;
+                }
+
+                if ($uploadedImage instanceof UploadedFile) {
+                    $image = file_upload($uploadedImage, 'uploads/custom-images/', $image);
+                }
+
+                $boardDirectors[] = compact('name', 'role', 'description', 'image');
+            }
+
+            $global_content->board_directors = $boardDirectors;
+        }
 
         // Update translated content
         $content = $this->updateSectionContent($section?->content, $request, ['short_title', 'title', 'description', 'button_text']);

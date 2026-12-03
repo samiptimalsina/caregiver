@@ -17,21 +17,21 @@
                         @if ($aboutSection?->global_content?->video_url)
                             @include('frontend.components.about-section-video', ['videoUrl' => $aboutSection->global_content->video_url])
                         @else
-                        @if (data_get($aboutSection?->global_content, 'show_image', true))
-                            <img src="{{ asset($aboutSection?->global_content?->image) }}" alt="img" class="main-img">
-                            <img src="{{ asset('frontend/img/others/about_shape.svg') }}" alt="img"
-                                class="shape alltuchtopdown">
-                            @php
-                                $theme = session()->has('demo_theme') ? session()->get('demo_theme') : DEFAULT_HOMEPAGE;
-                            @endphp
-                            @if (!in_array($theme, [\App\Enums\ThemeList::BUSINESS->value, \App\Enums\ThemeList::KINDERGARTEN->value]))
-                                <div class="about__enrolled" data-aos="fade-right" data-aos-delay="200">
-                                    <p class="title"><span>{{ $hero?->translation_content?->total_student }}</span>
-                                        {{ __('Enrolled Students') }}</p>
-                                    <img src="{{ asset($hero?->global_content?->enroll_students_image) }}" alt="img">
-                                </div>
+                            @if (data_get($aboutSection?->global_content, 'show_image', true))
+                                <img src="{{ asset($aboutSection?->global_content?->image) }}" alt="img" class="main-img">
+                                <img src="{{ asset('frontend/img/others/about_shape.svg') }}" alt="img"
+                                    class="shape alltuchtopdown">
+                                @php
+                                    $theme = session()->has('demo_theme') ? session()->get('demo_theme') : DEFAULT_HOMEPAGE;
+                                @endphp
+                                @if (!in_array($theme, [\App\Enums\ThemeList::BUSINESS->value, \App\Enums\ThemeList::KINDERGARTEN->value]))
+                                    <div class="about__enrolled" data-aos="fade-right" data-aos-delay="200">
+                                        <p class="title"><span>{{ $hero?->translation_content?->total_student }}</span>
+                                            {{ __('Enrolled Students') }}</p>
+                                        <img src="{{ asset($hero?->global_content?->enroll_students_image) }}" alt="img">
+                                    </div>
+                                @endif
                             @endif
-                        @endif
                         @endif
                     </div>
                 </div>
@@ -109,14 +109,6 @@
 
     <!-- board-directors-area -->
     <section class="about-people section-py-120">
-        @php
-            $boardDirectors = [
-                ['name' => 'Amod Bhatta', 'role' => 'Board Member', 'description' => 'Strategic leader dedicated to advancing healthcare education in Nepal.'],
-                ['name' => 'Dr. Himal Bhatta', 'role' => 'Board Member', 'description' => 'Bringing medical expertise and strategic vision to our training programs.'],
-                ['name' => 'Dr. Jyoti Sah', 'role' => 'Board Member', 'description' => 'Dedicated to improving healthcare outcomes through quality education and training.'],
-                ['name' => 'Rajendra Chataut', 'role' => 'Board Member', 'description' => 'Passionate about building sustainable healthcare training ecosystems in Nepal.'],
-            ];
-        @endphp
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-xl-7">
@@ -131,10 +123,13 @@
                 @foreach ($boardDirectors as $index => $director)
                     <div class="col-xl-3 col-lg-6 col-md-6">
                         <article class="about-person-card">
-                            <span class="about-person-card__number">{{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}</span>
-                            <h3>{{ $director['name'] }}</h3>
-                            <span class="designation">{{ __($director['role']) }}</span>
-                            <p>{{ __($director['description']) }}</p>
+                            <span class="about-person-card__number">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
+                            <img class="about-person-card__photo"
+                                src="{{ asset(data_get($director, 'image') ?: 'uploads/website-images/default-avatar.png') }}"
+                                alt="{{ data_get($director, 'name') }}">
+                            <h3>{{ data_get($director, 'name') }}</h3>
+                            <span class="designation">{{ __(data_get($director, 'role')) }}</span>
+                            <p>{{ __(data_get($director, 'description')) }}</p>
                         </article>
                     </div>
                 @endforeach
@@ -475,6 +470,14 @@
         margin-bottom: 14px;
         color: #6958d6;
         font-weight: 600;
+    }
+    .about-person-card__photo {
+        display: block;
+        width: 100%;
+        height: 220px;
+        margin-bottom: 22px;
+        border-radius: 8px;
+        object-fit: cover;
     }
     @media (max-width: 575px) {
         .about-mission__card { padding: 30px 24px; }
