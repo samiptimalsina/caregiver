@@ -24,6 +24,7 @@ class AboutSectionUpdateRequest extends FormRequest
                 'course_success' => ['nullable', 'max: 255'],
                 'year_experience' => ['nullable'],
                 'video_url' => ['nullable', 'max: 255'],
+                'show_image' => ['required', 'boolean'],
                 'phone_number' => ['nullable', 'max: 255'],
             ];
         }else {
@@ -37,6 +38,7 @@ class AboutSectionUpdateRequest extends FormRequest
                 'button_text' => ['nullable', 'string', 'max:255'],
                 'button_url' => ['nullable', 'max: 255'],
                 'video_url' => ['nullable', 'max: 255'],
+                'show_image' => ['sometimes', 'boolean'],
                 'phone_number' => ['nullable', 'max: 255'],
             ];
         }

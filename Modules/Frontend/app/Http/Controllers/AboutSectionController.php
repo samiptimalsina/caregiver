@@ -38,7 +38,7 @@ class AboutSectionController extends Controller {
         $section = Section::getByName('about_section');
 
         // Update global content
-        $global_content = $this->updateSectionContent($section?->global_content, $request, ['button_url', 'video_url', 'year_experience', 'course_success', 'phone_number'], ['image', 'image_two', 'image_three']);
+        $global_content = $this->updateSectionContent($section?->global_content, $request, ['button_url', 'video_url', 'show_image', 'year_experience', 'course_success', 'phone_number'], ['image', 'image_two', 'image_three']);
 
         // Update translated content
         $content = $this->updateSectionContent($section?->content, $request, ['short_title', 'title', 'description', 'button_text']);

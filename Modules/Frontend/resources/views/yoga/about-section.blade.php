@@ -143,6 +143,13 @@
                                         <div class="col-md-4 {{ $code == $languages->first()->code ? '' : 'd-none' }}">
                                             <div class="form-group">
                                                 <label>{{ __('Image') }} <br><code>({{ __('Recommended') }}: 500X570 PX)</code></label>
+                                                <input type="hidden" name="show_image" value="0">
+                                                <label class="custom-switch mt-2">
+                                                    <input type="checkbox" name="show_image" value="1" class="custom-switch-input"
+                                                        @checked(data_get($aboutSection?->global_content, 'show_image', true))>
+                                                    <span class="custom-switch-indicator"></span>
+                                                    <span class="custom-switch-description">{{ __('Show image') }}</span>
+                                                </label>
                                                 <div id="image-preview" class="image-preview">
                                                     <label for="image-upload"
                                                         id="image-label">{{ __('Image') }}</label>

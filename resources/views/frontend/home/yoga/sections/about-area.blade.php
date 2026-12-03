@@ -4,16 +4,20 @@
         <div class="row align-items-center justify-content-center">
             <div class="col-lg-6 col-md-10">
                 <div class="choose__img-two">
-                    <img src="{{ asset($aboutSection?->global_content?->image) }}" alt="img">
-                    <div class="circle__text-wrap">
-                        <div class="icon">
-                            <img src="{{ asset('frontend/img/icons/circle_icon.svg') }}" alt=""
-                                class="injectable">
+                    @if (data_get($aboutSection?->global_content, 'show_image', true))
+                        <img src="{{ asset($aboutSection?->global_content?->image) }}" alt="img">
+                        <div class="circle__text-wrap">
+                            <div class="icon">
+                                <img src="{{ asset('frontend/img/icons/circle_icon.svg') }}" alt=""
+                                    class="injectable">
+                            </div>
+                            <div class="content">
+                                <h6 class="circle rotateme">{{ __('YoGa') }} . {{ __('Expert') }} . {{ __('Coach') }} . {{ __('Since 1996') }} .</h6>
+                            </div>
                         </div>
-                        <div class="content">
-                            <h6 class="circle rotateme">{{ __('YoGa') }} . {{ __('Expert') }} . {{ __('Coach') }} . {{ __('Since 1996') }} .</h6>
-                        </div>
-                    </div>
+                    @elseif ($aboutSection?->global_content?->video_url)
+                        @include('frontend.components.about-section-video', ['videoUrl' => $aboutSection->global_content->video_url])
+                    @endif
                 </div>
             </div>
             <div class="col-lg-6">

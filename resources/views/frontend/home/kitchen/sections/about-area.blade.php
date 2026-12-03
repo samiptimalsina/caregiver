@@ -3,21 +3,25 @@
         <div class="row align-items-center justify-content-center">
             <div class="col-lg-6 col-md-10">
                 <div class="about__images-six">
-                    <img src="{{ asset($aboutSection?->global_content?->image) }}" alt="img">
-                    <img src="{{ asset($aboutSection?->global_content?->image_two) }}" alt="img" data-aos="fade-left"
-                        data-aos-delay="400">
-                    <div class="about__success" data-aos="fade-up" data-aos-delay="400">
-                        <div class="icon">
-                            <img src="{{ asset($aboutSection?->global_content?->image_three) }}" alt="shape">
+                    @if (data_get($aboutSection?->global_content, 'show_image', true))
+                        <img src="{{ asset($aboutSection?->global_content?->image) }}" alt="img">
+                        <img src="{{ asset($aboutSection?->global_content?->image_two) }}" alt="img" data-aos="fade-left"
+                            data-aos-delay="400">
+                        <div class="about__success" data-aos="fade-up" data-aos-delay="400">
+                            <div class="icon">
+                                <img src="{{ asset($aboutSection?->global_content?->image_three) }}" alt="shape">
+                            </div>
+                            <div class="content">
+                                <h2 class="title">{{$aboutSection?->global_content?->course_success}}%</h2>
+                                <span>{{__("Course Success")}}</span>
+                            </div>
                         </div>
-                        <div class="content">
-                            <h2 class="title">{{$aboutSection?->global_content?->course_success}}%</h2>
-                            <span>{{__("Course Success")}}</span>
+                        <div class="shape">
+                            <img src="{{ asset('frontend/img/others/h8_about_img_shape.svg') }}" alt="shape" class="alltuchtopdown">
                         </div>
-                    </div>
-                    <div class="shape">
-                        <img src="{{ asset('frontend/img/others/h8_about_img_shape.svg') }}" alt="shape" class="alltuchtopdown">
-                    </div>
+                    @elseif ($aboutSection?->global_content?->video_url)
+                        @include('frontend.components.about-section-video', ['videoUrl' => $aboutSection->global_content->video_url])
+                    @endif
                 </div>
             </div>
             <div class="col-lg-6">
