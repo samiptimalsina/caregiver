@@ -43,43 +43,109 @@
 @endphp
 
 @if ($embedUrl || $videoFileUrl)
-    <div class="about-section-video-frame">
-        @if ($embedUrl)
-            <iframe
-                src="{{ $embedUrl }}"
-                title="{{ __('About section video') }}"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
-                allowfullscreen
-                loading="lazy"
-                referrerpolicy="strict-origin-when-cross-origin"></iframe>
-        @else
-            <video controls playsinline preload="metadata">
-                <source src="{{ $videoFileUrl }}">
-                {{ __('Your browser does not support the video tag.') }}
-            </video>
-        @endif
+    <div class="about-section-video-shell">
+        <div class="about-section-video-frame">
+            @if ($embedUrl)
+                <iframe
+                    src="{{ $embedUrl }}"
+                    title="{{ __('About section video') }}"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
+                    allowfullscreen
+                    loading="lazy"
+                    referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            @else
+                <video controls playsinline preload="metadata">
+                    <source src="{{ $videoFileUrl }}">
+                    {{ __('Your browser does not support the video tag.') }}
+                </video>
+            @endif
+        </div>
     </div>
 @elseif ($hasUnsupportedUrl)
-    <div class="about-section-video-unavailable">
-        <p>{{ __('This video link cannot be embedded here.') }}</p>
-        @if ($hasWebUrl)
-            <a href="{{ $videoUrl }}" target="_blank" rel="noopener noreferrer">{{ __('Watch video') }}</a>
-        @endif
+    <div class="about-section-video-shell">
+        <div class="about-section-video-unavailable">
+            <p>{{ __('This video link cannot be embedded here.') }}</p>
+            @if ($hasWebUrl)
+                <a href="{{ $videoUrl }}" target="_blank" rel="noopener noreferrer">{{ __('Watch video') }}</a>
+            @endif
+        </div>
     </div>
 @endif
 
 @if ($embedUrl || $videoFileUrl || $hasUnsupportedUrl)
     <style>
+        .about-section-video-shell {
+            position: relative;
+            z-index: 0;
+            width: 100%;
+        }
+        .about-video-container {
+            width: calc(100% - 48px);
+            max-width: 1480px;
+        }
+        .about-video-layout > .about-video-column {
+            flex: 0 0 58%;
+            max-width: 58%;
+        }
+        .about-video-layout > .about-content-column {
+            flex: 0 0 42%;
+            max-width: 42%;
+        }
+        .about-video-layout .about__images,
+        .about-video-layout .about__images-four,
+        .about-video-layout .about__images-five,
+        .about-video-layout .about__images-six,
+        .about-video-layout .choose__img-two,
+        .about-video-layout .choose__img-three,
+        .about-video-layout .choose__img-four {
+            width: 100%;
+            margin: 0;
+        }
+        .about-video-layout .about__images {
+            margin-left: 0;
+            margin-right: 0;
+        }
+        .choose__img-four .about-section-video-shell {
+            flex: 1 1 100%;
+        }
+        .about-video-layout .about-section-video-shell::before,
+        .about-video-layout .about-section-video-shell::after {
+            position: absolute;
+            z-index: -1;
+            content: "";
+            pointer-events: none;
+        }
+        .about-video-layout .about-section-video-shell::before {
+            top: -42px;
+            left: -42px;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            background: #e8e7ff;
+            opacity: .8;
+        }
+        .about-video-layout .about-section-video-shell::after {
+            top: -70px;
+            left: -10px;
+            width: 100px;
+            height: 75px;
+            background-image: radial-gradient(#c9c5ff 2px, transparent 2px);
+            background-size: 18px 18px;
+        }
+        .about-video-layout .about-section-video-shell {
+            transform: translateX(clamp(-50px, -3vw, -24px));
+            width: calc(100% + 17px);
+        }
         .about-section-video-frame {
             position: relative;
             width: 100%;
             min-width: 0;
             overflow: hidden;
             aspect-ratio: 16 / 9;
-            border: 5px solid #fff;
-            border-radius: 20px;
+            border: 6px solid #fff;
+            border-radius: 28px;
             background: #000;
-            box-shadow: 0 18px 45px rgba(28, 27, 73, .18);
+            box-shadow: 0 22px 48px rgba(35, 33, 84, .2);
         }
         .choose__img-four .about-section-video-frame {
             flex: 1 1 100%;
@@ -104,10 +170,10 @@
             place-content: center;
             gap: 12px;
             padding: 24px;
-            border: 5px solid #fff;
-            border-radius: 20px;
+            border: 6px solid #fff;
+            border-radius: 28px;
             background: #f5f5f5;
-            box-shadow: 0 18px 45px rgba(28, 27, 73, .18);
+            box-shadow: 0 22px 48px rgba(35, 33, 84, .2);
             text-align: center;
         }
         .about-section-video-unavailable p {
@@ -123,7 +189,34 @@
         @media (max-width: 575px) {
             .about-section-video-frame,
             .about-section-video-unavailable {
-                border-radius: 14px;
+                border-radius: 16px;
+            }
+            .about-video-layout .about-section-video-shell {
+                transform: none;
+                width: 100%;
+            }
+            .about-video-layout .about-section-video-shell::before {
+                width: 130px;
+                height: 130px;
+                top: -20px;
+                left: -10px;
+            }
+            .about-video-layout .about-section-video-shell::after {
+                display: none;
+            }
+        }
+        @media (max-width: 991.98px) {
+            .about-video-layout > .about-video-column,
+            .about-video-layout > .about-content-column {
+                flex: 0 0 100%;
+                max-width: 100%;
+            }
+            .about-video-layout .about-section-video-shell {
+                transform: none;
+                width: 100%;
+            }
+            .about-video-layout .about-content-column {
+                margin-top: 40px;
             }
         }
     </style>

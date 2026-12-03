@@ -1,7 +1,7 @@
 <section class="about-area-six about__bg" data-background="{{ asset('frontend/img/bg/h8_about_bg.jpg') }}">
-    <div class="container">
-        <div class="row align-items-center justify-content-center">
-            <div class="col-lg-6 col-md-10">
+    <div class="container {{ $aboutSection?->global_content?->video_url ? 'about-video-container' : '' }}">
+        <div class="row align-items-center justify-content-center {{ $aboutSection?->global_content?->video_url ? 'about-video-layout' : '' }}">
+            <div class="col-lg-6 col-md-10 {{ $aboutSection?->global_content?->video_url ? 'about-video-column' : '' }}">
                 <div class="about__images-six">
                     @if ($aboutSection?->global_content?->video_url)
                         @include('frontend.components.about-section-video', ['videoUrl' => $aboutSection->global_content->video_url])
@@ -26,7 +26,7 @@
                     @endif
                 </div>
             </div>
-            <div class="col-lg-6">
+            <div class="col-lg-6 {{ $aboutSection?->global_content?->video_url ? 'about-content-column' : '' }}">
                 <div class="about__content-six">
                     <div class="section__title mb-15">
                         <span class="sub-title">{{ $aboutSection?->translation_content?->short_title }}</span>
