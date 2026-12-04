@@ -10,6 +10,11 @@
         @include('frontend.home.yoga.sections.banner-area')
         <!-- banner-area-end -->
     @endif
+    @if ($sectionSetting?->top_category_section)
+        <!-- categories-area -->
+        @include('frontend.home.yoga.sections.category-area')
+        <!-- categories-area-end -->
+    @endif
     @if ($sectionSetting?->our_features_section)
         <!-- features-area -->
         @include('frontend.home.yoga.sections.features-area')
@@ -20,15 +25,15 @@
         @include('frontend.home.yoga.sections.about-area')
         <!-- about-area-end -->
     @endif
-    @if ($sectionSetting?->brands_section)
-        <!-- brand-area -->
-        @include('frontend.home.main.sections.brand-area')
-        <!-- brand-area-end -->
-    @endif
     @if ($sectionSetting?->featured_course_section)
         <!-- course-area -->
         @include('frontend.home.yoga.sections.course-area')
         <!-- course-area-end -->
+    @endif
+    @if ($sectionSetting?->brands_section)
+        <!-- brand-area -->
+        @include('frontend.home.main.sections.brand-area')
+        <!-- brand-area-end -->
     @endif
     @if ($sectionSetting?->banner_section && $bannerSection?->status)
         <!-- instructor-area-two -->
@@ -39,11 +44,6 @@
         <!-- instructor-area -->
         @include('frontend.home.yoga.sections.instructor-area')
         <!-- instructor-area-end -->
-    @endif
-    @if ($sectionSetting?->top_category_section)
-        <!-- categories-area -->
-        @include('frontend.home.yoga.sections.category-area')
-        <!-- categories-area-end -->
     @endif
     @if ($sectionSetting?->testimonial_section)
         <!-- testimonial-area -->
