@@ -9,7 +9,7 @@
     <!-- breadcrumb-area-end -->
 
     <!-- about-area -->
-    <section class="about-area tg-motion-effects section-py-120">
+    <section class="about-area about-us-intro tg-motion-effects section-py-120">
         <div class="container {{ $aboutSection?->global_content?->video_url ? 'about-video-container' : '' }}">
             <div class="row align-items-center justify-content-center {{ $aboutSection?->global_content?->video_url ? 'about-video-layout about-us-video-layout' : '' }}">
                 <div class="col-lg-6 col-md-9 {{ $aboutSection?->global_content?->video_url ? 'about-video-column' : '' }}">
@@ -248,8 +248,9 @@
         $theme_name = session()->has('demo_theme') ? session()->get('demo_theme') : DEFAULT_HOMEPAGE;
     @endphp
 
+    @if ($sectionSetting?->our_features_section)
     <!-- features-area -->
-    <section class="features__area {{ isRoute('about-us', "feature_{$theme_name}") }}">
+    <section class="features__area about-journey {{ isRoute('about-us', "feature_{$theme_name}") }}">
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-xl-6">
@@ -315,6 +316,7 @@
         </div>
     </section>
     <!-- features-area-end -->
+    @endif
 
     <!-- testimonial-area -->
     <section class="testimonial__area about_testimonial section-py-120">
@@ -410,85 +412,299 @@
     <!-- newsletter-area-end -->
 @push('styles')
 <style>
-    .about-mission { background: #f7f7fb; }
+    .about-us-intro {
+        padding: clamp(48px, 6vw, 80px) 0;
+    }
+
+    .about-us-intro .section__title .sub-title,
+    .about-mission .section__title .sub-title,
+    .about-people .section__title .sub-title,
+    .about-team .section__title .sub-title,
+    .about-journey .section__title .sub-title {
+        display: inline-block;
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: #eeedff;
+        color: #5e51d9;
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 1.3;
+    }
+
+    .about-us-intro .section__title .title,
+    .about-mission .section__title .title,
+    .about-people .section__title .title,
+    .about-team .section__title .title,
+    .about-journey .section__title .title {
+        color: #171744;
+        font-size: clamp(28px, 3.2vw, 42px);
+        line-height: 1.18;
+    }
+
+    .about-us-intro .about__content > p {
+        color: #5d627b;
+        font-size: 16px;
+        line-height: 1.75;
+    }
+
+    .about-mission {
+        padding: 72px 0;
+        background: linear-gradient(135deg, #f3f2ff 0%, #fbfbff 52%, #eeedff 100%);
+    }
+
+    .about-mission .section__title {
+        margin-bottom: 36px;
+    }
+
     .about-mission__card {
         height: 100%;
         position: relative;
-        padding: 42px 40px;
-        border-radius: 12px;
+        padding: 32px;
+        border-radius: 18px;
         background: #fff;
-        border: 1px solid #ebeaf2;
-        box-shadow: 0 16px 40px rgba(24, 25, 28, .06);
+        border: 1px solid rgba(105, 88, 214, .12);
+        box-shadow: 0 14px 36px rgba(39, 38, 104, .08);
+        transition: transform .25s ease, box-shadow .25s ease;
     }
+
+    .about-mission__card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 20px 42px rgba(39, 38, 104, .13);
+    }
+
     .about-mission__number,
     .about-person-card__number {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        width: 46px;
-        height: 46px;
-        margin-bottom: 22px;
+        width: 42px;
+        height: 42px;
+        margin-bottom: 18px;
         border-radius: 50%;
-        background: #6958d6;
+        background: linear-gradient(135deg, #7465ff, #4d43d2);
         color: #fff;
         font-weight: 700;
+        box-shadow: 0 6px 16px rgba(91, 77, 220, .24);
     }
+
     .about-mission__card h3,
     .about-person-card h3 {
-        margin-bottom: 12px;
-        color: #161439;
-        font-size: 24px;
+        margin-bottom: 10px;
+        color: #171744;
+        font-size: 20px;
+        font-weight: 700;
     }
+
+    .about-mission__card p {
+        margin: 0;
+        color: #62677f;
+        line-height: 1.7;
+    }
+
     .board-message {
-        background: #161439;
+        position: relative;
+        overflow: hidden;
+        padding: 72px 0;
+        background:
+            radial-gradient(ellipse at 10% 110%, rgba(105, 88, 214, .48), transparent 42%),
+            radial-gradient(ellipse at 92% -20%, rgba(90, 81, 225, .35), transparent 38%),
+            linear-gradient(115deg, #151344, #25206c 54%, #11123e);
         color: #fff;
     }
+
     .board-message__card {
-        padding: 20px 20px;
+        padding: 12px 20px;
         text-align: center;
     }
+
     .board-message__card .sub-title,
-    .board-message__card .title { color: #fff; }
+    .board-message__card .title {
+        color: #fff;
+    }
+
+    .board-message__card .sub-title {
+        display: inline-block;
+        margin-bottom: 12px;
+        padding: 6px 14px;
+        border: 1px solid rgba(255, 255, 255, .18);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, .1);
+        color: #dcd9ff;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .board-message__card .title {
+        margin-bottom: 14px;
+        font-size: clamp(28px, 3vw, 38px);
+    }
+
     .board-message__card p {
         max-width: 760px;
         margin: 0 auto;
-        color: #e8e7f1;
-        font-size: 18px;
-        line-height: 1.75;
+        color: #e4e3fa;
+        font-size: 17px;
+        line-height: 1.8;
     }
-    .about-people { background: #fff; }
-    .about-team { background: #f7f7fb; }
+
+    .about-people,
+    .about-team {
+        padding: 76px 0;
+    }
+
+    .about-people {
+        background: #fff;
+    }
+
+    .about-team {
+        background: linear-gradient(135deg, #f5f4ff 0%, #fff 52%, #f0efff 100%);
+    }
+
+    .about-people .section__title,
+    .about-team .section__title {
+        margin-bottom: 34px;
+    }
+
+    .about-people .section__title p,
+    .about-team .section__title p {
+        max-width: 680px;
+        margin: 12px auto 0;
+        color: #666b83;
+        line-height: 1.7;
+    }
+
     .about-person-card {
         height: 100%;
-        min-height: 250px;
+        min-height: 0;
         margin-bottom: 24px;
-        padding: 32px 28px;
-        border-radius: 10px;
-        background: #fff;
-        border: 1px solid #ebeaf2;
+        padding: 26px 22px;
+        border: 1px solid rgba(105, 88, 214, .13);
+        border-radius: 18px;
+        background: linear-gradient(145deg, #fff, #fafaff);
+        box-shadow: 0 10px 28px rgba(39, 38, 104, .07);
+        text-align: center;
+        transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+
+    .about-person-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(105, 88, 214, .32);
+        box-shadow: 0 18px 36px rgba(39, 38, 104, .12);
+    }
+
+    .about-person-card__number {
+        width: 32px;
+        height: 32px;
+        margin: 0 0 14px auto;
+        font-size: 12px;
+    }
+
+    .about-team__card {
+        min-height: 230px;
         text-align: left;
     }
-    .about-team__card {
-        background: #fff;
-        min-height: 235px;
-    }
+
     .about-person-card .designation {
         display: block;
-        margin-bottom: 14px;
+        margin-bottom: 10px;
         color: #6958d6;
+        font-size: 14px;
         font-weight: 600;
+        line-height: 1.5;
     }
+
+    .about-person-card p {
+        margin: 0;
+        color: #6a6f86;
+        font-size: 14px;
+        line-height: 1.65;
+    }
+
     .about-person-card__photo {
         display: block;
-        width: 100%;
-        height: 220px;
-        margin-bottom: 22px;
-        border-radius: 8px;
+        width: 104px;
+        height: 104px;
+        margin: 0 auto 18px;
+        border: 4px solid #fff;
+        border-radius: 50%;
         object-fit: cover;
+        box-shadow: 0 6px 18px rgba(70, 76, 158, .18);
     }
+
+    .about-journey {
+        position: relative;
+        overflow: hidden;
+        padding: 72px 0;
+        background:
+            radial-gradient(ellipse at 0 100%, rgba(105, 88, 214, .42), transparent 40%),
+            linear-gradient(115deg, #17154c, #292578 54%, #121340);
+    }
+
+    .about-journey .section__title .sub-title {
+        background: rgba(255, 255, 255, .12);
+        color: #e0ddff;
+    }
+
+    .about-journey .section__title .title,
+    .about-journey .section__title p {
+        color: #fff;
+    }
+
+    .about-journey .features__item {
+        height: 100%;
+        padding: 26px 22px;
+        border: 1px solid rgba(255, 255, 255, .18);
+        border-radius: 16px;
+        background: rgba(255, 255, 255, .08);
+        box-shadow: 0 10px 26px rgba(8, 8, 42, .16);
+    }
+
+    .about-journey .features__content .title,
+    .about-journey .features__content p {
+        color: #fff;
+    }
+
+    .about_testimonial {
+        padding: 76px 0;
+        background: #f8f8ff;
+    }
+
+    .about_testimonial .testimonial__item {
+        border: 1px solid rgba(105, 88, 214, .1);
+        border-radius: 16px;
+        background: #fff;
+        box-shadow: 0 12px 32px rgba(39, 38, 104, .07);
+    }
+
     @media (max-width: 575px) {
-        .about-mission__card { padding: 30px 24px; }
-        .board-message__card p { font-size: 16px; }
+        .about-mission,
+        .board-message,
+        .about-people,
+        .about-team,
+        .about-journey,
+        .about_testimonial {
+            padding: 52px 0;
+        }
+
+        .about-mission__card {
+            padding: 26px 22px;
+        }
+
+        .board-message__card {
+            padding: 0;
+        }
+
+        .board-message__card p {
+            font-size: 15px;
+        }
+
+        .about-team__card {
+            min-height: 0;
+        }
+
+        .about-journey .features__item {
+            margin-bottom: 16px;
+        }
     }
 </style>
 @endpush

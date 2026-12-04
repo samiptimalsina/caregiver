@@ -22,12 +22,13 @@ class AboutPageController extends Controller {
         $boardDirectors = data_get($aboutSection?->global_content, 'board_directors', BoardDirectorHelper::defaults());
         $ourFeatures = $sections->where('name', 'our_features_section')->first();
         $newsletterSection = $sections->where('name', 'newsletter_section')->first();
+        $sectionSetting = SectionSetting();
 
         $brands = brands();
         $reviews = TestimonialHelper::getAll();
         $faqs = FaqHelper::getAll();
 
         $faqSection = $sections->where('name', 'faq_section')->first();
-        return view('frontend.pages.about-us', compact('aboutSection', 'boardDirectors', 'ourFeatures', 'newsletterSection', 'hero', 'brands', 'reviews', 'faqSection', 'faqs'));
+        return view('frontend.pages.about-us', compact('aboutSection', 'boardDirectors', 'ourFeatures', 'newsletterSection', 'hero', 'brands', 'reviews', 'faqSection', 'faqs', 'sectionSetting'));
     }
 }
