@@ -18,6 +18,7 @@ class CourseCategoryTranslation extends Model
         'course_category_id',
         'lang_code',
         'name',
+        'description',
     ];
 
 

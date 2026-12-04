@@ -46,6 +46,17 @@
                                         </div>
                                         <div class="col-md-8 offset-md-2">
                                             <div class="form-group">
+                                                <label for="description">{{ __('Description') }}</label>
+                                                <textarea data-translate="true" id="description" name="description" rows="5"
+                                                    maxlength="5000" class="form-control"
+                                                    placeholder="{{ __('Describe this category and what learners can expect') }}">{{ old('description') }}</textarea>
+                                                @error('description')
+                                                    <span class="text-danger">{{ $message }}</span>
+                                                @enderror
+                                            </div>
+                                        </div>
+                                        <div class="col-md-8 offset-md-2">
+                                            <div class="form-group">
                                                 <label for="slug">{{ __('Slug') }}<span
                                                         class="text-danger">*</span></label>
                                                 <input type="text" id="slug" name="slug"

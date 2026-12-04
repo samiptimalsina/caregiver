@@ -25,7 +25,7 @@ class CoursePageController extends Controller {
         $language = getSessionLanguage();
         $category = CourseCategory::query()
             ->select('course_categories.*')
-            ->selectRaw('t.name as translation_name')
+            ->selectRaw('t.name as translation_name, t.description as translation_description')
             ->leftJoin('course_category_translations as t', function ($join) use ($language) {
                 $join->on('t.course_category_id', '=', 'course_categories.id')
                     ->where('t.lang_code', $language);

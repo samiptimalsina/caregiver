@@ -13,6 +13,7 @@ class CourseSubCategoryRequest extends FormRequest
     {
         $rules =  [
             'name' => ['required', 'string', 'max:255'],
+            'description' => ['nullable', 'string', 'max:5000'],
         ];
         if($this->isMethod('post')) {
             $rules += [

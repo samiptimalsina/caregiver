@@ -1,7 +1,7 @@
 @extends('frontend.layouts.master')
 
 @section('meta_title', ($category->translation_name ?: $category->slug) . ' | ' . __('Services'))
-@section('meta_description', __('Explore courses and learning paths in :category.', ['category' => $category->translation_name ?: $category->slug]))
+@section('meta_description', $category->translation_description ?: __('Explore courses and learning paths in :category.', ['category' => $category->translation_name ?: $category->slug]))
 
 @push('styles')
     <style>
@@ -313,9 +313,7 @@
                         {{ __('Explore our learning paths') }}
                     </span>
                     <h1>{{ $category->translation_name ?: $category->slug }}</h1>
-                    <p>
-                        {{ __('Discover courses, build practical skills, and find the right learning path in :category.', ['category' => $category->translation_name ?: $category->slug]) }}
-                    </p>
+                    <p>{{ $category->translation_description ?: __('Discover courses, build practical skills, and find the right learning path in :category.', ['category' => $category->translation_name ?: $category->slug]) }}</p>
                     <a class="service-category-hero-link" href="#category-courses">
                         {{ __('Explore Courses') }} <i class="fas fa-arrow-right" aria-hidden="true"></i>
                     </a>
