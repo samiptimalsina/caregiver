@@ -47,35 +47,6 @@
             gap: 48px;
         }
 
-        .service-category-eyebrow {
-            display: inline-flex;
-            align-items: center;
-            gap: 9px;
-            margin-bottom: 20px;
-            padding: 9px 15px;
-            border-radius: 30px;
-            background: #fff;
-            color: var(--service-primary);
-            font-size: 13px;
-            font-weight: 700;
-        }
-
-        .service-category-eyebrow img {
-            width: 22px;
-            height: 22px;
-            object-fit: contain;
-        }
-
-        .service-category-hero h1 {
-            max-width: 650px;
-            margin: 0 0 18px;
-            color: var(--service-ink);
-            font-size: 56px;
-            font-weight: 800;
-            letter-spacing: 0;
-            line-height: 1.05;
-        }
-
         .service-category-hero p {
             max-width: 570px;
             margin: 0 0 26px;
@@ -323,10 +294,6 @@
                 padding: 56px 0;
             }
 
-            .service-category-hero h1 {
-                font-size: 42px;
-            }
-
             .service-category-hero-content {
                 grid-template-columns: 1fr;
                 gap: 30px;
@@ -344,10 +311,6 @@
         }
 
         @media (max-width: 575.98px) {
-            .service-category-hero h1 {
-                font-size: 36px;
-            }
-
             .service-category-heading h2 {
                 font-size: 30px;
             }
