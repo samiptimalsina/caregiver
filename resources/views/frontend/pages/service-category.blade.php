@@ -16,13 +16,20 @@
             color: var(--service-ink);
         }
 
+        .service-category-page .breadcrumb__bg {
+            padding: 38px 0;
+            background-color: var(--service-primary-soft);
+        }
+
+        .service-category-page .breadcrumb__content .breadcrumb {
+            margin-bottom: 0;
+        }
+
         .service-category-hero {
             position: relative;
             overflow: hidden;
-            padding: 82px 0 74px;
-            background:
-                radial-gradient(circle at 5% 10%, color-mix(in srgb, var(--service-primary) 16%, transparent), transparent 30%),
-                linear-gradient(120deg, white 0%, var(--service-primary-soft) 64%, var(--service-secondary-soft) 100%);
+            padding: 34px 0 0;
+            background: transparent;
         }
 
         .service-category-hero::after {
@@ -291,7 +298,7 @@
 
         @media (max-width: 767.98px) {
             .service-category-hero {
-                padding: 56px 0;
+                padding: 24px 0 0;
             }
 
             .service-category-hero-content {
@@ -332,10 +339,9 @@
                 ['url' => route('home'), 'text' => __('Home')],
                 $parentCategory ? ['url' => route('services.show', ['slug' => $parentCategory->slug]), 'text' => $parentCategory->translation_name ?: $parentCategory->slug] : null,
             ])"
-        />
-
+        >
         <section class="service-category-hero">
-            <div class="container service-category-hero-content">
+            <div class="service-category-hero-content">
                 <div>
                     <p>{{ __('Discover courses and build practical skills through our available programs.') }}</p>
                     <a class="service-category-hero-link" href="#category-courses">
@@ -371,6 +377,7 @@
                 </div>
             </div>
         </section>
+        </x-frontend.breadcrumb>
 
         @if ($category->translation_description)
             <section class="service-category-description-section">

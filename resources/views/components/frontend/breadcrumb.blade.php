@@ -14,6 +14,7 @@
                             @endif
                         @endforeach
                     </nav>
+                    {{ $slot ?? '' }}
                 </div>
             </div>
         </div>
