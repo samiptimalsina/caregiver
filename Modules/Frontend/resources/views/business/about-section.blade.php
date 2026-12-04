@@ -144,7 +144,7 @@
                                     <div class="row">
                                         <div class="col-md-4 {{ $code == $languages->first()->code ? '' : 'd-none' }}">
                                             <div class="form-group">
-                                                <label>{{ __('Image') }} <br><code>({{ __('Recommended') }}: 320X284 PX)</code></label>
+                                                <label>{{ __('Image') }} <br><code>({{ __('Recommended') }}: 860X500 PX)</code></label>
                                                 <input type="hidden" name="show_image" value="0">
                                                 <label class="custom-switch mt-2">
                                                     <input type="checkbox" name="show_image" value="1" class="custom-switch-input"

@@ -4,9 +4,18 @@
             <div class="col-lg-6 col-md-10 {{ $aboutSection?->global_content?->video_url ? 'about-video-column' : '' }}">
                 <div class="choose__img-four">
                     @if ($aboutSection?->global_content?->video_url)
+                        @php
+                            $aboutVideoUrl = trim((string) $aboutSection->global_content->video_url);
+                            if (preg_match('~^(?:www\.)?(?:youtube(?:-nocookie)?\.com|youtu\.be)/~i', $aboutVideoUrl)) {
+                                $aboutVideoUrl = 'https://' . $aboutVideoUrl;
+                            }
+                            $aboutVideoId = \Modules\Frontend\app\Models\GalleryItem::youtubeVideoId($aboutVideoUrl);
+                        @endphp
                         @include('frontend.components.about-section-video', [
-                            'videoUrl' => $aboutSection->global_content->video_url,
-                            'videoPosterUrl' => asset('frontend/img/others/nirvan-video-preview.jpg'),
+                            'videoUrl' => $aboutVideoUrl,
+                            'videoPosterUrl' => $aboutVideoId
+                                ? "https://img.youtube.com/vi/{$aboutVideoId}/hqdefault.jpg"
+                                : null,
                         ])
                     @else
                     @if (data_get($aboutSection?->global_content, 'show_image', true))

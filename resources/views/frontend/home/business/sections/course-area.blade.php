@@ -95,7 +95,7 @@
                                             </a>
                                         </li>
                                         </ul>
-                                        <h2 class="title"><a href="{{ route('course.show', $course->slug) }}">{{ truncate($course->title, 50) }}</a></h2>
+                                        <h2 class="title"><a href="{{ route('course.show', $course->slug) }}">{{ $course->title }}</a></h2>
                                         <div class="courses__review">
                                             <div class="rating">
                                                 <i class="fas fa-star"></i>
@@ -151,7 +151,7 @@
                                             </a>
                                         </li>
                                         </ul>
-                                        <h2 class="title"><a href="{{ route('course.show', $course->slug) }}">{{ truncate($course->title, 50) }}</a></h2>
+                                        <h2 class="title"><a href="{{ route('course.show', $course->slug) }}">{{ $course->title }}</a></h2>
                                         <div class="courses__review">
                                             <div class="rating">
                                                 <i class="fas fa-star"></i>
@@ -207,7 +207,7 @@
                                             </a>
                                         </li>
                                         </ul>
-                                        <h2 class="title"><a href="{{ route('course.show', $course->slug) }}">{{ truncate($course->title, 50) }}</a></h2>
+                                        <h2 class="title"><a href="{{ route('course.show', $course->slug) }}">{{ $course->title }}</a></h2>
                                         <div class="courses__review">
                                             <div class="rating">
                                                 <i class="fas fa-star"></i>
@@ -263,7 +263,7 @@
                                             </a>
                                         </li>
                                         </ul>
-                                        <h2 class="title"><a href="{{ route('course.show', $course->slug) }}">{{ truncate($course->title, 50) }}</a></h2>
+                                        <h2 class="title"><a href="{{ route('course.show', $course->slug) }}">{{ $course->title }}</a></h2>
                                         <div class="courses__review">
                                             <div class="rating">
                                                 <i class="fas fa-star"></i>
@@ -319,7 +319,7 @@
                                             </a>
                                         </li>
                                         </ul>
-                                        <h2 class="title"><a href="{{ route('course.show', $course->slug) }}">{{ truncate($course->title, 50) }}</a></h2>
+                                        <h2 class="title"><a href="{{ route('course.show', $course->slug) }}">{{ $course->title }}</a></h2>
                                         <div class="courses__review">
                                             <div class="rating">
                                                 <i class="fas fa-star"></i>
@@ -375,7 +375,7 @@
                                         </a>
                                     </li>
                                     </ul>
-                                    <h2 class="title"><a href="{{ route('course.show', $course->slug) }}">{{ truncate($course->title, 50) }}</a></h2>
+                                    <h2 class="title"><a href="{{ route('course.show', $course->slug) }}">{{ $course->title }}</a></h2>
                                     <div class="courses__review">
                                         <div class="rating">
                                             <i class="fas fa-star"></i>
