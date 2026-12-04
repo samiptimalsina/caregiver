@@ -10,12 +10,17 @@
 
     <!-- about-area -->
     <section class="about-area tg-motion-effects section-py-120">
-        <div class="container">
-            <div class="row align-items-center justify-content-center">
-                <div class="col-lg-6 col-md-9">
+        <div class="container {{ $aboutSection?->global_content?->video_url ? 'about-video-container' : '' }}">
+            <div class="row align-items-center justify-content-center {{ $aboutSection?->global_content?->video_url ? 'about-video-layout' : '' }}">
+                <div class="col-lg-6 col-md-9 {{ $aboutSection?->global_content?->video_url ? 'about-video-column' : '' }}">
                     <div class="about__images">
                         @if ($aboutSection?->global_content?->video_url)
-                            @include('frontend.components.about-section-video', ['videoUrl' => $aboutSection->global_content->video_url])
+                            @include('frontend.components.about-section-video', [
+                                'videoUrl' => $aboutSection->global_content->video_url,
+                                'videoPosterUrl' => $aboutSection->global_content->image
+                                    ? asset($aboutSection->global_content->image)
+                                    : null,
+                            ])
                         @else
                             @if (data_get($aboutSection?->global_content, 'show_image', true))
                                 <img src="{{ asset($aboutSection?->global_content?->image) }}" alt="img" class="main-img">
@@ -35,7 +40,7 @@
                         @endif
                     </div>
                 </div>
-                <div class="col-lg-6">
+                <div class="col-lg-6 {{ $aboutSection?->global_content?->video_url ? 'about-content-column' : '' }}">
                     <div class="about__content">
                         <div class="section__title">
                             <span class="sub-title">{{ $aboutSection?->translation_content?->short_title ?? __('Get More About Us') }}</span>
