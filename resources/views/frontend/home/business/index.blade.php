@@ -135,32 +135,30 @@
         @include('frontend.home.business.sections.banner-area')
         <!-- banner-area-end -->
     @endif
-    @if ($sectionSetting?->our_features_section)
-        <!-- features-area -->
-        @include('frontend.home.business.sections.features-area')
-        <!-- features-area-end -->
-    @endif
     @if ($sectionSetting?->brands_section)
         <!-- brand-area -->
         @include('frontend.home.business.sections.brand-area')
         <!-- brand-area-end -->
     @endif
-    @if ($sectionSetting?->featured_course_section)
-        <!-- course-area -->
-        @include('frontend.home.business.sections.course-area')
-        <!-- course-area-end -->
+    @if ($sectionSetting?->top_category_section)
+        <!-- categories-area -->
+        @include('frontend.home.business.sections.category-area')
+        <!-- categories-area-end -->
     @endif
-
+    @if ($sectionSetting?->our_features_section)
+        <!-- features-area -->
+        @include('frontend.home.business.sections.features-area')
+        <!-- features-area-end -->
+    @endif
     @if ($sectionSetting?->about_section)
         <!-- about-area -->
         @include('frontend.home.business.sections.about-area')
         <!-- about-area-end -->
     @endif
-
-    @if ($sectionSetting?->top_category_section)
-        <!-- categories-area -->
-        @include('frontend.home.business.sections.category-area')
-        <!-- categories-area-end -->
+    @if ($sectionSetting?->featured_course_section)
+        <!-- course-area -->
+        @include('frontend.home.business.sections.course-area')
+        <!-- course-area-end -->
     @endif
 
     @if ($sectionSetting?->featured_instructor_section && $featuredInstructorSection?->show_on_homepage)
