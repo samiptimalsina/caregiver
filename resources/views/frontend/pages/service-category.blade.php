@@ -6,7 +6,11 @@
 @push('styles')
     <style>
         .service-category-page {
-            --service-blue: var(--tg-theme-primary, #155eef);
+            --service-primary: var(--tg-theme-primary);
+            --service-secondary: var(--tg-theme-secondary);
+            --service-primary-soft: color-mix(in srgb, var(--service-primary) 10%, white);
+            --service-secondary-soft: color-mix(in srgb, var(--service-secondary) 9%, white);
+            --service-primary-border: color-mix(in srgb, var(--service-primary) 18%, white);
             --service-ink: var(--tg-heading-color, #12285b);
             --service-muted: var(--tg-body-color, #62708b);
             color: var(--service-ink);
@@ -17,8 +21,8 @@
             overflow: hidden;
             padding: 82px 0 74px;
             background:
-                radial-gradient(circle at 5% 10%, rgba(80, 137, 255, .16), transparent 28%),
-                linear-gradient(120deg, #f8faff 0%, #edf3ff 100%);
+                radial-gradient(circle at 5% 10%, color-mix(in srgb, var(--service-primary) 16%, transparent), transparent 30%),
+                linear-gradient(120deg, white 0%, var(--service-primary-soft) 64%, var(--service-secondary-soft) 100%);
         }
 
         .service-category-hero::after {
@@ -27,9 +31,9 @@
             right: -100px;
             width: 540px;
             height: 540px;
-            border: 1px solid rgba(21, 94, 239, .13);
+            border: 1px solid color-mix(in srgb, var(--service-primary) 18%, transparent);
             border-radius: 50%;
-            box-shadow: 0 0 0 35px rgba(21, 94, 239, .035), 0 0 0 75px rgba(21, 94, 239, .025);
+            box-shadow: 0 0 0 35px color-mix(in srgb, var(--service-primary) 4%, transparent), 0 0 0 75px color-mix(in srgb, var(--service-secondary) 3%, transparent);
             content: "";
             pointer-events: none;
         }
@@ -51,7 +55,7 @@
             padding: 9px 15px;
             border-radius: 30px;
             background: #fff;
-            color: var(--service-blue);
+            color: var(--service-primary);
             font-size: 13px;
             font-weight: 700;
         }
@@ -66,9 +70,9 @@
             max-width: 650px;
             margin: 0 0 18px;
             color: var(--service-ink);
-            font-size: clamp(38px, 5vw, 64px);
+            font-size: 56px;
             font-weight: 800;
-            letter-spacing: -.045em;
+            letter-spacing: 0;
             line-height: 1.05;
         }
 
@@ -86,11 +90,11 @@
             gap: 10px;
             padding: 13px 20px;
             border-radius: 28px;
-            background: var(--service-blue);
+            background: linear-gradient(110deg, var(--service-primary), var(--service-secondary));
             color: #fff;
             font-weight: 700;
             text-decoration: none;
-            box-shadow: 0 10px 24px rgba(21, 94, 239, .22);
+            box-shadow: 0 10px 24px color-mix(in srgb, var(--service-primary) 26%, transparent);
         }
 
         .service-category-hero-link:hover {
@@ -104,8 +108,8 @@
             overflow: hidden;
             border: 7px solid #fff;
             border-radius: 42% 42% 24px 24px;
-            background: linear-gradient(135deg, #dce8ff, #fff);
-            box-shadow: 0 20px 50px rgba(28, 73, 154, .16);
+            background: linear-gradient(135deg, var(--service-primary-soft), var(--service-secondary-soft));
+            box-shadow: 0 20px 50px color-mix(in srgb, var(--service-primary) 18%, transparent);
         }
 
         .service-category-hero-image img {
@@ -124,7 +128,7 @@
             place-items: center;
             border: 4px solid #fff;
             border-radius: 50%;
-            background: var(--service-blue);
+            background: linear-gradient(145deg, var(--service-primary), var(--service-secondary));
         }
 
         .service-category-icon img {
@@ -146,7 +150,7 @@
             align-items: center;
             gap: 8px;
             padding: 10px 14px;
-            border: 1px solid #e4ebfa;
+            border: 1px solid var(--service-primary-border);
             border-radius: 24px;
             background: rgba(255, 255, 255, .8);
             color: var(--service-ink);
@@ -155,7 +159,7 @@
         }
 
         .service-category-stat i {
-            color: var(--service-blue);
+            color: var(--service-primary);
         }
 
         .service-category-section {
@@ -204,7 +208,7 @@
         .service-category-heading .kicker {
             display: inline-block;
             margin-bottom: 8px;
-            color: var(--service-blue);
+            color: var(--service-primary);
             font-size: 13px;
             font-weight: 700;
             letter-spacing: .1em;
@@ -213,7 +217,7 @@
 
         .service-category-heading h2 {
             margin: 0 0 10px;
-            font-size: clamp(28px, 3.4vw, 40px);
+            font-size: 36px;
             font-weight: 750;
         }
 
@@ -229,10 +233,10 @@
             align-items: center;
             gap: 18px;
             padding: 22px;
-            border: 1px solid #e6ecf8;
-            border-radius: 22px;
+            border: 1px solid var(--service-primary-border);
+            border-radius: 8px;
             background: #fff;
-            box-shadow: 0 10px 28px rgba(37, 75, 141, .07);
+            box-shadow: 0 10px 28px color-mix(in srgb, var(--service-primary) 8%, transparent);
             color: inherit;
             text-decoration: none;
             transition: transform .2s ease, box-shadow .2s ease;
@@ -240,7 +244,7 @@
 
         .service-series-card:hover {
             transform: translateY(-4px);
-            box-shadow: 0 16px 34px rgba(37, 75, 141, .13);
+            box-shadow: 0 16px 34px color-mix(in srgb, var(--service-primary) 16%, transparent);
             color: inherit;
         }
 
@@ -250,8 +254,8 @@
             height: 62px;
             flex: 0 0 62px;
             place-items: center;
-            border-radius: 18px;
-            background: #edf3ff;
+            border-radius: 8px;
+            background: var(--service-primary-soft);
         }
 
         .service-series-icon img {
@@ -273,16 +277,25 @@
 
         .service-category-courses {
             padding: 72px 0;
-            background: #f7f9ff;
+            background: linear-gradient(180deg, var(--service-primary-soft), var(--service-secondary-soft));
         }
 
         .service-category-courses .courses__item {
             height: 100%;
+            overflow: hidden;
+            border: 1px solid var(--service-primary-border);
+            border-radius: 18px;
+            box-shadow: 0 12px 30px color-mix(in srgb, var(--service-primary) 9%, transparent);
+        }
+
+        .service-category-courses .row > [class*="col-"] {
+            flex: 0 0 33.333%;
+            max-width: 33.333%;
         }
 
         .service-category-empty {
             padding: 36px 20px;
-            border: 1px dashed #cbd7ee;
+            border: 1px dashed color-mix(in srgb, var(--service-secondary) 42%, white);
             border-radius: 18px;
             color: var(--service-muted);
             text-align: center;
@@ -293,14 +306,25 @@
             align-items: center;
             gap: 8px;
             margin-bottom: 20px;
-            color: var(--service-blue);
+            color: var(--service-primary);
             font-weight: 600;
             text-decoration: none;
+        }
+
+        @media (max-width: 991.98px) {
+            .service-category-courses .row > [class*="col-"] {
+                flex: 0 0 50%;
+                max-width: 50%;
+            }
         }
 
         @media (max-width: 767.98px) {
             .service-category-hero {
                 padding: 56px 0;
+            }
+
+            .service-category-hero h1 {
+                font-size: 42px;
             }
 
             .service-category-hero-content {
@@ -316,6 +340,21 @@
             .service-category-section,
             .service-category-courses {
                 padding: 52px 0;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .service-category-hero h1 {
+                font-size: 36px;
+            }
+
+            .service-category-heading h2 {
+                font-size: 30px;
+            }
+
+            .service-category-courses .row > [class*="col-"] {
+                flex: 0 0 100%;
+                max-width: 100%;
             }
         }
     </style>

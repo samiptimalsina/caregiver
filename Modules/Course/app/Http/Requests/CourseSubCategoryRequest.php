@@ -14,6 +14,8 @@ class CourseSubCategoryRequest extends FormRequest
         $rules =  [
             'name' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string', 'max:10000'],
+            'icon' => ['nullable', 'image', 'max:5120', 'mimetypes:image/jpeg,image/png,image/gif,image/webp'],
+            'cover_image' => ['nullable', 'image', 'max:5120', 'mimetypes:image/jpeg,image/png,image/gif,image/webp'],
         ];
         if($this->isMethod('post')) {
             $rules += [

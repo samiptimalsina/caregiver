@@ -60,6 +60,12 @@ class CourseSubCategoryController extends Controller
         $subCategory->slug = $request->slug;
         $subCategory->parent_id = $parentId;
         $subCategory->status = $request->status;
+        if ($request->hasFile('icon')) {
+            $subCategory->icon = file_upload($request->icon);
+        }
+        if ($request->hasFile('cover_image')) {
+            $subCategory->cover_image = file_upload($request->cover_image);
+        }
         $subCategory->save();
 
         $languages = Language::get();
@@ -104,6 +110,12 @@ class CourseSubCategoryController extends Controller
     {
         $category = CourseCategory::findOrFail($subCategoryId);
         $category->status = $request->status;
+        if ($request->hasFile('icon')) {
+            $category->icon = file_upload($request->icon, 'uploads/custom-images/', $category->icon);
+        }
+        if ($request->hasFile('cover_image')) {
+            $category->cover_image = file_upload($request->cover_image, 'uploads/custom-images/', $category->cover_image);
+        }
         $category->save();
 
         $languages = Language::get();
