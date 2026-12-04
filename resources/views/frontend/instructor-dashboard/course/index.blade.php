@@ -100,7 +100,7 @@
                                                                         class="flaticon-clock"></i>{{ minutesToHours($course->duration) }}
                                                                 </li>
                                                                 <li><i
-                                                                        class="flaticon-mortarboard"></i>{{ $course->enrollments()->count() }}
+                                                                        class="flaticon-mortarboard"></i>{{ $course->enrollments()->where('has_access', true)->count() }}
                                                                 </li>
                                                             </ul>
                                                         </div>

@@ -221,6 +221,9 @@
                                                                     <a href="{{ route('admin.courses.edit-view', $course->id) }}"
                                                                         class="dropdown-item"
                                                                         target="_blank">{{ __('Edit') }}</a>
+                                                                    <a href="{{ route('admin.courses.enrollments', $course->id) }}"
+                                                                        class="dropdown-item">{{ __('Manage Students') }}
+                                                                        ({{ $course->enrollments_count }})</a>
 
                                                                     <a href="{{ route('admin.courses.destroy', $course->id) }}"
                                                                         class="dropdown-item text-danger delete-item">{{ __('Delete') }}</a>

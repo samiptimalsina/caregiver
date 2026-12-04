@@ -44,6 +44,8 @@ Route::group(['middleware' => ['auth:admin', 'translation'], 'prefix' => 'admin'
     Route::post('courses/create', [CourseController::class, 'store'])->name('courses.store');
     Route::post('courses/update', [CourseController::class, 'update'])->name('courses.update');
     Route::post('courses/bulk-action', [CourseController::class, 'bulkAction'])->name('courses.bulk-action');
+    Route::get('courses/{id}/enrollments', [CourseController::class, 'enrollments'])->name('courses.enrollments');
+    Route::delete('courses/{id}/enrollments/{enrollmentId}', [CourseController::class, 'revokeEnrollment'])->name('courses.enrollments.revoke');
     Route::delete('courses/delete/{id}', [CourseController::class, 'destroy'])->name('courses.destroy');
     Route::post('courses/status-update/{id}', [CourseController::class, 'statusUpdate'])->name('courses.status-update');
 

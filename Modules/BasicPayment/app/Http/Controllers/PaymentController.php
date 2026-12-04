@@ -78,7 +78,10 @@ class PaymentController extends Controller {
                 return response()->json(['status' => false, 'messege' => __('You cannot purchase your own bundle.')]);
             }
             $bundle_course_ids = $bundle->course_bundle_items->pluck('course_id')->toArray();
-            $enrolledCount = $user->enrollments()->whereIn('course_id', $bundle_course_ids)->count();
+            $enrolledCount = $user->enrollments()
+                ->whereIn('course_id', $bundle_course_ids)
+                ->where('has_access', true)
+                ->count();
             if ($enrolledCount == count($bundle_course_ids)) {
                 return response()->json(['status' => false, 'messege' => __('You are already enrolled in all courses in this bundle.')]);
             }
@@ -348,7 +351,10 @@ class PaymentController extends Controller {
             }
 
             $bundle_course_ids = $bundle->course_bundle_items->pluck('course_id')->toArray();
-            $enrolledCount = $user->enrollments()->whereIn('course_id', $bundle_course_ids)->count();
+            $enrolledCount = $user->enrollments()
+                ->whereIn('course_id', $bundle_course_ids)
+                ->where('has_access', true)
+                ->count();
             if ($enrolledCount == count($bundle_course_ids)) {
                 return response()->json(['status' => false, 'messege' => __('You are already enrolled in all courses in this bundle.')]);
             }

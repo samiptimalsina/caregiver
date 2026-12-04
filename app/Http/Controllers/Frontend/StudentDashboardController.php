@@ -19,7 +19,9 @@ use Modules\Order\app\Models\Order;
 
 class StudentDashboardController extends Controller {
     public function index(): View {
-        $totalEnrolledCourses = Enrollment::where('user_id', userAuth()->id)->count();
+        $totalEnrolledCourses = Enrollment::where('user_id', userAuth()->id)
+            ->where('has_access', true)
+            ->count();
         $totalQuizAttempts = QuizResult::where('user_id', userAuth()->id)->count();
         $totalReviews = CourseReview::where('user_id', userAuth()->id)->count();
         $orders = Order::where('buyer_id', userAuth()->id)->orderBy('id', 'desc')->take(10)->get();
@@ -34,7 +36,10 @@ class StudentDashboardController extends Controller {
     function enrolledCourses() {
         $enrolls = Enrollment::with(['course' => function ($q) {
             $q->withTrashed();
-        }])->where('user_id', userAuth()->id)->orderByDesc('id')->paginate(10);
+        }])->where('user_id', userAuth()->id)
+            ->where('has_access', true)
+            ->orderByDesc('id')
+            ->paginate(10);
         return view('frontend.student-dashboard.enrolled-courses.index', compact('enrolls'));
     }
 

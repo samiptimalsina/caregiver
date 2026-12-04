@@ -690,7 +690,10 @@ if (!function_exists('setEnrollmentIdsInSession')) {
     function setEnrollmentIdsInSession()
     {
         if (auth('web')->check()) {
-            $enrollmentsIds = Enrollment::where('user_id', userAuth()->id)->pluck('course_id')->toArray();
+            $enrollmentsIds = Enrollment::where('user_id', userAuth()->id)
+                ->where('has_access', true)
+                ->pluck('course_id')
+                ->toArray();
             session()->put('enrollments', $enrollmentsIds);
             return;
         }
@@ -1083,7 +1086,10 @@ if (!function_exists('isOwnCourse')) {
 if (!function_exists('hasCourseInPurchased')) {
     function hasCourseInPurchased($user, $course)
     {
-        return $user->enrollments()->where('course_id', $course->id)->exists();
+        return $user->enrollments()
+            ->where('course_id', $course->id)
+            ->where('has_access', true)
+            ->exists();
     }
 }
 if (!function_exists('hasCourseInCart')) {

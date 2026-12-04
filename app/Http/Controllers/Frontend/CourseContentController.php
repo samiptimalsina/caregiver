@@ -212,7 +212,10 @@ class CourseContentController extends Controller
             $this->createCalendarEvent($request->course_id, $start_time, $chapter_lesson, $liveClass);
 
             if ($request?->student_mail_sent == 'on') {
-                $user_ids = Enrollment::where('course_id', $chapter_lesson->course_id)->pluck('user_id')->toArray();
+                $user_ids = Enrollment::where('course_id', $chapter_lesson->course_id)
+                    ->where('has_access', true)
+                    ->pluck('user_id')
+                    ->toArray();
                 $users = User::select('name', 'email')->whereIn('id', $user_ids)->get();
                 $data = (object) [
                     'course' => Course::select('title')->where('id', $chapter_lesson->course_id)->first()->title,
@@ -341,7 +344,10 @@ class CourseContentController extends Controller
             $this->updateCalendarEvent($start_time, $courseChapterLesson, $liveClass);
 
             if ($request?->student_mail_sent == 'on') {
-                $user_ids = Enrollment::where('course_id', $courseChapterLesson->course_id)->pluck('user_id')->toArray();
+                $user_ids = Enrollment::where('course_id', $courseChapterLesson->course_id)
+                    ->where('has_access', true)
+                    ->pluck('user_id')
+                    ->toArray();
                 $users = User::select('name', 'email')->whereIn('id', $user_ids)->get();
                 $data = (object) [
                     'course' => Course::select('title')->where('id', $courseChapterLesson->course_id)->first()->title,
@@ -543,6 +549,7 @@ class CourseContentController extends Controller
             try {
                 $course = Course::select('title', 'slug')->where('id', $courseId)->first();
                 $attendees = Enrollment::where('course_id', $courseId)
+                    ->where('has_access', true)
                     ->join('users', 'users.id', '=', 'enrollments.user_id')->pluck('users.email')
                     ->map(fn($email) => ['email' => $email])->toArray();
 

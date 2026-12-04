@@ -11,9 +11,11 @@ use App\Models\CourseSelectedLevel;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
+use Modules\Order\app\Models\Enrollment;
 use Modules\Course\app\Http\Requests\CourseStoreRequest;
 use Modules\Course\app\Models\CourseCategory;
 use Modules\Course\app\Models\CourseLanguage;
@@ -35,7 +37,9 @@ class CourseController extends Controller {
         $query->when($request->instructor && $request->filled('instructor'), function ($q) use ($request) {
             $q->where('instructor_id', $request->instructor);
         });
-        $query->withCount('enrollments');
+        $query->withCount(['enrollments as enrollments_count' => function ($query) {
+            $query->where('has_access', true);
+        }]);
         $orderBy = $request->order_by == 1 ? 'asc' : 'desc';
         $courses = $request->par_page == 'all' ?
         $query->orderBy('id', $orderBy)->get() :
@@ -43,6 +47,48 @@ class CourseController extends Controller {
         $categories = CourseCategory::where('status', 1)->get();
         $instructors = User::where('role', 'instructor')->get();
         return view('course::course.index', compact('courses', 'categories', 'instructors'));
+    }
+
+    public function enrollments(string $id): View
+    {
+        checkAdminHasPermissionAndThrowException('course.management');
+
+        $course = Course::findOrFail($id);
+        $enrollments = Enrollment::with([
+            'user:id,name,email',
+            'order:id,invoice_id,payment_status,paid_amount,payable_currency',
+        ])
+            ->where('course_id', $course->id)
+            ->orderByDesc('has_access')
+            ->orderByDesc('id')
+            ->paginate(20);
+
+        return view('course::course.enrollments', compact('course', 'enrollments'));
+    }
+
+    public function revokeEnrollment(string $id, string $enrollmentId)
+    {
+        checkAdminHasPermissionAndThrowException('course.management');
+
+        $course = Course::findOrFail($id);
+        $enrollment = Enrollment::where('course_id', $course->id)
+            ->findOrFail($enrollmentId);
+
+        if (!$enrollment->has_access) {
+            return redirect()->route('admin.courses.enrollments', $course->id)->with([
+                'messege' => __('This student no longer has access to the course.'),
+                'alert-type' => 'info',
+            ]);
+        }
+
+        DB::transaction(function () use ($enrollment) {
+            $enrollment->update(['has_access' => false]);
+        });
+
+        return redirect()->route('admin.courses.enrollments', $course->id)->with([
+            'messege' => __('Course access was revoked. Payment and order records were preserved.'),
+            'alert-type' => 'success',
+        ]);
     }
 
     function create() {
@@ -325,7 +371,7 @@ class CourseController extends Controller {
 
         $deleted = 0;
         $enrolledCourseIds = Course::whereIn('id', $validated['course_ids'])
-            ->whereHas('enrollments')
+            ->whereHas('enrollments', fn ($query) => $query->where('has_access', true))
             ->pluck('id')
             ->all();
         $enrolledCourseIds = array_fill_keys($enrolledCourseIds, true);
@@ -354,8 +400,8 @@ class CourseController extends Controller {
     function destroy(string $id) {
         checkAdminHasPermissionAndThrowException('course.management');
         $course = Course::findOrFail($id);
-        if ($course->enrollments()->count() > 0) {
-            return redirect()->back()->with(['alert-type' => 'error', 'messege' => __('The course cannot be deleted because it has enrollments.')]);
+        if ($course->enrollments()->where('has_access', true)->exists()) {
+            return redirect()->back()->with(['alert-type' => 'error', 'messege' => __('Revoke course access for all enrolled students before deleting this course.')]);
         }
         $course->delete();
 

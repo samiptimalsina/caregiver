@@ -34,7 +34,10 @@ class CartController extends Controller {
         if ($course->instructor_id == $user->id) {
             return response()->json(['status' => 'error', 'message' => 'You can not add to cart your own course!'], 400);
         }
-        if ($user->enrollments()->select('course_id')->where('course_id', $course->id)->exists()) {
+        if ($user->enrollments()
+            ->where('course_id', $course->id)
+            ->where('has_access', true)
+            ->exists()) {
             return response()->json(['status' => 'error', 'message' => 'Already purchased'], 400);
         }
         if ($user->carts()->select('course_id')->where('course_id', $course->id)->exists()) {

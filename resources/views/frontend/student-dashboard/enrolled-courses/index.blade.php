@@ -92,7 +92,7 @@
                                                                     class="flaticon-clock"></i>{{ minutesToHours($enroll->course->duration) }}
                                                             </li>
                                                             <li><i
-                                                                    class="flaticon-mortarboard"></i>{{ $enroll->course->enrollments()->count() }}
+                                                                    class="flaticon-mortarboard"></i>{{ $enroll->course->enrollments()->where('has_access', true)->count() }}
                                                             </li>
                                                             @if ($courseCompletedPercent == 100)
                                                                 <li class="ms-auto">
