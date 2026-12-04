@@ -46,6 +46,8 @@ class FeaturedInstructorController extends Controller {
             [
                 'button_url'     => $request->button_url,
                 'instructor_ids' => json_encode($request->instructor_ids),
+                'show_on_homepage' => $request->boolean('show_on_homepage'),
+                'show_on_about_page' => $request->boolean('show_on_about_page'),
             ]
         );
 

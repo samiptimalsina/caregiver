@@ -115,6 +115,30 @@
                                             </div>
                                         </div>
 
+                                        <div class="col-md-6 {{ $code == $languages->first()->code ? '' : 'd-none' }}">
+                                            <div class="form-group">
+                                                <div class="control-label">{{ __('Show on Homepage') }}</div>
+                                                <label class="custom-switch mt-2">
+                                                    <input type="hidden" name="show_on_homepage" value="0">
+                                                    <input @checked($featured?->show_on_homepage ?? true) type="checkbox"
+                                                        name="show_on_homepage" value="1" class="custom-switch-input">
+                                                    <span class="custom-switch-indicator"></span>
+                                                </label>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-6 {{ $code == $languages->first()->code ? '' : 'd-none' }}">
+                                            <div class="form-group">
+                                                <div class="control-label">{{ __('Show on About Us Page') }}</div>
+                                                <label class="custom-switch mt-2">
+                                                    <input type="hidden" name="show_on_about_page" value="0">
+                                                    <input @checked($featured?->show_on_about_page ?? false) type="checkbox"
+                                                        name="show_on_about_page" value="1" class="custom-switch-input">
+                                                    <span class="custom-switch-indicator"></span>
+                                                </label>
+                                            </div>
+                                        </div>
+
                                         <div class="col-md-12 {{ $code == $languages->first()->code ? '' : 'd-none' }}">
                                             <div class="form-group">
                                                 <label for="">{{ __('Featured Instructors') }}</label>

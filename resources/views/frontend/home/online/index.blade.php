@@ -51,7 +51,7 @@
         <!-- fact-area-end -->
     @endif
 
-    @if ($sectionSetting?->featured_instructor_section)
+    @if ($sectionSetting?->featured_instructor_section && $featuredInstructorSection?->show_on_homepage)
         <!-- instructor-area -->
         @include('frontend.home.online.sections.instructor-area')
         <!-- instructor-area-end -->

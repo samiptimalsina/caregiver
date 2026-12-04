@@ -9,7 +9,7 @@
     <!-- breadcrumb-area-end -->
 
     <!-- about-area -->
-    <section class="about-area tg-motion-effects section-py-120">
+    <section class="about-area about-us-intro tg-motion-effects section-py-120">
         <div class="container {{ $aboutSection?->global_content?->video_url ? 'about-video-container' : '' }}">
             <div class="row align-items-center justify-content-center {{ $aboutSection?->global_content?->video_url ? 'about-video-layout about-us-video-layout' : '' }}">
                 <div class="col-lg-6 col-md-9 {{ $aboutSection?->global_content?->video_url ? 'about-video-column' : '' }}">
@@ -120,23 +120,26 @@
             <div class="row justify-content-center">
                 <div class="col-xl-7">
                     <div class="section__title text-center mb-50">
-                        <span class="sub-title">{{ __('Board of Directors') }}</span>
-                        <h2 class="title">{{ __('Our Leadership Team') }}</h2>
-                        <p>{{ __('Dedicated professionals guiding our mission to provide exceptional caregiver training and healthcare education.') }}</p>
+                        <span class="sub-title">{{ __('Our Board') }}</span>
+                        <h2 class="title">{{ __('Board') }} <span>{{ __('Members') }}</span></h2>
+                        <p>{{ __('Our dedicated board members bring vision, leadership and expertise.') }}</p>
+                        <span class="about-people__title-rule" aria-hidden="true"></span>
                     </div>
                 </div>
             </div>
-            <div class="row justify-content-center">
+            <div class="row justify-content-center about-people__grid">
                 @foreach ($boardDirectors as $index => $director)
-                    <div class="col-xl-3 col-lg-6 col-md-6">
-                        <article class="about-person-card">
+                    <div class="col-xl-3 col-lg-6 col-md-6 about-people__item">
+                        <article class="about-person-card about-people__card" tabindex="0">
                             <span class="about-person-card__number">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
                             <img class="about-person-card__photo"
                                 src="{{ asset(data_get($director, 'image') ?: 'uploads/website-images/default-avatar.png') }}"
                                 alt="{{ data_get($director, 'name') }}">
-                            <h3>{{ data_get($director, 'name') }}</h3>
-                            <span class="designation">{{ __(data_get($director, 'role')) }}</span>
-                            <p>{{ __(data_get($director, 'description')) }}</p>
+                            <div class="about-person-card__content">
+                                <h3>{{ data_get($director, 'name') }}</h3>
+                                <span class="designation">{{ __(data_get($director, 'role')) }}</span>
+                                <p>{{ __(data_get($director, 'description')) }}</p>
+                            </div>
                         </article>
                     </div>
                 @endforeach
@@ -179,6 +182,10 @@
         </div>
     </section>
     <!-- expert-team-area-end -->
+
+    @if ($featuredInstructorSection?->show_on_about_page)
+        @include("frontend.home.{$theme_name}.sections.instructor-area")
+    @endif
 
     @include('frontend.components.premium-brand-area')
 
@@ -248,8 +255,9 @@
         $theme_name = session()->has('demo_theme') ? session()->get('demo_theme') : DEFAULT_HOMEPAGE;
     @endphp
 
+    @if ($sectionSetting?->our_features_section)
     <!-- features-area -->
-    <section class="features__area {{ isRoute('about-us', "feature_{$theme_name}") }}">
+    <section class="features__area about-journey {{ isRoute('about-us', "feature_{$theme_name}") }}">
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-xl-6">
@@ -315,6 +323,7 @@
         </div>
     </section>
     <!-- features-area-end -->
+    @endif
 
     <!-- testimonial-area -->
     <section class="testimonial__area about_testimonial section-py-120">
@@ -410,85 +419,541 @@
     <!-- newsletter-area-end -->
 @push('styles')
 <style>
-    .about-mission { background: #f7f7fb; }
+    .about-us-intro {
+        padding: clamp(48px, 6vw, 80px) 0;
+    }
+
+    .about-us-intro .section__title .sub-title,
+    .about-mission .section__title .sub-title,
+    .about-people .section__title .sub-title,
+    .about-team .section__title .sub-title,
+    .about-journey .section__title .sub-title {
+        display: inline-block;
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: #eeedff;
+        color: #5e51d9;
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 1.3;
+    }
+
+    .about-us-intro .section__title .title,
+    .about-mission .section__title .title,
+    .about-people .section__title .title,
+    .about-team .section__title .title,
+    .about-journey .section__title .title {
+        color: #171744;
+        font-size: clamp(28px, 3.2vw, 42px);
+        line-height: 1.18;
+    }
+
+    .about-us-intro .about__content > p {
+        color: #5d627b;
+        font-size: 16px;
+        line-height: 1.75;
+    }
+
+    .about-mission {
+        padding: 72px 0;
+        background: linear-gradient(135deg, #f3f2ff 0%, #fbfbff 52%, #eeedff 100%);
+    }
+
+    .about-mission .section__title {
+        margin-bottom: 36px;
+    }
+
     .about-mission__card {
         height: 100%;
         position: relative;
-        padding: 42px 40px;
-        border-radius: 12px;
+        padding: 32px;
+        border-radius: 18px;
         background: #fff;
-        border: 1px solid #ebeaf2;
-        box-shadow: 0 16px 40px rgba(24, 25, 28, .06);
+        border: 1px solid rgba(105, 88, 214, .12);
+        box-shadow: 0 14px 36px rgba(39, 38, 104, .08);
+        transition: transform .25s ease, box-shadow .25s ease;
     }
+
+    .about-mission__card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 20px 42px rgba(39, 38, 104, .13);
+    }
+
     .about-mission__number,
     .about-person-card__number {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        width: 46px;
-        height: 46px;
-        margin-bottom: 22px;
+        width: 42px;
+        height: 42px;
+        margin-bottom: 18px;
         border-radius: 50%;
-        background: #6958d6;
+        background: linear-gradient(135deg, #7465ff, #4d43d2);
         color: #fff;
         font-weight: 700;
+        box-shadow: 0 6px 16px rgba(91, 77, 220, .24);
     }
+
     .about-mission__card h3,
     .about-person-card h3 {
-        margin-bottom: 12px;
-        color: #161439;
-        font-size: 24px;
+        margin-bottom: 10px;
+        color: #171744;
+        font-size: 20px;
+        font-weight: 700;
     }
+
+    .about-mission__card p {
+        margin: 0;
+        color: #62677f;
+        line-height: 1.7;
+    }
+
     .board-message {
-        background: #161439;
+        position: relative;
+        overflow: hidden;
+        padding: 72px 0;
+        background:
+            radial-gradient(ellipse at 10% 110%, rgba(105, 88, 214, .48), transparent 42%),
+            radial-gradient(ellipse at 92% -20%, rgba(90, 81, 225, .35), transparent 38%),
+            linear-gradient(115deg, #151344, #25206c 54%, #11123e);
         color: #fff;
     }
+
     .board-message__card {
-        padding: 20px 20px;
+        padding: 12px 20px;
         text-align: center;
     }
+
     .board-message__card .sub-title,
-    .board-message__card .title { color: #fff; }
+    .board-message__card .title {
+        color: #fff;
+    }
+
+    .board-message__card .sub-title {
+        display: inline-block;
+        margin-bottom: 12px;
+        padding: 6px 14px;
+        border: 1px solid rgba(255, 255, 255, .18);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, .1);
+        color: #dcd9ff;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .board-message__card .title {
+        margin-bottom: 14px;
+        font-size: clamp(28px, 3vw, 38px);
+    }
+
     .board-message__card p {
         max-width: 760px;
         margin: 0 auto;
-        color: #e8e7f1;
-        font-size: 18px;
-        line-height: 1.75;
+        color: #e4e3fa;
+        font-size: 17px;
+        line-height: 1.8;
     }
-    .about-people { background: #fff; }
-    .about-team { background: #f7f7fb; }
-    .about-person-card {
-        height: 100%;
-        min-height: 250px;
-        margin-bottom: 24px;
-        padding: 32px 28px;
-        border-radius: 10px;
-        background: #fff;
-        border: 1px solid #ebeaf2;
-        text-align: left;
+
+    .about-people,
+    .about-team {
+        padding: 76px 0;
     }
-    .about-team__card {
-        background: #fff;
-        min-height: 235px;
+
+    .about-people {
+        position: relative;
+        overflow: hidden;
+        background:
+            radial-gradient(ellipse at -5% -5%, rgba(71, 145, 255, .1), transparent 28%),
+            radial-gradient(ellipse at 105% 110%, rgba(71, 145, 255, .1), transparent 32%),
+            linear-gradient(180deg, #f8fbff 0%, #f0f6ff 100%);
     }
-    .about-person-card .designation {
+
+    .about-people .section__title .sub-title {
+        position: relative;
         display: block;
-        margin-bottom: 14px;
-        color: #6958d6;
-        font-weight: 600;
+        width: max-content;
+        margin: 0 auto 8px;
+        padding: 10px 38px;
+        border-radius: 999px;
+        background: #1767ef;
+        color: #fff;
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: .16em;
+        line-height: 1.2;
+        text-transform: uppercase;
     }
-    .about-person-card__photo {
+
+    .about-people .section__title .sub-title::before,
+    .about-people .section__title .sub-title::after {
+        position: absolute;
+        top: 50%;
+        width: clamp(35px, 10vw, 196px);
+        height: 1px;
+        background: #8db5ff;
+        content: "";
+    }
+
+    .about-people .section__title .sub-title::before {
+        right: calc(100% + 24px);
+    }
+
+    .about-people .section__title .sub-title::after {
+        left: calc(100% + 24px);
+    }
+
+    .about-people .section__title .title {
+        margin-bottom: 4px;
+        color: #112748;
+        font-size: clamp(36px, 4vw, 54px);
+        font-weight: 700;
+        letter-spacing: -.035em;
+        line-height: 1.08;
+    }
+
+    .about-people .section__title .title span {
+        color: #1767ef;
+    }
+
+    .about-people .section__title p {
+        max-width: 680px;
+        margin: 6px auto 0;
+        color: #475b7d;
+        font-size: clamp(16px, 1.5vw, 20px);
+        line-height: 1.5;
+    }
+
+    .about-people__title-rule {
+        display: block;
+        width: 82px;
+        height: 5px;
+        margin: 14px auto 0;
+        border-radius: 999px;
+        background: #1767ef;
+    }
+
+    .about-team {
+        background: linear-gradient(135deg, #f5f4ff 0%, #fff 52%, #f0efff 100%);
+    }
+
+    .about-people .section__title,
+    .about-team .section__title {
+        margin-bottom: 34px;
+    }
+
+    .about-team .section__title p {
+        max-width: 680px;
+        margin: 12px auto 0;
+        color: #666b83;
+        line-height: 1.7;
+    }
+
+    .about-people__grid {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 20px;
+        margin: 0;
+    }
+
+    .about-people__item {
+        min-width: 0;
+        padding: 0;
+        flex: 1 1 0;
+        max-width: none;
+        transition: flex-grow .45s ease;
+    }
+
+    .about-people__item:hover,
+    .about-people__item:focus-within {
+        flex-grow: 1.4;
+    }
+
+    .about-people__card {
+        position: relative;
+        isolation: isolate;
+        height: clamp(340px, 25vw, 450px);
+        min-height: 340px;
+        margin-bottom: 0;
+        padding: 0;
+        overflow: hidden;
+        border: 2px solid rgba(255, 255, 255, .95);
+        border-radius: 26px;
+        background: #e8edf2;
+        box-shadow: 0 10px 28px rgba(39, 38, 104, .12);
+        text-align: left;
+        transition: border-color .4s ease, box-shadow .4s ease, transform .4s ease;
+    }
+
+    .about-people__card::after {
+        position: absolute;
+        z-index: 1;
+        inset: 0;
+        background:
+            radial-gradient(ellipse at 100% 100%, rgba(34, 128, 255, .32), transparent 38%),
+            linear-gradient(180deg, transparent 24%, rgba(255, 255, 255, .5) 52%, rgba(248, 251, 255, .98) 100%);
+        content: "";
+        opacity: 0;
+        transition: opacity .4s ease;
+    }
+
+    .about-people__card:hover,
+    .about-people__card:focus-visible {
+        transform: translateY(-4px);
+        border-color: #1767ef;
+        box-shadow: 0 18px 38px rgba(23, 103, 239, .25);
+    }
+
+    .about-people__card:hover::after,
+    .about-people__card:focus-visible::after {
+        opacity: 1;
+    }
+
+    .about-people__card:focus-visible {
+        outline: 3px solid #6958d6;
+        outline-offset: 4px;
+    }
+
+    .about-people__card .about-person-card__photo {
+        position: absolute;
+        z-index: 0;
+        inset: 0;
         display: block;
         width: 100%;
-        height: 220px;
-        margin-bottom: 22px;
-        border-radius: 8px;
+        height: 100%;
+        margin: 0;
+        border: 0;
+        border-radius: inherit;
         object-fit: cover;
+        transition: transform .7s cubic-bezier(.2, .7, .2, 1);
     }
+
+    .about-people__card:hover .about-person-card__photo,
+    .about-people__card:focus-visible .about-person-card__photo {
+        transform: scale(1.06);
+    }
+
+    .about-people__card .about-person-card__number {
+        position: absolute;
+        z-index: 2;
+        top: 35%;
+        left: 24px;
+        display: grid;
+        min-width: 58px;
+        min-height: 56px;
+        margin: 0;
+        padding: 8px 10px;
+        border-radius: 13px;
+        background: #1767ef;
+        box-shadow: 0 8px 18px rgba(23, 103, 239, .25);
+        color: #fff;
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1.1;
+        opacity: 0;
+        transform: translateY(10px);
+        transition: opacity .35s ease, transform .35s ease;
+    }
+
+    .about-person-card__content {
+        position: absolute;
+        z-index: 2;
+        right: 24px;
+        bottom: 22px;
+        left: 28px;
+        opacity: 0;
+        transform: translateY(16px);
+        transition: opacity .4s ease, transform .4s ease;
+    }
+
+    .about-people__card:hover .about-person-card__number,
+    .about-people__card:focus-visible .about-person-card__number,
+    .about-people__card:hover .about-person-card__content,
+    .about-people__card:focus-visible .about-person-card__content {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .about-people__card h3 {
+        margin-bottom: 7px;
+        color: #10254a;
+        font-size: clamp(22px, 2vw, 30px);
+        font-weight: 700;
+        line-height: 1.2;
+    }
+
+    .about-people__card .designation {
+        margin-bottom: 10px;
+        color: #1767ef;
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: .04em;
+        text-transform: uppercase;
+    }
+
+    .about-people__card p {
+        max-width: 290px;
+        color: #3e5272;
+        font-size: 16px;
+        line-height: 1.55;
+    }
+
+    @media (max-width: 991px) {
+        .about-people__grid {
+            flex-wrap: wrap;
+        }
+
+        .about-people__item {
+            flex: 1 1 calc(50% - 10px);
+        }
+    }
+
     @media (max-width: 575px) {
-        .about-mission__card { padding: 30px 24px; }
-        .board-message__card p { font-size: 16px; }
+        .about-people__item {
+            flex-basis: 100%;
+        }
+
+        .about-people__card .about-person-card__content {
+            right: 20px;
+            bottom: 20px;
+            left: 20px;
+        }
+
+        .about-people__card .about-person-card__number {
+            left: 20px;
+        }
+    }
+
+    @media (hover: none) {
+        .about-people__card::after,
+        .about-people__card .about-person-card__number,
+        .about-people__card .about-person-card__content {
+            opacity: 1;
+        }
+
+        .about-people__card .about-person-card__number,
+        .about-people__card .about-person-card__content {
+            transform: none;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .about-people__item,
+        .about-people__card,
+        .about-people__card::after,
+        .about-people__card .about-person-card__photo,
+        .about-people__card .about-person-card__number,
+        .about-people__card .about-person-card__content {
+            transition: none;
+        }
+    }
+
+    /* Instructor cards retain their static layout. */
+    .about-team__card {
+        height: 100%;
+        min-height: 0;
+        margin-bottom: 24px;
+        padding: 26px 22px;
+        border: 1px solid rgba(105, 88, 214, .13);
+        border-radius: 18px;
+        background: linear-gradient(145deg, #fff, #fafaff);
+        box-shadow: 0 10px 28px rgba(39, 38, 104, .07);
+    }
+
+    .about-team__card {
+        min-height: 230px;
+        text-align: left;
+    }
+
+    .about-team__card .designation {
+        display: block;
+        margin-bottom: 10px;
+        color: #6958d6;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.5;
+    }
+
+    .about-team__card p {
+        margin: 0;
+        color: #6a6f86;
+        font-size: 14px;
+        line-height: 1.65;
+    }
+
+    .about-journey {
+        position: relative;
+        overflow: hidden;
+        padding: 72px 0;
+        background:
+            radial-gradient(ellipse at 0 100%, rgba(105, 88, 214, .42), transparent 40%),
+            linear-gradient(115deg, #17154c, #292578 54%, #121340);
+    }
+
+    .about-journey .section__title .sub-title {
+        background: rgba(255, 255, 255, .12);
+        color: #e0ddff;
+    }
+
+    .about-journey .section__title .title,
+    .about-journey .section__title p {
+        color: #fff;
+    }
+
+    .about-journey .features__item {
+        height: 100%;
+        padding: 26px 22px;
+        border: 1px solid rgba(255, 255, 255, .18);
+        border-radius: 16px;
+        background: rgba(255, 255, 255, .08);
+        box-shadow: 0 10px 26px rgba(8, 8, 42, .16);
+    }
+
+    .about-journey .features__content .title,
+    .about-journey .features__content p {
+        color: #fff;
+    }
+
+    .about_testimonial {
+        padding: 76px 0;
+        background: #f8f8ff;
+    }
+
+    .about_testimonial .testimonial__item {
+        border: 1px solid rgba(105, 88, 214, .1);
+        border-radius: 16px;
+        background: #fff;
+        box-shadow: 0 12px 32px rgba(39, 38, 104, .07);
+    }
+
+    @media (max-width: 575px) {
+        .about-mission,
+        .board-message,
+        .about-people,
+        .about-team,
+        .about-journey,
+        .about_testimonial {
+            padding: 52px 0;
+        }
+
+        .about-mission__card {
+            padding: 26px 22px;
+        }
+
+        .board-message__card {
+            padding: 0;
+        }
+
+        .board-message__card p {
+            font-size: 15px;
+        }
+
+        .about-team__card {
+            min-height: 0;
+        }
+
+        .about-journey .features__item {
+            margin-bottom: 16px;
+        }
     }
 </style>
 @endpush

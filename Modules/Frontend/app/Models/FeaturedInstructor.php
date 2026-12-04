@@ -14,7 +14,7 @@ class FeaturedInstructor extends Model {
     /**
      * The attributes that are mass assignable.
      */
-    protected $fillable = ['button_url', 'instructor_ids', 'id'];
+    protected $fillable = ['button_url', 'instructor_ids', 'show_on_homepage', 'show_on_about_page', 'id'];
 
     public function translation(): ?HasOne {
         return $this->hasOne(FeaturedInstructorTranslation::class, 'featured_instructor_section_id')->where('lang_code', getSessionLanguage());
