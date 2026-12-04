@@ -7,7 +7,7 @@
                     <nav class="breadcrumb">
                         @foreach ($links as $key => $link)
                             <span property="itemListElement" typeof="ListItem">
-                                <a href="{{ $loop->last ? 'javascript:;' : $link['url'] }}">{{ $link['text'] }}</a>
+                                <a href="{{ $loop->last && !($hideCurrent ?? false) ? 'javascript:;' : $link['url'] }}">{{ $link['text'] }}</a>
                             </span>
                             @if (!$loop->last)
                                 <span class="breadcrumb-separator"><i class="fas fa-angle-right"></i></span>

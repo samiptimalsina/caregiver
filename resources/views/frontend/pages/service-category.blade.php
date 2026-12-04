@@ -363,25 +363,18 @@
 @section('contents')
     <div class="service-category-page">
         <x-frontend.breadcrumb
+            :hide-current="true"
             :title="$category->translation_name ?: $category->slug"
             :links="array_filter([
                 ['url' => route('home'), 'text' => __('Home')],
                 $parentCategory ? ['url' => route('services.show', ['slug' => $parentCategory->slug]), 'text' => $parentCategory->translation_name ?: $parentCategory->slug] : null,
-                ['url' => '', 'text' => $category->translation_name ?: $category->slug],
             ])"
         />
 
         <section class="service-category-hero">
             <div class="container service-category-hero-content">
                 <div>
-                    <span class="service-category-eyebrow">
-                        @if ($category->icon)
-                            <img src="{{ asset($category->icon) }}" alt="">
-                        @endif
-                        {{ __('Explore our learning paths') }}
-                    </span>
-                    <h1>{{ $category->translation_name ?: $category->slug }}</h1>
-                    <p>{{ __('Discover courses, build practical skills, and find the right learning path in :category.', ['category' => $category->translation_name ?: $category->slug]) }}</p>
+                    <p>{{ __('Discover courses and build practical skills through our available programs.') }}</p>
                     <a class="service-category-hero-link" href="#category-courses">
                         {{ __('Explore Courses') }} <i class="fas fa-arrow-right" aria-hidden="true"></i>
                     </a>
@@ -442,7 +435,7 @@
                 <div class="container">
                     <div class="service-category-heading">
                         <span class="kicker">{{ __('Learning paths') }}</span>
-                        <h2>{{ __('Explore :category', ['category' => $category->translation_name ?: $category->slug]) }}</h2>
+                        <h2>{{ __('Choose a learning path') }}</h2>
                         <p>{{ __('Choose a focused area to find courses that match your goals.') }}</p>
                     </div>
                     <div class="row g-4">
@@ -472,7 +465,7 @@
             <div class="container">
                 <div class="service-category-heading">
                     <span class="kicker">{{ __('Start learning') }}</span>
-                    <h2>{{ __('Courses in :category', ['category' => $category->translation_name ?: $category->slug]) }}</h2>
+                    <h2>{{ __('Available Courses') }}</h2>
                     <p>{{ __('Browse available courses and choose the next step in your learning journey.') }}</p>
                 </div>
 
