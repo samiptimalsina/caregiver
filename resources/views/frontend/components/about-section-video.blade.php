@@ -44,7 +44,13 @@
 
 @if ($embedUrl || $videoFileUrl)
     <div class="about-section-video-shell">
-        <div class="about-section-video-frame">
+        @if ($embedUrl && !empty($videoPosterUrl))
+            <details class="about-section-video-preview">
+                <summary aria-label="{{ __('Play Nirvan Training Center video') }}">
+                    <img src="{{ $videoPosterUrl }}" alt="" loading="lazy">
+                </summary>
+        @endif
+        <div class="about-section-video-frame{{ $embedUrl && !empty($videoPosterUrl) ? ' about-section-video-playback' : '' }}">
             @if ($embedUrl)
                 <iframe
                     src="{{ $embedUrl }}"
@@ -60,6 +66,9 @@
                 </video>
             @endif
         </div>
+        @if ($embedUrl && !empty($videoPosterUrl))
+            </details>
+        @endif
     </div>
 @elseif ($hasUnsupportedUrl)
     <div class="about-section-video-shell">
@@ -81,15 +90,29 @@
         }
         .about-video-container {
             width: calc(100% - 48px);
-            max-width: 1480px;
+            max-width: 1600px;
         }
         .about-video-layout > .about-video-column {
-            flex: 0 0 58%;
-            max-width: 58%;
+            flex: 0 0 56.5%;
+            max-width: 56.5%;
         }
         .about-video-layout > .about-content-column {
-            flex: 0 0 42%;
-            max-width: 42%;
+            flex: 0 0 43.5%;
+            max-width: 43.5%;
+            padding-left: 24px;
+        }
+        .about-video-layout > .about-video-column {
+            padding-right: 10px;
+            padding-left: 18px;
+        }
+        .about-video-layout .about__content,
+        .about-video-layout .about__content-four,
+        .about-video-layout .about__content-five,
+        .about-video-layout .about__content-six,
+        .about-video-layout .choose__content-two,
+        .about-video-layout .choose__content-three,
+        .about-video-layout .choose__content-four {
+            max-width: 570px;
         }
         .about-video-layout .about__images,
         .about-video-layout .about__images-four,
@@ -133,15 +156,14 @@
             background-size: 18px 18px;
         }
         .about-video-layout .about-section-video-shell {
-            transform: translateX(clamp(-50px, -3vw, -24px));
-            width: calc(100% + 17px);
+            width: 100%;
         }
         .about-section-video-frame {
             position: relative;
             width: 100%;
             min-width: 0;
             overflow: hidden;
-            aspect-ratio: 16 / 9;
+            aspect-ratio: 1.72;
             border: 6px solid #fff;
             border-radius: 28px;
             background: #000;
@@ -163,10 +185,47 @@
             border: 0;
             object-fit: cover;
         }
+        .about-section-video-preview {
+            width: 100%;
+        }
+        .about-section-video-preview > summary {
+            display: block;
+            width: 100%;
+            overflow: hidden;
+            aspect-ratio: 1.72;
+            border: 6px solid #fff;
+            border-radius: 28px;
+            background: #000;
+            box-shadow: 0 22px 48px rgba(35, 33, 84, .2);
+            cursor: pointer;
+            list-style: none;
+        }
+        .about-section-video-preview > summary::-webkit-details-marker {
+            display: none;
+        }
+        .about-section-video-preview > summary img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .about-section-video-preview[open] > summary {
+            display: none;
+        }
+        .about-section-video-preview > summary:focus-visible {
+            outline: 3px solid #6958d6;
+            outline-offset: 4px;
+        }
+        .about-section-video-frame.about-section-video-playback {
+            width: min(100%, 400px);
+            margin-inline: auto;
+            aspect-ratio: 9 / 16;
+            border-radius: 20px;
+        }
         .about-section-video-unavailable {
             display: grid;
             width: 100%;
-            aspect-ratio: 16 / 9;
+            aspect-ratio: 1.72;
             place-content: center;
             gap: 12px;
             padding: 24px;
@@ -188,12 +247,9 @@
         }
         @media (max-width: 575px) {
             .about-section-video-frame,
-            .about-section-video-unavailable {
+            .about-section-video-unavailable,
+            .about-section-video-preview > summary {
                 border-radius: 16px;
-            }
-            .about-video-layout .about-section-video-shell {
-                transform: none;
-                width: 100%;
             }
             .about-video-layout .about-section-video-shell::before {
                 width: 130px;
@@ -210,10 +266,8 @@
             .about-video-layout > .about-content-column {
                 flex: 0 0 100%;
                 max-width: 100%;
-            }
-            .about-video-layout .about-section-video-shell {
-                transform: none;
-                width: 100%;
+                padding-right: 12px;
+                padding-left: 12px;
             }
             .about-video-layout .about-content-column {
                 margin-top: 40px;

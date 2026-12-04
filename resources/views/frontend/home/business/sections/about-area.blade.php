@@ -4,7 +4,10 @@
             <div class="col-lg-6 col-md-10 {{ $aboutSection?->global_content?->video_url ? 'about-video-column' : '' }}">
                 <div class="choose__img-four">
                     @if ($aboutSection?->global_content?->video_url)
-                        @include('frontend.components.about-section-video', ['videoUrl' => $aboutSection->global_content->video_url])
+                        @include('frontend.components.about-section-video', [
+                            'videoUrl' => $aboutSection->global_content->video_url,
+                            'videoPosterUrl' => asset('frontend/img/others/nirvan-video-preview.jpg'),
+                        ])
                     @else
                     @if (data_get($aboutSection?->global_content, 'show_image', true))
                         <div class="left__side">
