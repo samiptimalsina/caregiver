@@ -128,10 +128,9 @@
                 </div>
             </div>
             <div class="row justify-content-center about-people__grid">
-                @foreach ($boardDirectors as $index => $director)
+                @foreach ($boardDirectors as $director)
                     <div class="col-xl-3 col-lg-6 col-md-6 about-people__item">
                         <article class="about-person-card about-people__card" tabindex="0">
-                            <span class="about-person-card__number">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
                             <img class="about-person-card__photo"
                                 src="{{ asset(data_get($director, 'image') ?: 'uploads/website-images/default-avatar.png') }}"
                                 alt="{{ data_get($director, 'name') }}">
@@ -442,8 +441,7 @@
         box-shadow: 0 20px 42px rgba(39, 38, 104, .13);
     }
 
-    .about-mission__number,
-    .about-person-card__number {
+    .about-mission__number {
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -682,28 +680,6 @@
         transform: scale(1.06);
     }
 
-    .about-people__card .about-person-card__number {
-        position: absolute;
-        z-index: 2;
-        top: 35%;
-        left: 24px;
-        display: grid;
-        min-width: 58px;
-        min-height: 56px;
-        margin: 0;
-        padding: 8px 10px;
-        border-radius: 13px;
-        background: #1767ef;
-        box-shadow: 0 8px 18px rgba(23, 103, 239, .25);
-        color: #fff;
-        font-size: 26px;
-        font-weight: 700;
-        line-height: 1.1;
-        opacity: 0;
-        transform: translateY(10px);
-        transition: opacity .35s ease, transform .35s ease;
-    }
-
     .about-person-card__content {
         position: absolute;
         z-index: 2;
@@ -715,8 +691,6 @@
         transition: opacity .4s ease, transform .4s ease;
     }
 
-    .about-people__card:hover .about-person-card__number,
-    .about-people__card:focus-visible .about-person-card__number,
     .about-people__card:hover .about-person-card__content,
     .about-people__card:focus-visible .about-person-card__content {
         opacity: 1;
@@ -767,20 +741,14 @@
             bottom: 20px;
             left: 20px;
         }
-
-        .about-people__card .about-person-card__number {
-            left: 20px;
-        }
     }
 
     @media (hover: none) {
         .about-people__card::after,
-        .about-people__card .about-person-card__number,
         .about-people__card .about-person-card__content {
             opacity: 1;
         }
 
-        .about-people__card .about-person-card__number,
         .about-people__card .about-person-card__content {
             transform: none;
         }
@@ -791,7 +759,6 @@
         .about-people__card,
         .about-people__card::after,
         .about-people__card .about-person-card__photo,
-        .about-people__card .about-person-card__number,
         .about-people__card .about-person-card__content {
             transition: none;
         }
