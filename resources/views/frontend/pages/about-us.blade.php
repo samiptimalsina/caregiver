@@ -11,7 +11,7 @@
     <!-- about-area -->
     <section class="about-area tg-motion-effects section-py-120">
         <div class="container {{ $aboutSection?->global_content?->video_url ? 'about-video-container' : '' }}">
-            <div class="row align-items-center justify-content-center {{ $aboutSection?->global_content?->video_url ? 'about-video-layout' : '' }}">
+            <div class="row align-items-center justify-content-center {{ $aboutSection?->global_content?->video_url ? 'about-video-layout about-us-video-layout' : '' }}">
                 <div class="col-lg-6 col-md-9 {{ $aboutSection?->global_content?->video_url ? 'about-video-column' : '' }}">
                     <div class="about__images">
                         @if ($aboutSection?->global_content?->video_url)
@@ -50,10 +50,10 @@
                         </div>
 
                         {!! clean(processText($aboutSection?->translation_content?->description)) !!}
-                        @if ($aboutSection?->global_content?->button_url != null)
+                        @if ($aboutSection?->translation_content?->button_text)
                             <div class="tg-button-wrap">
-                                <a href="{{ $aboutSection?->global_content?->button_url }}"
-                                    class="btn arrow-btn">{{ $aboutSection?->translation_content?->button_text }} <img
+                                <a href="{{ $aboutSection?->global_content?->button_url ?: route('about-us') }}"
+                                        class="btn arrow-btn btn-four">{{ $aboutSection?->translation_content?->button_text }} <img
                                         src="{{ asset('frontend/img/icons/right_arrow.svg') }}" alt="img"
                                         class="injectable"></a>
                             </div>
@@ -64,6 +64,19 @@
         </div>
     </section>
     <!-- about-area-end -->
+
+    @if ($aboutSection?->global_content?->video_url)
+        <style>
+            .about-us-video-layout .about__content {
+                width: 100%;
+                max-width: none;
+            }
+
+            .about-us-video-layout .about__content .tg-button-wrap {
+                margin-top: 24px;
+            }
+        </style>
+    @endif
 
     <!-- mission-vision-area -->
     <section class="about-mission section-py-120">
