@@ -4,12 +4,42 @@
         tinymce.init({
             selector: ".summernote",
             plugins:
-                "anchor autolink charmap link lists searchreplace wordcount ",
+                "anchor autolink charmap image link lists searchreplace wordcount ",
             toolbar:
-                "undo redo | blocks | bold italic underline strikethrough | link mergetags | addcomment showcomments | spellcheckdialog a11ycheck typography | align lineheight | checklist numlist bullist indent outdent | removeformat",
+                "undo redo | blocks | bold italic underline strikethrough | link image mergetags | addcomment showcomments | spellcheckdialog a11ycheck typography | align lineheight | checklist numlist bullist indent outdent | removeformat",
             tinycomments_mode: "embedded",
             tinycomments_author: "Author name",
             menubar: false,
+            file_picker_types: "image",
+            file_picker_callback: function (callback, value, meta) {
+                if (meta.filetype !== "image") {
+                    return;
+                }
+
+                var fileManagerUrl = new URL(
+                    "/laravel-filemanager?type=image",
+                    window.location.origin
+                );
+                var fileManager = window.open(
+                    fileManagerUrl.toString(),
+                    "FileManager",
+                    "width=900,height=600"
+                );
+
+                if (!fileManager) {
+                    return;
+                }
+
+                window.SetUrl = function (items) {
+                    var image = items.find(function (item) {
+                        return item.is_image;
+                    });
+
+                    if (image) {
+                        callback(image.url, { title: image.name });
+                    }
+                };
+            },
             mergetags_list: [
                 {
                     value: "First.Name",
