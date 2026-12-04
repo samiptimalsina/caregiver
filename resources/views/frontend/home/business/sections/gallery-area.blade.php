@@ -9,7 +9,7 @@
             <p>{{ __('A glimpse of our activities, training sessions and community impact.') }}</p>
         </div>
 
-        <div class="home-gallery-grid">
+        <div @class(['home-gallery-grid', 'has-feature' => $homeGalleryItems->count() >= 4])>
             @foreach ($homeGalleryItems as $item)
                 <a class="home-gallery-item" href="{{ route('gallery') }}" aria-label="{{ $item->title }}">
                     <img src="{{ asset($item->media_path) }}" alt="{{ $item->title }}" loading="lazy">
