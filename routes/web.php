@@ -58,6 +58,7 @@ Route::group(['middleware' => 'maintenance.mode'], function () {
 
     Route::get('courses', [CoursePageController::class, 'index'])->name('courses');
     Route::get('fetch-courses', [CoursePageController::class, 'fetchCourses'])->name('fetch-courses');
+    Route::get('services/{slug}', [CoursePageController::class, 'serviceCategory'])->name('services.show');
     Route::get('course/{slug}', [CoursePageController::class, 'show'])->name('course.show');
 
     /** cart routes */

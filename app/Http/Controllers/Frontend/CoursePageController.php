@@ -21,6 +21,79 @@ class CoursePageController extends Controller {
         return view('frontend.pages.course', compact('categories', 'languages', 'levels'));
     }
 
+    public function serviceCategory(string $slug): View {
+        $language = getSessionLanguage();
+        $category = CourseCategory::query()
+            ->select('course_categories.*')
+            ->selectRaw('t.name as translation_name')
+            ->leftJoin('course_category_translations as t', function ($join) use ($language) {
+                $join->on('t.course_category_id', '=', 'course_categories.id')
+                    ->where('t.lang_code', $language);
+            })
+            ->where('course_categories.slug', $slug)
+            ->where('course_categories.status', 1)
+            ->firstOrFail();
+
+        $parentCategory = null;
+        if ($category->parent_id) {
+            $parentCategory = CourseCategory::query()
+                ->select('course_categories.*')
+                ->selectRaw('t.name as translation_name')
+                ->leftJoin('course_category_translations as t', function ($join) use ($language) {
+                    $join->on('t.course_category_id', '=', 'course_categories.id')
+                        ->where('t.lang_code', $language);
+                })
+                ->where('course_categories.id', $category->parent_id)
+                ->where('course_categories.status', 1)
+                ->first();
+        }
+
+        $subCategories = CourseCategory::query()
+            ->select('course_categories.*')
+            ->selectRaw('t.name as translation_name')
+            ->leftJoin('course_category_translations as t', function ($join) use ($language) {
+                $join->on('t.course_category_id', '=', 'course_categories.id')
+                    ->where('t.lang_code', $language);
+            })
+            ->where('course_categories.parent_id', $category->id)
+            ->where('course_categories.status', 1)
+            ->withCount(['courses' => function ($query) {
+                $query->where('status', 'active')->where('is_approved', 'approved');
+            }])
+            ->orderBy('course_categories.order')
+            ->get();
+
+        $categoryIds = collect([$category->id]);
+        if (!$category->parent_id) {
+            $categoryIds = $categoryIds->merge($subCategories->pluck('id'));
+        }
+
+        $courses = Course::query()
+            ->whereIn('courses.category_id', $categoryIds)
+            ->where('courses.status', 'active')
+            ->where('courses.is_approved', 'approved')
+            ->with(['instructor:id,name', 'enrollments'])
+            ->leftJoin('course_categories', 'courses.category_id', '=', 'course_categories.id')
+            ->leftJoin('course_category_translations as t', function ($join) use ($language) {
+                $join->on('t.course_category_id', '=', 'course_categories.id')
+                    ->where('t.lang_code', $language);
+            })
+            ->select(
+                'courses.*',
+                't.name as category_translation_name',
+                DB::raw('(SELECT AVG(course_reviews.rating) FROM course_reviews WHERE course_reviews.course_id = courses.id AND course_reviews.status = 1) as reviews_avg_rating')
+            )
+            ->orderByDesc('courses.created_at')
+            ->paginate(6);
+
+        return view('frontend.pages.service-category', compact(
+            'category',
+            'parentCategory',
+            'subCategories',
+            'courses'
+        ));
+    }
+
     public function fetchCourses(Request $request) {
         $query = Course::query();
         $query->where('is_approved', 'approved')

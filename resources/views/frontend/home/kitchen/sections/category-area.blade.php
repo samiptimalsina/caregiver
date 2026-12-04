@@ -12,7 +12,7 @@
             @foreach ($trendingCategories as $category)
                 <div class="col-lg-3 col-sm-6">
                     <div class="categories__item-four shine__animate-item">
-                        <a href="{{ route('courses', ['main_category' => $category->slug]) }}" class="shine__animate-link">
+                        <a href="{{ route('services.show', ['slug' => $category->slug]) }}" class="shine__animate-link">
                             <img src="{{ asset($category->icon) }}" alt="img">
                             <span class="name">{{ $category?->translation_name ?? $category?->name }} <strong>({{ $category?->total_courses }})</strong></span>
                         </a>

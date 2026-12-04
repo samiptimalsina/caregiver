@@ -15,7 +15,7 @@
             @foreach ($trendingCategories as $category)
                 <div class="col-xl-4 col-md-6">
                     <a class="business-category-card"
-                        href="{{ route('courses', ['main_category' => $category->slug]) }}">
+                        href="{{ route('services.show', ['slug' => $category->slug]) }}">
                         <span class="business-category-image">
                             @if ($category->cover_image)
                                 <img src="{{ asset($category->cover_image) }}"

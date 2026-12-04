@@ -12,7 +12,7 @@
             @foreach ($trendingCategories as $category)
                 <div class="col-xl-3 col-lg-4 col-sm-6">
                     <div class="categories__item-two">
-                        <a href="{{ route('courses', ['main_category' => $category->slug]) }}">
+                        <a href="{{ route('services.show', ['slug' => $category->slug]) }}">
                             <div class="content">
                                 <img src="{{ asset($category?->icon) }}" alt="img">
                                 <span
