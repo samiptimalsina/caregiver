@@ -13,7 +13,7 @@ class CourseCategoryStoreRequest extends FormRequest
     {
         return [
             'name' => ['required', 'string', 'max:255'],
-            'description' => ['nullable', 'string', 'max:5000'],
+            'description' => ['nullable', 'string', 'max:10000'],
             'slug' => ['required', 'unique:course_categories,slug'],
             'icon' => ['required', 'image', 'max:255','mimetypes:image/jpeg,image/png,image/gif,image/webp,image/svg+xml'],
             'cover_image' => ['nullable', 'image', 'max:5120','mimetypes:image/jpeg,image/png,image/gif,image/webp'],

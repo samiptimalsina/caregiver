@@ -85,9 +85,8 @@
                                         <div class="col-md-8 offset-md-2">
                                             <div class="form-group">
                                                 <label for="description">{{ __('Description') }}</label>
-                                                <textarea data-translate="true" id="description" name="description" rows="5"
-                                                    maxlength="5000" class="form-control"
-                                                    placeholder="{{ __('Describe this category and what learners can expect') }}">{{ old('description', $category->getTranslation($code)?->description) }}</textarea>
+                                                <textarea data-translate="true" id="description" name="description"
+                                                    class="text-editor form-control summernote">{!! clean(old('description', $category->getTranslation($code)?->description)) !!}</textarea>
                                                 @error('description')
                                                     <span class="text-danger">{{ $message }}</span>
                                                 @enderror
@@ -254,7 +253,10 @@
                 }
 
                 var $input = $(inputs[index]);
-                var inputValue = $input.val();
+                var editor = $input.is('textarea') && typeof tinymce !== 'undefined'
+                    ? tinymce.get($input.attr('id'))
+                    : null;
+                var inputValue = editor ? editor.getContent() : $input.val();
 
                 if (inputValue) {
                     $.ajax({
@@ -279,7 +281,12 @@
                             });
                         },
                         success: function(response) {
-                            $input.val(response);
+                            if (editor) {
+                                editor.setContent(response);
+                                $input.val(response);
+                            } else {
+                                $input.val(response);
+                            }
                             $input.prop('disabled', false);
                             iziToast.destroy();
                             toastr.success("{{ __('Translated Successfully!') }}");

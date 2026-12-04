@@ -166,6 +166,35 @@
             padding-top: 12px;
         }
 
+        .service-category-description-section {
+            padding: 48px 0;
+        }
+
+        .service-category-description {
+            max-width: 960px;
+            margin: 0 auto;
+            color: var(--service-muted);
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        .service-category-description > :last-child {
+            margin-bottom: 0;
+        }
+
+        .service-category-description h2,
+        .service-category-description h3,
+        .service-category-description h4 {
+            margin: 24px 0 12px;
+            color: var(--service-ink);
+            font-weight: 700;
+        }
+
+        .service-category-description ul,
+        .service-category-description ol {
+            padding-left: 24px;
+        }
+
         .service-category-heading {
             max-width: 720px;
             margin: 0 auto 34px;
@@ -313,7 +342,7 @@
                         {{ __('Explore our learning paths') }}
                     </span>
                     <h1>{{ $category->translation_name ?: $category->slug }}</h1>
-                    <p>{{ $category->translation_description ?: __('Discover courses, build practical skills, and find the right learning path in :category.', ['category' => $category->translation_name ?: $category->slug]) }}</p>
+                    <p>{{ __('Discover courses, build practical skills, and find the right learning path in :category.', ['category' => $category->translation_name ?: $category->slug]) }}</p>
                     <a class="service-category-hero-link" href="#category-courses">
                         {{ __('Explore Courses') }} <i class="fas fa-arrow-right" aria-hidden="true"></i>
                     </a>
@@ -347,6 +376,16 @@
                 </div>
             </div>
         </section>
+
+        @if ($category->translation_description)
+            <section class="service-category-description-section">
+                <div class="container">
+                    <div class="service-category-description">
+                        {!! clean(processText($category->translation_description)) !!}
+                    </div>
+                </div>
+            </section>
+        @endif
 
         @if ($parentCategory)
             <section class="service-category-section pb-0">
