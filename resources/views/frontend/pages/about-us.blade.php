@@ -148,43 +148,8 @@
     </section>
     <!-- board-directors-area-end -->
 
-    <!-- expert-team-area -->
-    <section class="about-team section-py-120">
-        @php
-            $ourTeam = [
-                ['name' => 'RN Bishnu Khadka', 'role' => 'US Registered Nurse | NCLEX Instructor | Caregiver Instructor', 'description' => 'Committed to excellence in caregiver training and healthcare education with years of practical nursing experience.'],
-                ['name' => 'RN Bipana Budha Magar', 'role' => 'US Registered Nurse | NCLEX Instructor | Caregiver Instructor', 'description' => 'Dedicated to mentoring future nurses and caregivers through comprehensive, patient-centered education.'],
-                ['name' => 'Dr. Jiba Subedi', 'role' => 'Yoga Instructor', 'description' => 'Expert in holistic wellness and therapeutic yoga, integrating mind-body practices for caregiver well-being.'],
-                ['name' => 'Mr. Amod Bhatta', 'role' => 'Yoga Instructor', 'description' => 'Passionate about promoting physical and mental health through yoga, with a focus on stress relief and flexibility.'],
-            ];
-        @endphp
-        <div class="container">
-            <div class="row justify-content-center">
-                <div class="col-xl-7">
-                    <div class="section__title text-center mb-50">
-                        <span class="sub-title">{{ __('Our Team') }}</span>
-                        <h2 class="title">{{ __('Meet Our Expert Instructors') }}</h2>
-                        <p>{{ __('Learn from experienced healthcare professionals, certified trainers and industry experts dedicated to preparing you for a successful caregiving career.') }}</p>
-                    </div>
-                </div>
-            </div>
-            <div class="row justify-content-center">
-                @foreach ($ourTeam as $member)
-                    <div class="col-xl-3 col-lg-6 col-md-6">
-                        <article class="about-person-card about-team__card">
-                            <h3>{{ $member['name'] }}</h3>
-                            <span class="designation">{{ __($member['role']) }}</span>
-                            <p>{{ __($member['description']) }}</p>
-                        </article>
-                    </div>
-                @endforeach
-            </div>
-        </div>
-    </section>
-    <!-- expert-team-area-end -->
-
-    @if ($featuredInstructorSection?->show_on_about_page)
-        @include("frontend.home.{$theme_name}.sections.instructor-area")
+    @if ($featuredInstructorSection?->show_on_about_page && $selectedInstructors->isNotEmpty())
+        @include('frontend.home.main.sections.instructor-area')
     @endif
 
     @include('frontend.components.premium-brand-area')
@@ -426,7 +391,6 @@
     .about-us-intro .section__title .sub-title,
     .about-mission .section__title .sub-title,
     .about-people .section__title .sub-title,
-    .about-team .section__title .sub-title,
     .about-journey .section__title .sub-title {
         display: inline-block;
         padding: 6px 14px;
@@ -441,7 +405,6 @@
     .about-us-intro .section__title .title,
     .about-mission .section__title .title,
     .about-people .section__title .title,
-    .about-team .section__title .title,
     .about-journey .section__title .title {
         color: #171744;
         font-size: clamp(28px, 3.2vw, 42px);
@@ -554,8 +517,7 @@
         line-height: 1.8;
     }
 
-    .about-people,
-    .about-team {
+    .about-people {
         padding: 76px 0;
     }
 
@@ -632,20 +594,8 @@
         background: #1767ef;
     }
 
-    .about-team {
-        background: linear-gradient(135deg, #f5f4ff 0%, #fff 52%, #f0efff 100%);
-    }
-
-    .about-people .section__title,
-    .about-team .section__title {
+    .about-people .section__title {
         margin-bottom: 34px;
-    }
-
-    .about-team .section__title p {
-        max-width: 680px;
-        margin: 12px auto 0;
-        color: #666b83;
-        line-height: 1.7;
     }
 
     .about-people__grid {
@@ -847,39 +797,6 @@
         }
     }
 
-    /* Instructor cards retain their static layout. */
-    .about-team__card {
-        height: 100%;
-        min-height: 0;
-        margin-bottom: 24px;
-        padding: 26px 22px;
-        border: 1px solid rgba(105, 88, 214, .13);
-        border-radius: 18px;
-        background: linear-gradient(145deg, #fff, #fafaff);
-        box-shadow: 0 10px 28px rgba(39, 38, 104, .07);
-    }
-
-    .about-team__card {
-        min-height: 230px;
-        text-align: left;
-    }
-
-    .about-team__card .designation {
-        display: block;
-        margin-bottom: 10px;
-        color: #6958d6;
-        font-size: 14px;
-        font-weight: 600;
-        line-height: 1.5;
-    }
-
-    .about-team__card p {
-        margin: 0;
-        color: #6a6f86;
-        font-size: 14px;
-        line-height: 1.65;
-    }
-
     .about-journey {
         position: relative;
         overflow: hidden;
@@ -929,7 +846,6 @@
         .about-mission,
         .board-message,
         .about-people,
-        .about-team,
         .about-journey,
         .about_testimonial {
             padding: 52px 0;
@@ -945,10 +861,6 @@
 
         .board-message__card p {
             font-size: 15px;
-        }
-
-        .about-team__card {
-            min-height: 0;
         }
 
         .about-journey .features__item {
