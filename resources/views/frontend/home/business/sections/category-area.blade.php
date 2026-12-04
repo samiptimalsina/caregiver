@@ -50,7 +50,7 @@
     .business-category-area {
         position: relative;
         overflow: hidden;
-        padding: 88px 0 92px;
+        padding: 48px 0 92px;
         background:
             radial-gradient(ellipse at 0 0, color-mix(in srgb, var(--tg-theme-primary) 9%, transparent), transparent 30%),
             radial-gradient(ellipse at 100% 100%, color-mix(in srgb, var(--tg-theme-secondary) 10%, transparent), transparent 28%),
@@ -219,7 +219,7 @@
 
     @media (max-width: 575px) {
         .business-category-area {
-            padding: 60px 0 64px;
+            padding: 40px 0 64px;
         }
 
         .business-category-heading {
