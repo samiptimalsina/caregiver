@@ -50,7 +50,7 @@
                     <img src="{{ $videoPosterUrl }}" alt="" loading="lazy">
                 </summary>
         @endif
-        <div class="about-section-video-frame{{ $embedUrl && !empty($videoPosterUrl) ? ' about-section-video-playback' : '' }}">
+        <div class="about-section-video-frame">
             @if ($embedUrl)
                 <iframe
                     src="{{ $embedUrl }}"
@@ -215,12 +215,6 @@
         .about-section-video-preview > summary:focus-visible {
             outline: 3px solid #6958d6;
             outline-offset: 4px;
-        }
-        .about-section-video-frame.about-section-video-playback {
-            width: min(100%, 400px);
-            margin-inline: auto;
-            aspect-ratio: 9 / 16;
-            border-radius: 20px;
         }
         .about-section-video-unavailable {
             display: grid;
