@@ -26,6 +26,7 @@ use Modules\Course\app\Helper\CourseHelper;
 use Modules\Faq\app\Helper\FaqHelper;
 use Modules\Frontend\app\Helper\FeaturedInstructorHelper;
 use Modules\Frontend\app\Helper\SectionHelper;
+use Modules\Frontend\app\Models\GalleryItem;
 use Modules\GlobalSetting\app\Models\EmailTemplate;
 use Modules\Location\app\Models\City;
 use Modules\Location\app\Models\Country;
@@ -70,6 +71,12 @@ class HomePageController extends Controller {
 
         $data['testimonials'] = TestimonialHelper::getAll();
         $data['featuredBlogs'] = BlogHelper::featuredBlogs();
+        $data['homeGalleryItems'] = GalleryItem::where('status', true)
+            ->where('media_type', 'image')
+            ->orderBy('sort_order')
+            ->orderByDesc('id')
+            ->take(7)
+            ->get();
         $data['sectionSetting'] = SectionSetting();
 
         $featuredCourses = CourseHelper::featuredCourses($theme_name);

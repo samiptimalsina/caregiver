@@ -1,4 +1,4 @@
-<section class="testimonial__area-five business-testimonial-section section-py-120">
+<section class="testimonial__area-five business-testimonial-section">
     <div class="business-testimonial-dots" aria-hidden="true"></div>
     <div class="container">
         <div class="swiper-container testimonial-active-four business_testimonial">

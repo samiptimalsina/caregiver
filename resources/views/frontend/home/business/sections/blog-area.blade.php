@@ -1,4 +1,4 @@
-<section class="blog__post-area-seven section-pt-140 section-pb-110">
+<section class="blog__post-area-seven business-home-blog-section">
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-xl-6">

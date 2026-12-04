@@ -4,6 +4,132 @@
 @section('meta_description', $seo_setting['home_page']['seo_description'])
 @section('meta_keywords', '')
 
+@push('styles')
+    <style>
+        .home_business .business-testimonial-section,
+        .home_business .business-home-blog-section {
+            padding-top: 64px;
+            padding-bottom: 64px;
+        }
+
+        .home_business .home-gallery-section {
+            padding: 72px 0;
+            background: #f7f9ff;
+        }
+
+        .home_business .home-gallery-heading {
+            margin-bottom: 36px;
+        }
+
+        .home_business .home-gallery-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 14px;
+            padding: 8px 17px;
+            border-radius: 30px;
+            background: #e8f0ff;
+            color: #155eef;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+        }
+
+        .home_business .home-gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            grid-template-rows: repeat(2, minmax(190px, 250px));
+            gap: 16px;
+        }
+
+        .home_business .home-gallery-item {
+            position: relative;
+            min-width: 0;
+            overflow: hidden;
+            border: 4px solid #fff;
+            border-radius: 22px;
+            box-shadow: 0 12px 28px rgba(34, 79, 159, .12);
+        }
+
+        .home_business .home-gallery-item:first-child {
+            grid-row: span 2;
+        }
+
+        .home_business .home-gallery-item img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .35s ease;
+        }
+
+        .home_business .home-gallery-item:hover img {
+            transform: scale(1.04);
+        }
+
+        .home_business .home-gallery-caption {
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            padding: 35px 18px 16px;
+            background: linear-gradient(transparent, rgba(14, 36, 76, .78));
+            color: #fff;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .home_business .home-gallery-more {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 30px;
+            padding: 12px 22px;
+            border: 1px solid #155eef;
+            border-radius: 30px;
+            color: #155eef;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color .2s ease, background-color .2s ease;
+        }
+
+        .home_business .home-gallery-more:hover {
+            background: #155eef;
+            color: #fff;
+        }
+
+        @media (max-width: 991.98px) {
+            .home_business .home-gallery-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                grid-auto-rows: 220px;
+                grid-template-rows: none;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .home_business .business-testimonial-section,
+            .home_business .business-home-blog-section {
+                padding-top: 48px;
+                padding-bottom: 48px;
+            }
+
+            .home_business .home-gallery-section {
+                padding: 52px 0;
+            }
+
+            .home_business .home-gallery-grid {
+                grid-template-columns: 1fr;
+                grid-auto-rows: 230px;
+            }
+
+            .home_business .home-gallery-item:first-child {
+                grid-row: auto;
+            }
+        }
+    </style>
+@endpush
+
 @section('contents')
     @if ($sectionSetting?->hero_section)
         <!-- banner-area -->
@@ -59,5 +185,9 @@
         <!-- blog-area -->
         @include('frontend.home.business.sections.blog-area')
         <!-- blog-area-end -->
+    @endif
+
+    @if ($homeGalleryItems->isNotEmpty())
+        @include('frontend.home.business.sections.gallery-area')
     @endif
 @endsection
