@@ -50,14 +50,6 @@
                         </div>
 
                         {!! clean(processText($aboutSection?->translation_content?->description)) !!}
-                        @if ($aboutSection?->translation_content?->button_text)
-                            <div class="tg-button-wrap">
-                                <a href="{{ $aboutSection?->global_content?->button_url ?: route('about-us') }}"
-                                        class="btn arrow-btn btn-four">{{ $aboutSection?->translation_content?->button_text }} <img
-                                        src="{{ asset('frontend/img/icons/right_arrow.svg') }}" alt="img"
-                                        class="injectable"></a>
-                            </div>
-                        @endif
                     </div>
                 </div>
             </div>
@@ -72,9 +64,6 @@
                 max-width: none;
             }
 
-            .about-us-video-layout .about__content .tg-button-wrap {
-                margin-top: 24px;
-            }
         </style>
     @endif
 
