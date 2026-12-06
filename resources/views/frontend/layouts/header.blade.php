@@ -71,8 +71,28 @@
     }
 
     @media (min-width: 1200px) and (max-width: 1399.98px) {
+        .tgmenu__nav {
+            flex-wrap: nowrap;
+            gap: 8px;
+        }
+
+        .tgmenu__nav > .logo {
+            flex: 0 0 auto;
+        }
+
+        .tgmenu__nav > .logo img {
+            max-width: 140px;
+        }
+
+        .tgmenu__navbar-wrap {
+            flex: 1 1 0;
+            min-width: 0;
+        }
+
         .tgmenu__navbar-wrap > ul.navigation {
             column-gap: 3px;
+            flex-wrap: nowrap;
+            margin: 0 4px;
         }
 
         .tgmenu__navbar-wrap ul {
@@ -86,14 +106,25 @@
         }
 
         .tgmenu__search {
-            flex-basis: clamp(160px, 15vw, 210px);
+            flex: 0 1 190px;
+            max-width: 190px;
+            margin: 0 4px;
         }
 
         .header-apply-now {
-            margin-inline-end: 8px;
-            padding-right: 12px;
-            padding-left: 12px;
-            font-size: 14px;
+            gap: 7px;
+            margin-inline-end: 0;
+            padding: 10px 12px;
+            font-size: 13px;
+        }
+
+        .header-apply-now i {
+            font-size: 16px;
+        }
+
+        .tgmenu__action {
+            flex: 0 0 auto;
+            margin: 0;
         }
     }
 
