@@ -3,11 +3,6 @@
         <div class="row align-items-center justify-content-center">
             <div class="col-lg-6">
                 <div class="faq__img-wrap tg-svg">
-                    <div class="faq__round-text">
-                        <div class="curved-circle {{ getSessionLanguage() == 'en' ? '' : 'd-none' }}">
-                            * {{ __('Education') }} * {{ __('System') }} * {{ __('can') }} * {{ __('Make ') }} * {{ __('Change ') }} *
-                        </div>
-                    </div>
                     <div class="faq__img faq__img-two {{ data_get($faqSection, 'global_content.video_url') ? 'faq__img-video' : '' }}">
                         @include('frontend.components.faq-section-media', ['faqSection' => $faqSection])
                         <div class="shape-one">

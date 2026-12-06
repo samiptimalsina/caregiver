@@ -54,15 +54,46 @@
         margin: 20px;
     }
 
+    .tgmenu__search {
+        flex: 0 1 clamp(200px, calc(20vw - 20px), 355px);
+        min-width: 0;
+    }
+
+    .tgmenu__search-form {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    @media (max-width: 1199.98px) {
+        .tgmenu__search {
+            flex-basis: clamp(220px, 34vw, 410px);
+        }
+    }
+
     @media (min-width: 1200px) and (max-width: 1399.98px) {
         .tgmenu__navbar-wrap > ul.navigation {
-            column-gap: 5px;
+            column-gap: 3px;
+        }
+
+        .tgmenu__navbar-wrap ul {
+            margin-left: 10px;
+        }
+
+        .tgmenu__navbar-wrap ul li a {
+            padding-right: 5px;
+            padding-left: 5px;
+            font-size: 14px;
+        }
+
+        .tgmenu__search {
+            flex-basis: clamp(160px, 15vw, 210px);
         }
 
         .header-apply-now {
-            margin-inline-end: 12px;
-            padding-right: 18px;
-            padding-left: 18px;
+            margin-inline-end: 8px;
+            padding-right: 12px;
+            padding-left: 12px;
+            font-size: 14px;
         }
     }
 </style>
