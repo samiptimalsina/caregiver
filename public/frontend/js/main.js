@@ -519,8 +519,9 @@
 
     document.querySelectorAll('.premium-brand-swiper').forEach(function (premiumBrandSlider) {
         var premiumBrandCount = Number(premiumBrandSlider.dataset.brandCount);
+        var premiumBrandSlidesPerView = premiumBrandCount < 4 ? premiumBrandCount : 4;
         var premiumBrandOptions = {
-            slidesPerView: 4,
+            slidesPerView: premiumBrandSlidesPerView,
             centeredSlides: premiumBrandCount < 4,
             spaceBetween: 20,
             speed: 650,

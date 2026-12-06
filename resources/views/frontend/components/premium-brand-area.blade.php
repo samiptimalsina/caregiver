@@ -182,6 +182,11 @@
         grid-template-columns: 68px minmax(0, 1fr) 28px;
         grid-template-rows: auto;
     }
+    .premium-brand-card--certificate {
+        min-height: 112px;
+        grid-template-columns: 68px minmax(0, 1fr) 28px;
+        grid-template-rows: auto;
+    }
     .premium-brand-logo {
         width: 68px;
         height: 68px;
@@ -199,14 +204,21 @@
         grid-column: 1;
         grid-row: 1;
     }
+    .premium-brand-card--certificate .premium-brand-logo {
+        width: 68px;
+        height: 68px;
+        grid-column: 1;
+        grid-row: 1;
+        justify-self: start;
+    }
     .premium-brand-card--brand .premium-brand-logo img {
         width: auto;
         max-height: 50px;
     }
     .premium-brand-logo.premium-certificate-image {
-        width: 100%;
-        height: 160px;
-        padding: 8px;
+        width: 68px;
+        height: 68px;
+        padding: 6px;
         background: rgba(255, 255, 255, .96);
     }
     .premium-brand-logo img {
@@ -219,6 +231,10 @@
         min-width: 0;
     }
     .premium-brand-card--brand .premium-brand-copy {
+        grid-column: 2;
+        grid-row: 1;
+    }
+    .premium-brand-card--certificate .premium-brand-copy {
         grid-column: 2;
         grid-row: 1;
     }
@@ -245,6 +261,10 @@
         grid-column: 3;
         grid-row: 1;
     }
+    .premium-brand-card--certificate .premium-brand-arrow {
+        grid-column: 3;
+        grid-row: 1;
+    }
     .premium-brand-card:hover .premium-brand-arrow {
         color: var(--tg-common-color-black);
         background: var(--tg-theme-secondary);
@@ -258,7 +278,9 @@
         .premium-brand-logo.premium-certificate-image { height: 145px; }
         .premium-brand-card { gap: 10px 12px; padding: 14px; }
         .premium-brand-card--brand { grid-template-columns: 58px minmax(0, 1fr) 26px; grid-template-rows: auto; }
-        .premium-brand-card--brand .premium-brand-logo { width: 58px; height: 58px; }
+        .premium-brand-card--certificate { grid-template-columns: 58px minmax(0, 1fr) 26px; grid-template-rows: auto; }
+        .premium-brand-card--brand .premium-brand-logo,
+        .premium-brand-card--certificate .premium-brand-logo { width: 58px; height: 58px; }
     }
 </style>
 @endonce
