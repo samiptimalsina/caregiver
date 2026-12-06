@@ -7,11 +7,11 @@
                         @if ($faqSection?->global_content?->video_url)
                             @include('frontend.components.faq-section-media', ['faqSection' => $faqSection])
                         @else
-                            @if ($faqSection?->global_content?->image)
+                            @if (data_get($faqSection?->global_content, 'show_image', true) && $faqSection?->global_content?->image)
                                 <img src="{{ asset($faqSection->global_content->image) }}" alt="{{ __('FAQ section image') }}" data-aos="fade-down"
                                     data-aos-delay="400">
                             @endif
-                            @if ($faqSection?->global_content?->image_two)
+                            @if (data_get($faqSection?->global_content, 'show_image', true) && $faqSection?->global_content?->image_two)
                                 <img src="{{ asset($faqSection->global_content->image_two) }}" alt="{{ __('FAQ section image') }}" data-aos="fade-up"
                                     data-aos-delay="400">
                             @endif

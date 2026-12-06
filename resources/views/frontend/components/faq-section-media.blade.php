@@ -1,9 +1,10 @@
 @php
     $videoUrl = data_get($faqSection, 'global_content.video_url');
     $image = data_get($faqSection, 'global_content.image');
-    $videoPosterUrl = $image ? asset($image) : null;
+    $showImage = data_get($faqSection, 'global_content.show_image', true);
+    $videoPosterUrl = $showImage && $image ? asset($image) : null;
 
-    if (!$videoPosterUrl && ($youtubeVideoId = \Modules\Frontend\app\Models\GalleryItem::youtubeVideoId($videoUrl))) {
+    if ($showImage && !$videoPosterUrl && ($youtubeVideoId = \Modules\Frontend\app\Models\GalleryItem::youtubeVideoId($videoUrl))) {
         $videoPosterUrl = "https://img.youtube.com/vi/{$youtubeVideoId}/hqdefault.jpg";
     }
 @endphp
@@ -13,7 +14,7 @@
         'videoUrl' => $videoUrl,
         'videoPosterUrl' => $videoPosterUrl,
     ])
-@elseif ($image)
+@elseif ($showImage && $image)
     <img src="{{ asset($image) }}" alt="{{ __('FAQ section image') }}">
 @endif
 

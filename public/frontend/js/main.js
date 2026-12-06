@@ -522,7 +522,6 @@
         var premiumBrandSlidesPerView = premiumBrandCount < 4 ? premiumBrandCount : 4;
         var premiumBrandOptions = {
             slidesPerView: premiumBrandSlidesPerView,
-            centeredSlides: premiumBrandCount < 4,
             spaceBetween: 20,
             speed: 650,
             loop: premiumBrandCount > 4,
@@ -537,11 +536,11 @@
                     spaceBetween: 14,
                 },
                 576: {
-                    slidesPerView: 2,
+                    slidesPerView: Math.min(premiumBrandCount, 2),
                     spaceBetween: 16,
                 },
                 992: {
-                    slidesPerView: 4,
+                    slidesPerView: premiumBrandSlidesPerView,
                     spaceBetween: 20,
                 },
             },

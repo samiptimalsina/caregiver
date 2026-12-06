@@ -99,8 +99,6 @@
     <!-- mission-vision-area-end -->
 
     @include('frontend.components.premium-brand-area', ['displayType' => 'certificates'])
-    @include('frontend.components.premium-brand-area', ['displayType' => 'brands'])
-
     <!-- board-message-area -->
     <section class="board-message section-py-120">
         <div class="container">
@@ -209,6 +207,8 @@
             </div>
         </div>
     </section>
+
+    @include('frontend.components.premium-brand-area', ['displayType' => 'brands'])
 
     @php
         $theme_name = session()->has('demo_theme') ? session()->get('demo_theme') : DEFAULT_HOMEPAGE;

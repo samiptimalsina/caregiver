@@ -72,6 +72,15 @@
                                             @error('image')
                                                 <span class="text-danger">{{ $message }}</span>
                                             @enderror
+                                            <input type="hidden" name="show_image" value="0"
+                                                {{ $code == $languages->first()->code ? '' : 'disabled' }}>
+                                            <label class="custom-switch mt-2">
+                                                <input type="checkbox" name="show_image" value="1" class="custom-switch-input"
+                                                    {{ $code == $languages->first()->code ? '' : 'disabled' }}
+                                                    @checked(data_get($faqSection?->global_content, 'show_image', true))>
+                                                <span class="custom-switch-indicator"></span>
+                                                <span class="custom-switch-description">{{ __('Show image') }}</span>
+                                            </label>
                                         </div>
                                         <div class="form-group">
                                             <label for="video_url">{{ __('Video URL') }}</label>
