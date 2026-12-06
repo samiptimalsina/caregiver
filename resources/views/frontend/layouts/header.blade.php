@@ -355,7 +355,6 @@
 
                             <div class="tgmobile__search">
                                 <form action="{{ route('courses') }}">
-
                                     <input type="text" placeholder="{{ __('Search here') }}..." name="search">
                                     <button aria-label="Search"><i class="fas fa-search"></i></button>
                                 </form>
