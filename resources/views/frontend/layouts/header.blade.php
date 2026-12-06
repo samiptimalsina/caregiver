@@ -181,6 +181,32 @@
         }
     }
 
+    @media (min-width: 768px) and (max-width: 1199.98px) {
+        .tg-header__top-info {
+            flex-wrap: nowrap;
+            gap: 4px 8px;
+        }
+
+        .tg-header__top-info li {
+            gap: 4px;
+            font-size: 11px;
+            white-space: nowrap;
+        }
+
+        .tg-header__top-info li img {
+            width: 14px;
+            height: 14px;
+        }
+
+        .tg-header__top-info li i {
+            font-size: 14px;
+        }
+
+        .tg-header__top-phone-primary {
+            display: none;
+        }
+    }
+
     @media (min-width: 768px) and (max-width: 991.98px) {
         .tgmenu__nav {
             flex-wrap: nowrap;
@@ -268,9 +294,14 @@
                                 </li>
                             @endif
                             @if ($footerSetting?->phone)
+                                @php
+                                    $phoneNumbers = preg_split('/(?<=\d)\s+(?=\+\d)/', $footerSetting->phone, -1, PREG_SPLIT_NO_EMPTY);
+                                @endphp
                                 <li>
                                     <i class="fas fa-phone-alt" aria-hidden="true"></i>
-                                    <a href="tel:{{ preg_replace('/[^0-9+]/', '', $footerSetting->phone) }}">{{ $footerSetting->phone }}</a>
+                                    @foreach ($phoneNumbers as $phoneIndex => $phoneNumber)
+                                        <span class="{{ count($phoneNumbers) > 1 && $phoneIndex === 0 ? 'tg-header__top-phone-primary' : '' }}"><a href="tel:{{ preg_replace('/[^0-9+]/', '', $phoneNumber) }}">{{ $phoneNumber }}</a>{{ $loop->last ? '' : ' ' }}</span>
+                                    @endforeach
                                 </li>
                             @endif
                         </ul>
