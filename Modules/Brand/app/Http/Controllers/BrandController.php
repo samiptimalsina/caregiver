@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Cache;
 use Modules\Brand\app\Models\Brand;
+use Modules\Brand\app\Models\Certificate;
 use Modules\GlobalSetting\app\Models\Setting;
 
 class BrandController extends Controller
@@ -138,6 +139,120 @@ class BrandController extends Controller
         return response()->json([
             'success' => true,
             'message' => $notification,
+        ]);
+    }
+
+    public function certificatesIndex()
+    {
+        checkAdminHasPermissionAndThrowException('brand.management');
+        $certificates = Certificate::paginate();
+
+        return view('brand::certificates.index', compact('certificates'));
+    }
+
+    public function updateCertificateSectionText(Request $request)
+    {
+        checkAdminHasPermissionAndThrowException('brand.management');
+        $validated = $request->validate([
+            'certificate_section_kicker' => ['required', 'string', 'max:255'],
+            'certificate_section_title' => ['required', 'string', 'max:255'],
+        ]);
+
+        foreach ($validated as $key => $value) {
+            Setting::updateOrCreate(['key' => $key], ['value' => $value]);
+        }
+
+        Cache::forget('setting');
+
+        return redirect()->route('admin.certificates.index')->with([
+            'messege' => __('Updated successfully'),
+            'alert-type' => 'success',
+        ]);
+    }
+
+    public function createCertificate()
+    {
+        checkAdminHasPermissionAndThrowException('brand.management');
+
+        return view('brand::certificates.create');
+    }
+
+    public function storeCertificate(Request $request)
+    {
+        checkAdminHasPermissionAndThrowException('brand.management');
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'image' => ['required', 'image', 'max:2048', 'mimetypes:image/jpeg,image/png,image/gif,image/webp,image/svg+xml'],
+            'url' => ['nullable', 'url', 'max:255'],
+            'status' => ['required', 'boolean'],
+        ]);
+
+        $validated['image'] = file_upload($request->file('image'));
+        Certificate::create($validated);
+
+        return redirect()->route('admin.certificates.index')->with([
+            'messege' => __('Created successfully'),
+            'alert-type' => 'success',
+        ]);
+    }
+
+    public function editCertificate($id)
+    {
+        checkAdminHasPermissionAndThrowException('brand.management');
+        $certificate = Certificate::findOrFail($id);
+
+        return view('brand::certificates.edit', compact('certificate'));
+    }
+
+    public function updateCertificate(Request $request, $id)
+    {
+        checkAdminHasPermissionAndThrowException('brand.management');
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'image' => ['nullable', 'image', 'max:2048', 'mimetypes:image/jpeg,image/png,image/gif,image/webp,image/svg+xml'],
+            'url' => ['nullable', 'url', 'max:255'],
+            'status' => ['required', 'boolean'],
+        ]);
+
+        $certificate = Certificate::findOrFail($id);
+        $certificate->update([
+            'name' => $validated['name'],
+            'url' => $validated['url'] ?? null,
+            'status' => $validated['status'],
+        ]);
+
+        if ($request->hasFile('image')) {
+            $certificate->update([
+                'image' => file_upload($request->file('image'), 'uploads/custom-images/', $certificate->image),
+            ]);
+        }
+
+        return redirect()->route('admin.certificates.index')->with([
+            'messege' => __('Updated successfully'),
+            'alert-type' => 'success',
+        ]);
+    }
+
+    public function destroyCertificate($id)
+    {
+        checkAdminHasPermissionAndThrowException('brand.management');
+        Certificate::findOrFail($id)->delete();
+
+        return redirect()->route('admin.certificates.index')->with([
+            'messege' => __('Deleted successfully'),
+            'alert-type' => 'success',
+        ]);
+    }
+
+    public function certificateStatusUpdate($id)
+    {
+        checkAdminHasPermissionAndThrowException('brand.management');
+        $certificate = Certificate::findOrFail($id);
+        $certificate->update(['status' => !$certificate->status]);
+
+        return response()->json([
+            'success' => true,
+            'message' => __('Updated Successfully'),
         ]);
     }
 }

@@ -22,6 +22,7 @@ use Modules\BasicPayment\app\Models\PaymentGateway;
 use Modules\BkashPG\app\Models\BkashPGModel;
 use Modules\Blog\app\Models\Blog;
 use Modules\Brand\app\Models\Brand;
+use Modules\Brand\app\Models\Certificate;
 use Modules\Course\app\Models\CourseCategory;
 use Modules\CryptoPayment\app\Models\CryptoPG;
 use Modules\Currency\app\Models\MultiCurrency;
@@ -97,6 +98,14 @@ if (!function_exists('brands')) {
         return Cache::rememberForever('brands', function () {
             return Brand::select('name', 'image', 'url')->where('status', 1)->get();
         });
+    }
+    if (!function_exists('certificates')) {
+        function certificates()
+        {
+            return Cache::rememberForever('certificates', function () {
+                return Certificate::select('name', 'image', 'url')->where('status', 1)->get();
+            });
+        }
     }
 }
 if (!function_exists('SectionSetting')) {

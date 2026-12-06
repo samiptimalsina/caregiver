@@ -1,32 +1,32 @@
-@if ($brands->isNotEmpty())
-<section class="premium-brand-area" aria-label="{{ __('Trusted partners') }}">
+@if ($certificates->isNotEmpty())
+<section class="premium-brand-area" aria-label="{{ __('Certificates') }}">
     <div class="container">
         <div class="premium-brand-heading">
             <div>
-                <span class="premium-brand-kicker">{{ data_get($setting, 'brand_section_kicker') ?: __('Trusted partners') }}</span>
-                <h2>{{ data_get($setting, 'brand_section_title') ?: __('Care with standards you can trust') }}</h2>
+                <span class="premium-brand-kicker">{{ data_get($setting, 'certificate_section_kicker') ?: __('Our credentials') }}</span>
+                <h2>{{ data_get($setting, 'certificate_section_title') ?: __('Certificates and accreditations') }}</h2>
             </div>
-            @if ($brands->count() > 4)
+            @if ($certificates->count() > 4)
                 <div class="premium-brand-controls">
-                    <button class="premium-brand-prev" type="button" aria-label="{{ __('Previous partners') }}">
+                    <button class="premium-brand-prev" type="button" aria-label="{{ __('Previous certificates') }}">
                         <i class="fas fa-arrow-left" aria-hidden="true"></i>
                     </button>
-                    <button class="premium-brand-next" type="button" aria-label="{{ __('Next partners') }}">
+                    <button class="premium-brand-next" type="button" aria-label="{{ __('Next certificates') }}">
                         <i class="fas fa-arrow-right" aria-hidden="true"></i>
                     </button>
                 </div>
             @endif
         </div>
-        <div class="swiper-container premium-brand-swiper" data-brand-count="{{ $brands->count() }}">
+        <div class="swiper-container premium-brand-swiper" data-brand-count="{{ $certificates->count() }}">
             <div class="swiper-wrapper">
-                @foreach ($brands as $brand)
+                @foreach ($certificates as $certificate)
                     <div class="swiper-slide">
-                        <a class="premium-brand-card" href="{{ $brand?->url ?: '#' }}" @if ($brand?->url) target="_blank" rel="noopener" @endif>
-                            <div class="premium-brand-logo">
-                                <img src="{{ asset($brand?->image) }}" alt="{{ $brand?->name }}">
+                        <a class="premium-brand-card" href="{{ $certificate?->url ?: asset($certificate?->image) }}" target="_blank" rel="noopener noreferrer">
+                            <div class="premium-brand-logo premium-certificate-image">
+                                <img src="{{ asset($certificate?->image) }}" alt="{{ $certificate?->name }}">
                             </div>
                             <div class="premium-brand-copy">
-                                <h3>{{ $brand?->name }}</h3>
+                                <h3>{{ $certificate?->name }}</h3>
                             </div>
                             <span class="premium-brand-arrow" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
                         </a>
@@ -146,9 +146,10 @@
     .premium-brand-card {
         min-height: 112px;
         display: grid;
-        grid-template-columns: 68px minmax(0, 1fr) 28px;
+        grid-template-columns: minmax(0, 1fr) 28px;
+        grid-template-rows: 160px auto;
         align-items: center;
-        gap: 15px;
+        gap: 12px 15px;
         padding: 16px 18px;
         color: #fff;
         background: rgba(255, 255, 255, .055);
@@ -167,6 +168,8 @@
     .premium-brand-logo {
         width: 68px;
         height: 68px;
+        grid-column: 1 / -1;
+        justify-self: center;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -175,9 +178,16 @@
         border: 1px solid rgba(255, 255, 255, .32);
         border-radius: 13px;
     }
+    .premium-brand-logo.premium-certificate-image {
+        width: 100%;
+        height: 160px;
+        padding: 8px;
+        background: rgba(255, 255, 255, .96);
+    }
     .premium-brand-logo img {
         max-width: 100%;
-        max-height: 50px;
+        max-height: 100%;
+        width: 100%;
         object-fit: contain;
     }
     .premium-brand-copy {
@@ -198,6 +208,8 @@
         border: 1px solid color-mix(in srgb, var(--tg-theme-secondary) 50%, transparent);
         border-radius: 50%;
         font-size: 9px;
+        grid-column: 2;
+        grid-row: 2;
         transition: background .25s ease, color .25s ease;
     }
     .premium-brand-card:hover .premium-brand-arrow {
@@ -209,9 +221,9 @@
         .premium-brand-area { padding: 32px 0 36px; }
         .premium-brand-heading > div:first-child { flex-basis: 100%; }
         .premium-brand-heading h2 { max-width: 280px; font-size: 22px; }
-        .premium-brand-card { min-height: 100px; }
-        .premium-brand-logo { width: 62px; height: 62px; }
-        .premium-brand-card { grid-template-columns: 62px minmax(0, 1fr) 26px; gap: 12px; padding: 14px; }
+        .premium-brand-card { min-height: 100px; grid-template-rows: 145px auto; }
+        .premium-brand-logo.premium-certificate-image { height: 145px; }
+        .premium-brand-card { gap: 10px 12px; padding: 14px; }
     }
 </style>
 @endif

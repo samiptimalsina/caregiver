@@ -17,10 +17,10 @@
                         <div class="banner__brand-wrap">
                             <div class="swiper-container brand-swiper-active-two">
                                 <div class="swiper-wrapper">
-                                    @foreach ($brands as $brand)
+                                    @foreach ($certificates as $certificate)
                                         <div class="swiper-slide">
                                             <div class="brand__item-two">
-                                                <a href="{{ $brand?->url }}"><img src="{{ asset($brand?->image) }}" alt="{{ $brand?->name }}"></a>
+                                                <a href="{{ $certificate?->url ?: asset($certificate?->image) }}"><img src="{{ asset($certificate?->image) }}" alt="{{ $certificate?->name }}"></a>
                                             </div>
                                         </div>
                                     @endforeach

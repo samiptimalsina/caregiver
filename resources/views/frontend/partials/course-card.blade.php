@@ -20,7 +20,7 @@
                         {{ number_format($course->reviews_avg_rating ?? 0, 1) }}</li>
                 </ul>
                 <h5 class="title"><a
-                        href="{{ route('course.show', $course->slug) }}">{{ truncate($course->title, 50) }}</a></h5>
+                        href="{{ route('course.show', $course->slug) }}">{{ $course->title }}</a></h5>
                 <p class="author">{{ __('By') }} <a
                         href="{{ route('instructor-details', ['id' => $course->instructor->id, 'slug' => Str::slug($course->instructor->name)]) }}">{{ $course->instructor->name }}</a>
                 </p>

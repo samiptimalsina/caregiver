@@ -47,6 +47,7 @@
                                         <div class="offset-md-2 col-md-8">
                                             <div class="form-group">
                                                 <label>{{ __('Icon') }} <code>* ({{ __('Recommended') }}: 24X24 PX)</code></label>
+                                                <small class="form-text text-muted">{{ __('Add any social platform, including TikTok, by entering its profile link and uploading its icon.') }}</small>
                                                 <div id="image-preview" class="image-preview">
                                                     <label for="image-upload" id="image-label">{{ __('Icon') }}</label>
                                                     <input type="file" name="icon" id="image-upload">

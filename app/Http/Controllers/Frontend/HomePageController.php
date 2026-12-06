@@ -54,7 +54,7 @@ class HomePageController extends Controller {
 
         $data['faqs'] = FaqHelper::getAll();
         $data['trendingCategories'] = CourseCategoryHelper::getTrendingCategories();
-        $data['brands'] = brands();
+        $data['certificates'] = certificates();
 
         $featuredInstructorSection = FeaturedInstructorHelper::getAll();
         $data['featuredInstructorSection'] = $featuredInstructorSection;

@@ -95,7 +95,7 @@
                 @endif
             @endif
 
-            @if(checkAdminHasPermission('appearance.management') || checkAdminHasPermission('section.management') || checkAdminHasPermission('footer.management') || checkAdminHasPermission('brand.managemen'))
+            @if(checkAdminHasPermission('appearance.management') || checkAdminHasPermission('section.management') || checkAdminHasPermission('footer.management') || checkAdminHasPermission('brand.management'))
                 <li class="menu-header">{{ __('Site Contents') }}</li>
                 @if (Module::isEnabled('SiteAppearance') && checkAdminHasPermission('appearance.management'))
                     @include('siteappearance::sidebar')

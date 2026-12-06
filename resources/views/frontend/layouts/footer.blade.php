@@ -4,6 +4,7 @@
     $footer_menu_two = menu_get_by_slug('footer-col-two-1PiTN');
     $footer_menu_three = menu_get_by_slug('footer-col-three');
     $footerContact = $contact ?? \Modules\Frontend\app\Models\ContactSection::first();
+    $socialLinks = getSocialLinks();
     $hasOverlappingFooter = Route::is('home') && in_array(
         Cache::get('setting')?->site_theme,
         [\App\Enums\ThemeList::ONLINE->value, \App\Enums\ThemeList::KITCHEN->value],
@@ -12,6 +13,10 @@
 @endphp
 
 <style>
+    .footer__area .footer__top {
+        padding: 60px 0 0px;
+    }
+
     .footer__social-modern {
         gap: 10px !important;
     }
@@ -172,14 +177,15 @@
                     @endif
                 </div>
                 <div class="col-xl-3 col-lg-4 col-md-6">
-                    @if ($footerContact?->map)
+                    @if ($footerContact?->map || $socialLinks->isNotEmpty())
                     <div class="footer__widget">
-                        <h4 class="footer__widget-title">{{ __('Our Location') }}</h4>
-                        <div class="contact-map" style="height: 200px; margin-top: 0;">
-                            <iframe src="{{ $footerContact->map }}" style="border:0; filter:none;" allowfullscreen="" loading="lazy"
-                                referrerpolicy="no-referrer-when-downgrade" title="{{ __('Our Location') }}"></iframe>
-                        </div>
-                        @php($socialLinks = getSocialLinks())
+                        @if ($footerContact?->map)
+                            <h4 class="footer__widget-title">{{ __('Our Location') }}</h4>
+                            <div class="contact-map" style="height: 200px; margin-top: 0;">
+                                <iframe src="{{ $footerContact->map }}" style="border:0; filter:none;" allowfullscreen="" loading="lazy"
+                                    referrerpolicy="no-referrer-when-downgrade" title="{{ __('Our Location') }}"></iframe>
+                            </div>
+                        @endif
                         @if ($socialLinks->isNotEmpty())
                             <ul class="list-wrap footer__social footer__social-two footer__social-modern" style="margin-top: 18px; margin-bottom: 0;">
                                 @foreach ($socialLinks as $socialLink)

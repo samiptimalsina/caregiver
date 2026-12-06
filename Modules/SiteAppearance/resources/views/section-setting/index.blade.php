@@ -40,7 +40,7 @@
                                 </div>
                                 <div class="col-md-2">
                                     <div class="form-group">
-                                        <div class="control-label">{{ __('Brands Section') }}</div>
+                                        <div class="control-label">{{ __('Certificates Section') }}</div>
                                         <label class="custom-switch mt-2">
                                             <input @checked($sectionSetting?->brands_section) type="checkbox" name="brands_section" value="1"
                                                 class="custom-switch-input">

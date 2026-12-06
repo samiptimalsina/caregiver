@@ -1,7 +1,21 @@
 @php
     $nav_menu = menu_get_by_slug('nav-menu');
     $categories = Modules\Course\app\Helper\CourseCategoryHelper::getAll()->whereNull('parent_id');
+    $footerSetting = \FooterSetting();
 @endphp
+<style>
+    .tgmenu__navbar-wrap > ul.navigation {
+        column-gap: 8px;
+        padding-right: 8px;
+        padding-left: 8px;
+    }
+
+    @media (min-width: 1200px) and (max-width: 1399.98px) {
+        .tgmenu__navbar-wrap > ul.navigation {
+            column-gap: 5px;
+        }
+    }
+</style>
 <!-- header-area -->
 <header>
     @if ($setting?->header_topbar_status == 'active')
@@ -20,6 +34,12 @@
                                         href="mailto:{{ $setting?->site_email }}">{{ $setting?->site_email }}</a>
                                 </li>
                             @endif
+                            @if ($footerSetting?->phone)
+                                <li>
+                                    <i class="fas fa-phone-alt" aria-hidden="true"></i>
+                                    <a href="tel:{{ preg_replace('/[^0-9+]/', '', $footerSetting->phone) }}">{{ $footerSetting->phone }}</a>
+                                </li>
+                            @endif
                         </ul>
                     </div>
                     <div class="col-lg-6">
@@ -29,8 +49,8 @@
                                     <li>{{ __('Follow Us On') }} :</li>
                                     @foreach (getSocialLinks() as $socialLink)
                                         <li class="header-social">
-                                            <a href="{{ $socialLink->link }}" target="_blank">
-                                                <img src="{{ asset($socialLink->icon) }}" alt="img">
+                                            <a href="{{ $socialLink->link }}" target="_blank" rel="noopener noreferrer" aria-label="{{ __('Social media link') }}">
+                                                <img src="{{ asset($socialLink->icon) }}" alt="">
                                             </a>
                                         </li>
                                     @endforeach

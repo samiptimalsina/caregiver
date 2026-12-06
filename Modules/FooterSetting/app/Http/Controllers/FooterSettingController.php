@@ -40,6 +40,8 @@ class FooterSettingController extends Controller
         $footerSetting->update(['logo' => $fileName]);
        }
 
+       cache()->forget('footer_settings');
+
        return redirect()->back()->with(['messege' => __('Updated successfully'), 'alert-type' => 'success']);
     }
 

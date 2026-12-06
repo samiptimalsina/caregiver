@@ -37,11 +37,11 @@ class AboutPageController extends Controller {
             ->groupBy('users.id')
             ->get();
 
-        $brands = brands();
+        $certificates = certificates();
         $reviews = TestimonialHelper::getAll();
         $faqs = FaqHelper::getAll();
 
         $faqSection = $sections->where('name', 'faq_section')->first();
-        return view('frontend.pages.about-us', compact('aboutSection', 'boardDirectors', 'ourFeatures', 'newsletterSection', 'hero', 'brands', 'reviews', 'faqSection', 'faqs', 'sectionSetting', 'featuredInstructorSection', 'selectedInstructors', 'theme_name'));
+        return view('frontend.pages.about-us', compact('aboutSection', 'boardDirectors', 'ourFeatures', 'newsletterSection', 'hero', 'certificates', 'reviews', 'faqSection', 'faqs', 'sectionSetting', 'featuredInstructorSection', 'selectedInstructors', 'theme_name'));
     }
 }
