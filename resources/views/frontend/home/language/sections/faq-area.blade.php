@@ -4,10 +4,18 @@
             <div class="col-lg-7 col-md-10 order-0 order-lg-2">
                 <div class="faq__img-four">
                     <div class="main-img">
-                        <img src="{{ asset($faqSection?->global_content?->image) }}" alt="img" data-aos="fade-down"
-                            data-aos-delay="400">
-                        <img src="{{ asset($faqSection?->global_content?->image_two) }}" alt="img" data-aos="fade-up"
-                            data-aos-delay="400">
+                        @if ($faqSection?->global_content?->video_url)
+                            @include('frontend.components.faq-section-media', ['faqSection' => $faqSection])
+                        @else
+                            @if ($faqSection?->global_content?->image)
+                                <img src="{{ asset($faqSection->global_content->image) }}" alt="{{ __('FAQ section image') }}" data-aos="fade-down"
+                                    data-aos-delay="400">
+                            @endif
+                            @if ($faqSection?->global_content?->image_two)
+                                <img src="{{ asset($faqSection->global_content->image_two) }}" alt="{{ __('FAQ section image') }}" data-aos="fade-up"
+                                    data-aos-delay="400">
+                            @endif
+                        @endif
                     </div>
                     @if($faqSection?->translation_content?->total_languages)
                     <div class="faq__language-wrap" data-aos="fade-right" data-aos-delay="600">

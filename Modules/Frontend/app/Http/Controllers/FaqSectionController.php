@@ -42,6 +42,7 @@ class FaqSectionController extends Controller {
             'total_languages' => ['nullable', 'string', 'max:255'],
             'image'           => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
             'image_two'       => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'video_url'       => ['nullable', 'url', 'max:2048'],
         ], [
             'short_title.required' => __('The short title is required'),
             'short_title.string'   => __('The short title must be a string'),
@@ -61,6 +62,12 @@ class FaqSectionController extends Controller {
 
         // Update global content
         $global_content = $this->updateSectionContent($section?->global_content, $request, [], ['image', 'image_two']);
+        if ($request->has('video_url')) {
+            $global_content->video_url = $request->input('video_url');
+        }
+        if ($request->hasFile('image')) {
+            $global_content->video_url = null;
+        }
 
         // Update translated content
         $content = $this->updateSectionContent($section?->content, $request, ['short_title', 'title', 'description', 'total_languages']);

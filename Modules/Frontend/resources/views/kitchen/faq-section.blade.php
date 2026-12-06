@@ -74,6 +74,18 @@
                                                 <span class="text-danger">{{ $message }}</span>
                                             @enderror
                                         </div>
+                                        <div class="form-group">
+                                            <label for="video_url">{{ __('Video URL') }}</label>
+                                            <input type="url" id="video_url" name="video_url"
+                                                value="{{ old('video_url', $faqSection?->global_content?->video_url) }}"
+                                                placeholder="{{ __('Enter a YouTube, Vimeo, or direct video URL') }}"
+                                                class="form-control"
+                                                {{ $code == $languages->first()->code ? '' : 'disabled' }}>
+                                            <small class="form-text text-muted">{{ __('Leave blank to show the uploaded image. Uploading a new image will clear the video URL.') }}</small>
+                                            @error('video_url')
+                                                <span class="text-danger">{{ $message }}</span>
+                                            @enderror
+                                        </div>
                                     </div>
                                     <div class="col-md-12">
                                         <div class="form-group">
