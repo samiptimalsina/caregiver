@@ -3,7 +3,7 @@
         <div class="row align-items-center justify-content-center">
             <div class="col-lg-6 col-md-8 order-0 order-lg-2">
                 <div class="faq__img-three">
-                    <div class="faq__mask-img">
+                    <div class="faq__mask-img {{ data_get($faqSection, 'global_content.video_url') ? 'faq__mask-img-video' : '' }}">
                         @include('frontend.components.faq-section-media', ['faqSection' => $faqSection])
                     </div>
                     <div class="faq__img-shape">

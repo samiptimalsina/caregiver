@@ -80,7 +80,7 @@
                                                 placeholder="{{ __('Enter a YouTube, Vimeo, or direct video URL') }}"
                                                 class="form-control"
                                                 {{ $code == $languages->first()->code ? '' : 'disabled' }}>
-                                            <small class="form-text text-muted">{{ __('Leave blank to show the uploaded image. Uploading a new image will clear the video URL.') }}</small>
+                                            <small class="form-text text-muted">{{ __('Leave blank to show the uploaded image. If a video URL is set, the uploaded image is used as its thumbnail.') }}</small>
                                             @error('video_url')
                                                 <span class="text-danger">{{ $message }}</span>
                                             @enderror

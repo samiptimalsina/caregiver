@@ -8,7 +8,7 @@
                             * {{ __('Education') }} * {{ __('System') }} * {{ __('can') }} * {{ __('Make ') }} * {{ __('Change ') }} *
                         </div>
                     </div>
-                    <div class="faq__img faq__img-two">
+                    <div class="faq__img faq__img-two {{ data_get($faqSection, 'global_content.video_url') ? 'faq__img-video' : '' }}">
                         @include('frontend.components.faq-section-media', ['faqSection' => $faqSection])
                         <div class="shape-one">
                             <img src="{{ asset('frontend/img/others/faq_shape01.svg') }}" class="injectable tg-motion-effects4"

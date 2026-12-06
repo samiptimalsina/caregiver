@@ -65,10 +65,6 @@ class FaqSectionController extends Controller {
         if ($request->has('video_url')) {
             $global_content->video_url = $request->input('video_url');
         }
-        if ($request->hasFile('image')) {
-            $global_content->video_url = null;
-        }
-
         // Update translated content
         $content = $this->updateSectionContent($section?->content, $request, ['short_title', 'title', 'description', 'total_languages']);
 
