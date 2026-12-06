@@ -42,6 +42,9 @@
         flex: 0 0 auto;
         gap: 10px;
         margin-inline-end: 18px;
+        padding: 9px 12px;
+        font-size: 16px;
+        box-shadow: none;
     }
 
     .header-apply-now i {
@@ -112,14 +115,7 @@
         }
 
         .header-apply-now {
-            gap: 7px;
             margin-inline-end: 0;
-            padding: 10px 12px;
-            font-size: 13px;
-        }
-
-        .header-apply-now i {
-            font-size: 16px;
         }
 
         .tgmenu__action {
