@@ -517,10 +517,9 @@
         },
     });
 
-    var premiumBrandSlider = document.querySelector('.premium-brand-swiper');
-    if (premiumBrandSlider) {
+    document.querySelectorAll('.premium-brand-swiper').forEach(function (premiumBrandSlider) {
         var premiumBrandCount = Number(premiumBrandSlider.dataset.brandCount);
-        new Swiper(premiumBrandSlider, {
+        var premiumBrandOptions = {
             slidesPerView: 4,
             centeredSlides: premiumBrandCount < 4,
             spaceBetween: 20,
@@ -531,10 +530,6 @@
                 disableOnInteraction: false,
                 pauseOnMouseEnter: true,
             } : false,
-            navigation: {
-                nextEl: '.premium-brand-next',
-                prevEl: '.premium-brand-prev',
-            },
             breakpoints: {
                 0: {
                     slidesPerView: 1,
@@ -549,8 +544,16 @@
                     spaceBetween: 20,
                 },
             },
-        });
-    }
+        };
+        var premiumBrandSection = premiumBrandSlider.closest('.premium-brand-area');
+        if (premiumBrandCount > 4 && premiumBrandSection) {
+            premiumBrandOptions.navigation = {
+                nextEl: premiumBrandSection.querySelector('.premium-brand-next'),
+                prevEl: premiumBrandSection.querySelector('.premium-brand-prev'),
+            };
+        }
+        new Swiper(premiumBrandSlider, premiumBrandOptions);
+    });
 
     /*==================================
         SVG Draw

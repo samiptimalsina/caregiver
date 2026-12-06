@@ -1,32 +1,43 @@
-@if ($certificates->isNotEmpty())
-<section class="premium-brand-area" aria-label="{{ __('Certificates') }}">
+@php
+    $isBrandSection = ($displayType ?? 'certificates') === 'brands';
+    $items = $isBrandSection ? ($brands ?? collect()) : ($certificates ?? collect());
+    $sectionLabel = $isBrandSection ? __('Brands') : __('Certificates');
+    $sectionKicker = data_get($setting, $isBrandSection ? 'brand_section_kicker' : 'certificate_section_kicker')
+        ?: ($isBrandSection ? __('Trusted partners') : __('Our credentials'));
+    $sectionTitle = data_get($setting, $isBrandSection ? 'brand_section_title' : 'certificate_section_title')
+        ?: ($isBrandSection ? __('Care with standards you can trust') : __('Certificates and accreditations'));
+@endphp
+
+@if ($items->isNotEmpty())
+<section class="premium-brand-area {{ $isBrandSection ? 'premium-brand-area--brands' : 'premium-brand-area--certificates' }}" aria-label="{{ $sectionLabel }}">
     <div class="container">
         <div class="premium-brand-heading">
             <div>
-                <span class="premium-brand-kicker">{{ data_get($setting, 'certificate_section_kicker') ?: __('Our credentials') }}</span>
-                <h2>{{ data_get($setting, 'certificate_section_title') ?: __('Certificates and accreditations') }}</h2>
+                <span class="premium-brand-kicker">{{ $sectionKicker }}</span>
+                <h2>{{ $sectionTitle }}</h2>
             </div>
-            @if ($certificates->count() > 4)
+            @if ($items->count() > 4)
                 <div class="premium-brand-controls">
-                    <button class="premium-brand-prev" type="button" aria-label="{{ __('Previous certificates') }}">
+                    <button class="premium-brand-prev" type="button" aria-label="{{ __('Previous :section', ['section' => strtolower($sectionLabel)]) }}">
                         <i class="fas fa-arrow-left" aria-hidden="true"></i>
                     </button>
-                    <button class="premium-brand-next" type="button" aria-label="{{ __('Next certificates') }}">
+                    <button class="premium-brand-next" type="button" aria-label="{{ __('Next :section', ['section' => strtolower($sectionLabel)]) }}">
                         <i class="fas fa-arrow-right" aria-hidden="true"></i>
                     </button>
                 </div>
             @endif
         </div>
-        <div class="swiper-container premium-brand-swiper" data-brand-count="{{ $certificates->count() }}">
+        <div class="swiper-container premium-brand-swiper" data-brand-count="{{ $items->count() }}">
             <div class="swiper-wrapper">
-                @foreach ($certificates as $certificate)
+                @foreach ($items as $item)
                     <div class="swiper-slide">
-                        <a class="premium-brand-card" href="{{ $certificate?->url ?: asset($certificate?->image) }}" target="_blank" rel="noopener noreferrer">
-                            <div class="premium-brand-logo premium-certificate-image">
-                                <img src="{{ asset($certificate?->image) }}" alt="{{ $certificate?->name }}">
+                        <a class="premium-brand-card {{ $isBrandSection ? 'premium-brand-card--brand' : 'premium-brand-card--certificate' }}"
+                            href="{{ $item?->url ?: asset($item?->image) }}" target="_blank" rel="noopener noreferrer">
+                            <div class="premium-brand-logo {{ $isBrandSection ? '' : 'premium-certificate-image' }}">
+                                <img src="{{ asset($item?->image) }}" alt="{{ $item?->name }}">
                             </div>
                             <div class="premium-brand-copy">
-                                <h3>{{ $certificate?->name }}</h3>
+                                <h3>{{ $item?->name }}</h3>
                             </div>
                             <span class="premium-brand-arrow" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
                         </a>
@@ -37,6 +48,7 @@
     </div>
 </section>
 
+@once
 <style>
     .premium-brand-area {
         position: relative;
@@ -165,6 +177,11 @@
         border-color: color-mix(in srgb, var(--tg-theme-secondary) 70%, transparent);
         box-shadow: 0 18px 38px rgba(5, 20, 16, .2);
     }
+    .premium-brand-card--brand {
+        min-height: 112px;
+        grid-template-columns: 68px minmax(0, 1fr) 28px;
+        grid-template-rows: auto;
+    }
     .premium-brand-logo {
         width: 68px;
         height: 68px;
@@ -177,6 +194,14 @@
         background: #f8f7f1;
         border: 1px solid rgba(255, 255, 255, .32);
         border-radius: 13px;
+    }
+    .premium-brand-card--brand .premium-brand-logo {
+        grid-column: 1;
+        grid-row: 1;
+    }
+    .premium-brand-card--brand .premium-brand-logo img {
+        width: auto;
+        max-height: 50px;
     }
     .premium-brand-logo.premium-certificate-image {
         width: 100%;
@@ -192,6 +217,10 @@
     }
     .premium-brand-copy {
         min-width: 0;
+    }
+    .premium-brand-card--brand .premium-brand-copy {
+        grid-column: 2;
+        grid-row: 1;
     }
     .premium-brand-copy h3 {
         margin: 0;
@@ -212,6 +241,10 @@
         grid-row: 2;
         transition: background .25s ease, color .25s ease;
     }
+    .premium-brand-card--brand .premium-brand-arrow {
+        grid-column: 3;
+        grid-row: 1;
+    }
     .premium-brand-card:hover .premium-brand-arrow {
         color: var(--tg-common-color-black);
         background: var(--tg-theme-secondary);
@@ -224,6 +257,9 @@
         .premium-brand-card { min-height: 100px; grid-template-rows: 145px auto; }
         .premium-brand-logo.premium-certificate-image { height: 145px; }
         .premium-brand-card { gap: 10px 12px; padding: 14px; }
+        .premium-brand-card--brand { grid-template-columns: 58px minmax(0, 1fr) 26px; grid-template-rows: auto; }
+        .premium-brand-card--brand .premium-brand-logo { width: 58px; height: 58px; }
     }
 </style>
+@endonce
 @endif

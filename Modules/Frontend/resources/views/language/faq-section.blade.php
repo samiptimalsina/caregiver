@@ -132,7 +132,7 @@
                                             <div class="form-group">
                                                 <label for="video_url">{{ __('Video URL') }}</label>
                                                 <input type="url" id="video_url" name="video_url"
-                                                    value="{{ old('video_url', $faqSection?->global_content?->video_url) }}"
+                                                    value="{{ old('video_url', data_get($faqSection?->global_content, 'video_url')) }}"
                                                     placeholder="{{ __('Enter a YouTube, Vimeo, or direct video URL') }}"
                                                     class="form-control"
                                                     {{ $code == $languages->first()->code ? '' : 'disabled' }}>

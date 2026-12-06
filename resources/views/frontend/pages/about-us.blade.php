@@ -98,6 +98,9 @@
     </section>
     <!-- mission-vision-area-end -->
 
+    @include('frontend.components.premium-brand-area', ['displayType' => 'certificates'])
+    @include('frontend.components.premium-brand-area', ['displayType' => 'brands'])
+
     <!-- board-message-area -->
     <section class="board-message section-py-120">
         <div class="container">
@@ -150,9 +153,6 @@
     @if ($featuredInstructorSection?->show_on_about_page && $selectedInstructors->isNotEmpty())
         @include('frontend.home.main.sections.instructor-area')
     @endif
-
-    @include('frontend.components.premium-brand-area')
-
 
     <section class="faq__area about">
         <div class="container">
