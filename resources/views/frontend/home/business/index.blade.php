@@ -25,6 +25,27 @@
             margin-bottom: 36px;
         }
 
+        .home_business .business-home-blog-section .post-tag-four {
+            display: inline-flex;
+            align-items: center;
+            padding: 8px 13px;
+            border: 1px solid #d7e5ff;
+            border-radius: 999px;
+            background: #eff5ff;
+            color: #17418b;
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 1.2;
+            transition: color .2s ease, background-color .2s ease, border-color .2s ease;
+        }
+
+        .home_business .business-home-blog-section .post-tag-four:hover,
+        .home_business .business-home-blog-section .post-tag-four:focus-visible {
+            border-color: #155eef;
+            background: #155eef;
+            color: #fff;
+        }
+
         .home_business .home-gallery-eyebrow {
             display: inline-flex;
             align-items: center;
