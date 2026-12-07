@@ -764,7 +764,7 @@ function calculateReadingTime($content)
 if (!function_exists('getTags')) {
     function getTags($jsonTag = [])
     {
-        $tags = $jsonTag;
+        $tags = $jsonTag ?? [];
         $tags_string = '';
         foreach ($tags as $tag) {
             $tags_string .= $tag->value . ',';
