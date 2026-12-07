@@ -41,8 +41,8 @@
 
         .home_business .business-home-blog-section .post-tag-four:hover,
         .home_business .business-home-blog-section .post-tag-four:focus-visible {
-            border-color: #155eef;
-            background: #155eef;
+            border-color: var(--tg-theme-primary);
+            background: var(--tg-theme-primary);
             color: #fff;
         }
 
