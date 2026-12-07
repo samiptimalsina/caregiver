@@ -18,7 +18,7 @@
         }
 
         .home_business .home-gallery-section {
-            background: #f7f9ff;
+            background: color-mix(in srgb, var(--tg-theme-primary) 4%, #fff);
         }
 
         .home_business .home-gallery-heading {
@@ -53,8 +53,8 @@
             margin-bottom: 14px;
             padding: 8px 17px;
             border-radius: 30px;
-            background: #e8f0ff;
-            color: #155eef;
+            background: color-mix(in srgb, var(--tg-theme-primary) 10%, #fff);
+            color: var(--tg-theme-primary);
             font-size: 13px;
             font-weight: 700;
             letter-spacing: .06em;
@@ -74,7 +74,7 @@
             overflow: hidden;
             border: 4px solid #fff;
             border-radius: 22px;
-            box-shadow: 0 12px 28px rgba(34, 79, 159, .12);
+            box-shadow: 0 12px 28px color-mix(in srgb, var(--tg-theme-primary) 12%, transparent);
         }
 
         .home_business .home-gallery-grid.has-feature .home-gallery-item:first-child {
@@ -111,16 +111,16 @@
             gap: 10px;
             margin-top: 30px;
             padding: 12px 22px;
-            border: 1px solid #155eef;
+            border: 1px solid var(--tg-theme-primary);
             border-radius: 30px;
-            color: #155eef;
+            color: var(--tg-theme-primary);
             font-weight: 600;
             text-decoration: none;
             transition: color .2s ease, background-color .2s ease;
         }
 
         .home_business .home-gallery-more:hover {
-            background: #155eef;
+            background: var(--tg-theme-primary);
             color: #fff;
         }
 
