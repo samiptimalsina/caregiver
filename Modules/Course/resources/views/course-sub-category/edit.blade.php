@@ -108,19 +108,19 @@
                                                 @enderror
                                             </div>
                                         </div>
-                                        @if ($code == $languages->first()->code)
-                                            <div class="offset-md-2 col-md-8">
-                                                <div class="form-group">
-                                                    <label>{{ __('Icon') }} <code>({{ __('Recommended') }}: 64X64 PX)</code></label>
-                                                    <div id="icon-preview" class="image-preview">
-                                                        <label for="icon-upload" id="icon-label">{{ __('Icon') }}</label>
-                                                        <input type="file" name="icon" id="icon-upload" accept="image/*">
-                                                    </div>
-                                                    @error('icon')
-                                                        <span class="text-danger">{{ $message }}</span>
-                                                    @enderror
+                                        <div class="offset-md-2 col-md-8">
+                                            <div class="form-group">
+                                                <label>{{ __('Icon') }} <code>({{ __('Recommended') }}: 64X64 PX)</code></label>
+                                                <div id="icon-preview" class="image-preview">
+                                                    <label for="icon-upload" id="icon-label">{{ __('Icon') }}</label>
+                                                    <input type="file" name="icon" id="icon-upload" accept="image/*">
                                                 </div>
+                                                @error('icon')
+                                                    <span class="text-danger">{{ $message }}</span>
+                                                @enderror
                                             </div>
+                                        </div>
+                                        @if ($code == $languages->first()->code)
                                             <div class="offset-md-2 col-md-8">
                                                 <div class="form-group">
                                                     <label>{{ __('Cover Image') }} <code>({{ __('Recommended') }}: 800X400 PX)</code></label>
@@ -167,10 +167,35 @@
 @endsection
 
 
+@push('js')
+    <script src="{{ asset('backend/js/jquery.uploadPreview.min.js') }}"></script>
+    <script>
+        "use strict";
+        $(function() {
+            $.uploadPreview({
+                input_field: "#icon-upload",
+                preview_box: "#icon-preview",
+                label_field: "#icon-label",
+                label_default: "{{ __('Choose Icon') }}",
+                label_selected: "{{ __('Change Icon') }}",
+                no_label: false,
+                success_callback: null
+            });
+
+            @if ($subCategory->icon)
+                $('#icon-preview').css({
+                    'background-image': 'url({{ asset($subCategory->icon) }})',
+                    'background-size': 'contain',
+                    'background-position': 'center',
+                    'background-repeat': 'no-repeat'
+                });
+            @endif
+        });
+    </script>
+@endpush
+
 @if ($code == $languages->first()->code)
     @push('js')
-        <script src="{{ asset('backend/js/jquery.uploadPreview.min.js') }}"></script>
-
         <script>
             "use strict";
             $(function() {
@@ -189,24 +214,6 @@
                         .replace(/-+/g, "-"); // Replace multiple - with single -
                 }
 
-                $.uploadPreview({
-                    input_field: "#icon-upload",
-                    preview_box: "#icon-preview",
-                    label_field: "#icon-label",
-                    label_default: "{{ __('Choose Icon') }}",
-                    label_selected: "{{ __('Change Icon') }}",
-                    no_label: false,
-                    success_callback: null
-                });
-
-                @if ($subCategory->icon)
-                    $('#icon-preview').css({
-                        'background-image': 'url({{ asset($subCategory->icon) }})',
-                        'background-size': 'contain',
-                        'background-position': 'center',
-                        'background-repeat': 'no-repeat'
-                    });
-                @endif
                 $.uploadPreview({
                     input_field: "#cover-image-upload",
                     preview_box: "#cover-image-preview",
