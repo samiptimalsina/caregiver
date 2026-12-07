@@ -217,6 +217,12 @@
         .instructor-premium .tg-button-wrap .btn:focus-visible {
             transform: translateY(-3px);
             box-shadow: 0 16px 32px rgba(87, 81, 225, .32);
+            color: #fff;
+        }
+
+        .instructor-premium .tg-button-wrap .btn:hover svg,
+        .instructor-premium .tg-button-wrap .btn:focus-visible svg {
+            color: #fff;
         }
 
         .instructor-premium .instructor__item {

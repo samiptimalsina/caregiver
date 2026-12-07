@@ -413,6 +413,17 @@
 
 @push('styles')
     <style>
+        .home_business.courses-area-six .discover-courses-btn .btn:hover,
+        .home_business.courses-area-six .discover-courses-btn .btn:focus-visible {
+            background: var(--tg-theme-primary);
+            color: #fff;
+        }
+
+        .home_business.courses-area-six .discover-courses-btn .btn:hover svg,
+        .home_business.courses-area-six .discover-courses-btn .btn:focus-visible svg {
+            color: #fff;
+        }
+
         .home_business.courses-area-six .courses__nav .courses-button-prev,
         .home_business.courses-area-six .courses__nav .courses-button-next {
             background: transparent;

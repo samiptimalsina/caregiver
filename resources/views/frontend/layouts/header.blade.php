@@ -47,6 +47,12 @@
         box-shadow: none;
     }
 
+    .header-apply-now:hover,
+    .header-apply-now:focus-visible {
+        background: var(--tg-theme-primary);
+        color: #fff;
+    }
+
     .header-apply-now i {
         font-size: 18px;
     }
