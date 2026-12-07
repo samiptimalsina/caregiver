@@ -178,6 +178,29 @@
 
 @push('styles')
     <style>
+        .courses-widget .subcategory-filter-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-left: 0;
+        }
+
+        .subcategory-filter-icon {
+            display: flex;
+            width: 24px;
+            height: 24px;
+            flex: 0 0 24px;
+            align-items: center;
+            justify-content: center;
+            color: var(--tg-theme-primary);
+        }
+
+        .subcategory-filter-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
         .all-courses-area .courses__item-bottom {
             display: flex;
             flex-direction: column;
