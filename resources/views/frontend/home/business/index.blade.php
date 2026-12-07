@@ -6,14 +6,18 @@
 
 @push('styles')
     <style>
+        .home_business .business-category-area,
+        .home_business .features__area-seven,
+        .home_business.courses-area-six,
+        .home_business .instructor-premium,
         .home_business .business-testimonial-section,
-        .home_business .business-home-blog-section {
-            padding-top: 64px;
-            padding-bottom: 64px;
+        .home_business .business-home-blog-section,
+        .home_business .home-gallery-section {
+            padding-top: 48px;
+            padding-bottom: 48px;
         }
 
         .home_business .home-gallery-section {
-            padding: 72px 0;
             background: #f7f9ff;
         }
 
@@ -107,14 +111,19 @@
         }
 
         @media (max-width: 575.98px) {
+            .home_business .business-category-area,
+            .home_business .features__area-seven,
+            .home_business.courses-area-six,
+            .home_business .instructor-premium,
             .home_business .business-testimonial-section,
             .home_business .business-home-blog-section {
-                padding-top: 48px;
-                padding-bottom: 48px;
+                padding-top: 36px;
+                padding-bottom: 36px;
             }
 
             .home_business .home-gallery-section {
-                padding: 52px 0;
+                padding-top: 36px;
+                padding-bottom: 36px;
             }
 
             .home_business .home-gallery-grid {
