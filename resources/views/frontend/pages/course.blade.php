@@ -178,6 +178,19 @@
 
 @push('styles')
     <style>
+        .all-courses-area .courses__item-bottom .button a.add-to-cart {
+            border-color: var(--tg-theme-primary);
+            background: var(--tg-theme-primary);
+            box-shadow: 4px 4px 0 color-mix(in srgb, var(--tg-theme-primary) 70%, #000);
+            color: #fff;
+        }
+
+        .all-courses-area .courses__item-bottom .button a.add-to-cart:hover,
+        .all-courses-area .courses__item-bottom .button a.add-to-cart:focus-visible {
+            filter: brightness(.92);
+            box-shadow: none;
+        }
+
         .courses-widget .subcategory-filter-label {
             display: flex;
             align-items: center;
