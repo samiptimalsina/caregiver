@@ -13,8 +13,8 @@
         .home_business .business-testimonial-section,
         .home_business .business-home-blog-section,
         .home_business .home-gallery-section {
-            padding-top: 48px;
-            padding-bottom: 48px;
+            padding-top: 28px;
+            padding-bottom: 20px;
         }
 
         .home_business .home-gallery-section {
