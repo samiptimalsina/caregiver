@@ -68,5 +68,6 @@
                 </div>
             </div>
         </div>
+        @include('frontend.partials.google-review-button')
     </div>
 </section>

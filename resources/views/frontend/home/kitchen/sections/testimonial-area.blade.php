@@ -38,6 +38,7 @@
                                     <span>{{ $testimonial?->translation_designation }}</span>
                                 </div>
                             </div>
+                            @include('frontend.partials.google-review-button')
                         </div>
                     </div>
                 @endforeach

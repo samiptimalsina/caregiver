@@ -50,6 +50,8 @@
         <div class="testimonial-pagination testimonial-pagination-two"></div>
     </div>
 
+    @include('frontend.partials.google-review-button')
+
     <div class="testimonial__shape-wrap">
         <img src="{{ asset('frontend/img/others/h5_testimonial_shape04.svg') }}" alt="shape" data-aos="fade-up"
             data-aos-delay="400">

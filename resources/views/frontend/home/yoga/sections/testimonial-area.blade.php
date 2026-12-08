@@ -41,6 +41,7 @@
             </div>
             <div class="testimonial-pagination"></div>
         </div>
+        @include('frontend.partials.google-review-button')
     </div>
     <div class="testimonial__shape">
         <img src="{{ asset('frontend/img/others/h4_testimonial_shape.svg') }}" alt="shape" class="rotateme">

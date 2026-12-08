@@ -52,4 +52,5 @@
         </div>
         <div class="testimonial-pagination testimonial-pagination-two"></div>
     </div>
+    @include('frontend.partials.google-review-button')
 </section>
