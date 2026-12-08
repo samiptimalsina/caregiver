@@ -69,7 +69,7 @@
                     </div>
                 </div>
 
-                @if ($testimonials->count() > 3)
+                @if ($testimonials->count() > 1)
                     <div class="business-testimonial-arrows">
                         <button type="button" class="business-testimonial-prev" aria-label="{{ __('Previous testimonial') }}">
                             <i class="fas fa-arrow-left" aria-hidden="true"></i>
