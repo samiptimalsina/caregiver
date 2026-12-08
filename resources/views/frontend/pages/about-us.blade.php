@@ -320,7 +320,14 @@
                                                 </div>
                                             </div>
                                             <div class="testimonial__content">
-                                                <p>“ {{ $testimonial?->translation_comment }} ”</p>
+                                                <p class="about-review-comment" id="about-review-comment-{{ $loop->index }}">“ {{ $testimonial?->translation_comment }} ”</p>
+                                                <button
+                                                    type="button"
+                                                    class="about-review-toggle"
+                                                    aria-controls="about-review-comment-{{ $loop->index }}"
+                                                    aria-expanded="false"
+                                                    hidden
+                                                >{{ __('Read more') }}</button>
                                             </div>
                                         </div>
                                     </div>
@@ -798,10 +805,56 @@
     }
 
     .about_testimonial .testimonial__item {
+        display: flex;
+        width: 100%;
+        min-height: 312px;
+        flex-direction: column;
         border: 1px solid rgba(105, 88, 214, .1);
         border-radius: 16px;
         background: #fff;
         box-shadow: 0 12px 32px rgba(39, 38, 104, .07);
+    }
+
+    .about_testimonial .swiper-wrapper {
+        align-items: stretch;
+    }
+
+    .about_testimonial .swiper-slide {
+        display: flex;
+        height: auto;
+    }
+
+    .about_testimonial .testimonial__content {
+        flex: 1;
+    }
+
+    .about_testimonial .testimonial__content p.about-review-comment {
+        display: -webkit-box;
+        overflow: hidden;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 4;
+    }
+
+    .about_testimonial .testimonial__content p.about-review-comment.is-expanded {
+        display: block;
+        overflow: visible;
+        -webkit-line-clamp: unset;
+    }
+
+    .about_testimonial .about-review-toggle {
+        margin-top: 10px;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: #5e51d9;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    .about_testimonial .about-review-toggle:hover,
+    .about_testimonial .about-review-toggle:focus-visible {
+        color: #32119a;
+        text-decoration: underline;
     }
 
     @media (max-width: 575px) {
@@ -830,5 +883,44 @@
         }
     }
 </style>
+@endpush
+@push('scripts')
+    <script>
+        (() => {
+            const comments = document.querySelectorAll('.about_testimonial .about-review-comment');
+
+            const updateReadMoreButtons = () => {
+                comments.forEach((comment) => {
+                    const button = comment.parentElement.querySelector('.about-review-toggle');
+                    if (!button || button.getAttribute('aria-expanded') === 'true') {
+                        return;
+                    }
+
+                    button.hidden = comment.scrollHeight > comment.clientHeight;
+                });
+            };
+
+            updateReadMoreButtons();
+            window.addEventListener('resize', updateReadMoreButtons);
+
+            document.addEventListener('click', (event) => {
+                const button = event.target.closest('.about_testimonial .about-review-toggle');
+                if (!button) {
+                    return;
+                }
+
+                const comment = document.getElementById(button.getAttribute('aria-controls'));
+                if (!comment) {
+                    return;
+                }
+
+                const expanded = button.getAttribute('aria-expanded') === 'true';
+                comment.classList.toggle('is-expanded', !expanded);
+                button.setAttribute('aria-expanded', String(!expanded));
+                button.textContent = expanded ? @json(__('Read more')) : @json(__('Read less'));
+                updateReadMoreButtons();
+            });
+        })();
+    </script>
 @endpush
 @endsection
