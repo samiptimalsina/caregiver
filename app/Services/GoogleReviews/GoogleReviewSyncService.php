@@ -40,10 +40,18 @@ class GoogleReviewSyncService
     }
 
     /**
+     * Days before the newest synced review to keep reading, so reviews posted around the
+     * same time, or edited recently, are still picked up.
+     */
+    private const OVERLAP_DAYS = 7;
+
+    /**
+     * @param  bool  $full  Re-read every review instead of stopping at already-synced ones.
      * @return array{created:int, updated:int, skipped:int, total:int}
      */
-    public function sync(?string $driver = null): array
+    public function sync(?string $driver = null, bool $full = false): array
     {
+        $since = $full ? null : $this->incrementalSince();
         $stats = ['created' => 0, 'updated' => 0, 'skipped' => 0, 'total' => 0];
         $languages = allLanguages()->pluck('code')->filter()->values();
         if ($languages->isEmpty()) {
@@ -51,8 +59,8 @@ class GoogleReviewSyncService
         }
 
         // Avoid clearing the testimonial cache on every single save.
-        Testimonial::withoutEvents(function () use ($driver, $languages, &$stats) {
-            foreach ($this->driver($driver)->fetch() as $review) {
+        Testimonial::withoutEvents(function () use ($driver, $since, $languages, &$stats) {
+            foreach ($this->driver($driver)->fetch($since) as $review) {
                 $stats['total']++;
 
                 if ($review->rating < 1 || ($this->config['skip_without_text'] && trim($review->text) === '')) {
@@ -73,6 +81,16 @@ class GoogleReviewSyncService
         TestimonialCacheClear::clear();
 
         return $stats;
+    }
+
+    /**
+     * Null (read everything) until at least one Google review has been synced.
+     */
+    private function incrementalSince(): ?\Carbon\CarbonInterface
+    {
+        $latest = Testimonial::where('source', self::SOURCE)->max('reviewed_at');
+
+        return $latest ? \Illuminate\Support\Carbon::parse($latest)->subDays(self::OVERLAP_DAYS) : null;
     }
 
     /**

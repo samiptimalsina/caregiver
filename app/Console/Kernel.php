@@ -43,6 +43,12 @@ class Kernel extends ConsoleKernel {
             ->withoutOverlapping()
             ->runInBackground();
 
+        // Once a month re-read every review to pick up edits to older ones.
+        $schedule->command('google-reviews:sync --full')
+            ->monthlyOn(1, '03:00')
+            ->withoutOverlapping()
+            ->runInBackground();
+
         //live mail notification send command
         $live_mail_send_minutes = cache()->get('setting')?->live_mail_send ?? 5;
         $cronExpression = "*/$live_mail_send_minutes * * * *";

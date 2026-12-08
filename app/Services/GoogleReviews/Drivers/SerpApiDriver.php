@@ -3,6 +3,7 @@
 namespace App\Services\GoogleReviews\Drivers;
 
 use App\Services\GoogleReviews\GoogleReview;
+use Carbon\CarbonInterface;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
@@ -18,7 +19,7 @@ class SerpApiDriver implements ReviewDriver
 
     public function __construct(private array $config) {}
 
-    public function fetch(): iterable
+    public function fetch(?CarbonInterface $since = null): iterable
     {
         $key = $this->config['serpapi']['api_key'] ?? null;
         if (! $key) {
@@ -43,7 +44,14 @@ class SerpApiDriver implements ReviewDriver
                 throw new RuntimeException('SerpApi: ' . $data['error']);
             }
 
+            $reachedOld = false;
+
             foreach ($data['reviews'] ?? [] as $r) {
+                $reviewedAt = isset($r['iso_date']) ? Carbon::parse($r['iso_date']) : null;
+                if ($since && $reviewedAt && $reviewedAt->lt($since)) {
+                    $reachedOld = true;
+                }
+
                 yield new GoogleReview(
                     externalId: 'serp:' . ($r['review_id'] ?? md5(($r['user']['name'] ?? '') . ($r['iso_date'] ?? ''))),
                     authorName: $r['user']['name'] ?? 'Google User',
@@ -51,13 +59,14 @@ class SerpApiDriver implements ReviewDriver
                     text: $r['extracted_snippet']['original'] ?? $r['snippet'] ?? '',
                     photoUrl: $r['user']['thumbnail'] ?? null,
                     authorUrl: $r['user']['link'] ?? null,
-                    reviewedAt: isset($r['iso_date']) ? Carbon::parse($r['iso_date']) : null,
+                    reviewedAt: $reviewedAt,
                     ownerReply: $r['response']['extracted_snippet']['original'] ?? $r['response']['snippet'] ?? null,
                 );
             }
 
+            // Reviews are newest first: once a page reaches already-synced dates, later pages hold nothing new.
             $next = $data['serpapi_pagination']['next_page_token'] ?? null;
-            if (! $next) {
+            if (! $next || $reachedOld) {
                 break;
             }
         }

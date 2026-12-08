@@ -3,6 +3,7 @@
 namespace App\Services\GoogleReviews\Drivers;
 
 use App\Services\GoogleReviews\GoogleReview;
+use Carbon\CarbonInterface;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Http;
 use RuntimeException;
@@ -17,7 +18,7 @@ class BusinessProfileDriver implements ReviewDriver
 
     public function __construct(private array $config) {}
 
-    public function fetch(): iterable
+    public function fetch(?CarbonInterface $since = null): iterable
     {
         $c = $this->config['business_profile'];
         foreach (['client_id', 'client_secret', 'refresh_token', 'account_id', 'location_id'] as $k) {
@@ -41,7 +42,13 @@ class BusinessProfileDriver implements ReviewDriver
                 'pageToken' => $pageToken,
             ]))->throw()->json();
 
+            $reachedOld = false;
+
             foreach ($data['reviews'] ?? [] as $r) {
+                if ($since && isset($r['updateTime']) && Carbon::parse($r['updateTime'])->lt($since)) {
+                    $reachedOld = true;
+                }
+
                 $anonymous = $r['reviewer']['isAnonymous'] ?? false;
                 yield new GoogleReview(
                     externalId: 'gbp:' . $r['reviewId'],
@@ -54,7 +61,8 @@ class BusinessProfileDriver implements ReviewDriver
                 );
             }
 
-            $pageToken = $data['nextPageToken'] ?? null;
+            // Ordered by updateTime desc, so older pages hold nothing new.
+            $pageToken = $reachedOld ? null : ($data['nextPageToken'] ?? null);
         } while ($pageToken);
     }
 

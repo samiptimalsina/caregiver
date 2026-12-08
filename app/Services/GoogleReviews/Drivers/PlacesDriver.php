@@ -3,6 +3,7 @@
 namespace App\Services\GoogleReviews\Drivers;
 
 use App\Services\GoogleReviews\GoogleReview;
+use Carbon\CarbonInterface;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
@@ -18,7 +19,8 @@ class PlacesDriver implements ReviewDriver
 
     public function __construct(private array $config) {}
 
-    public function fetch(): iterable
+    // Places returns a single page of at most 5 reviews, so $since is not needed.
+    public function fetch(?CarbonInterface $since = null): iterable
     {
         $key = $this->config['places']['api_key'] ?? null;
         if (! $key) {
