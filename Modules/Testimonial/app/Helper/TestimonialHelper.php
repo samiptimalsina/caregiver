@@ -27,4 +27,16 @@ class TestimonialHelper {
                 ->get();
         });
     }
+
+    public static function getReviewSummary(): array {
+        $summary = Testimonial::where('status', 1)
+            ->where('source', 'google')
+            ->selectRaw('COUNT(*) as count, COALESCE(AVG(rating), 0) as average_rating')
+            ->first();
+
+        return [
+            'count' => (int) $summary->count,
+            'rating' => (float) $summary->average_rating,
+        ];
+    }
 }

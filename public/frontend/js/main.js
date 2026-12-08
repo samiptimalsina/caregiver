@@ -285,27 +285,30 @@
     /*=============================================
         =        testimonial Active		      =
     =============================================*/
+    var isBusinessReviewCarousel = $('.business_testimonial').length > 0;
+    var businessReviewSlides = $('.business_testimonial .swiper-slide').length;
     var testimonialSwiper = new Swiper('.testimonial-active-four', {
         // Optional parameters
-        slidesPerView: 1,
-        spaceBetween: 30,
+        slidesPerView: isBusinessReviewCarousel ? 3 : 1,
+        spaceBetween: isBusinessReviewCarousel ? 18 : 30,
         observer: true,
         observeParents: true,
-        loop: true,
+        loop: !isBusinessReviewCarousel || businessReviewSlides > 3,
+        centeredSlides: isBusinessReviewCarousel,
         breakpoints: {
             '1500': {
-                slidesPerView: 1,
+                slidesPerView: isBusinessReviewCarousel ? 3 : 1,
             },
             '1200': {
-                slidesPerView: 1,
+                slidesPerView: isBusinessReviewCarousel ? 3 : 1,
             },
             '992': {
-                slidesPerView: 1,
-                spaceBetween: 24,
+                slidesPerView: isBusinessReviewCarousel ? 2 : 1,
+                spaceBetween: isBusinessReviewCarousel ? 16 : 24,
             },
             '768': {
-                slidesPerView: 1,
-                spaceBetween: 24,
+                slidesPerView: isBusinessReviewCarousel ? 2 : 1,
+                spaceBetween: isBusinessReviewCarousel ? 16 : 24,
             },
             '576': {
                 slidesPerView: 1,
@@ -316,7 +319,7 @@
         },
         // If we need pagination
         pagination: {
-            el: '.testimonial-pagination',
+            el: isBusinessReviewCarousel ? '.business-testimonial-pagination' : '.testimonial-pagination',
             clickable: true,
         },
         navigation: {

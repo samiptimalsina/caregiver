@@ -70,6 +70,7 @@ class HomePageController extends Controller {
             ->get();
 
         $data['testimonials'] = TestimonialHelper::getAll();
+        $data['testimonialSummary'] = TestimonialHelper::getReviewSummary();
         $data['featuredBlogs'] = BlogHelper::featuredBlogs();
         $data['homeGalleryItems'] = GalleryItem::where('status', true)
             ->where('media_type', 'image')

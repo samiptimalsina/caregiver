@@ -7,6 +7,7 @@ use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Http;
+use Modules\Testimonial\app\Helper\TestimonialHelper;
 use Modules\Testimonial\app\Models\Testimonial;
 use Tests\TestCase;
 
@@ -161,6 +162,23 @@ class GoogleReviewSyncTest extends TestCase
         $names = getTestimonials(100)->map->name;
         $this->assertNotContains('Gita Lama', $names);
         $this->assertContains('Ram Thapa', $names);
+    }
+
+    public function test_review_summary_counts_only_active_google_reviews(): void
+    {
+        $this->sync();
+
+        $summary = TestimonialHelper::getReviewSummary();
+
+        $this->assertSame(5, $summary['count']);
+        $this->assertSame(4.2, $summary['rating']);
+
+        $this->testimonial('r1')->update(['status' => 0]);
+
+        $summary = TestimonialHelper::getReviewSummary();
+
+        $this->assertSame(4, $summary['count']);
+        $this->assertSame(4.0, $summary['rating']);
     }
 
     public function test_place_id_is_looked_up_by_business_name_when_not_set(): void
