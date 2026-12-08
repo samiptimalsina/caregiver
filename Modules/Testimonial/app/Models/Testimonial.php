@@ -18,7 +18,23 @@ class Testimonial extends Model {
         'image',
         'rating',
         'status',
+        'source',
+        'external_id',
+        'author_url',
+        'remote_image_url',
+        'owner_reply',
+        'reviewed_at',
+        'synced_at',
     ];
+
+    protected $casts = [
+        'reviewed_at' => 'datetime',
+        'synced_at' => 'datetime',
+    ];
+
+    public function isFromGoogle(): bool {
+        return $this->source === 'google';
+    }
 
     public function getNameAttribute(): ?string {
         return $this->translation->name ?? null;

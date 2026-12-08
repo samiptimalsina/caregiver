@@ -4,6 +4,7 @@ namespace Modules\Testimonial\app\Http\Controllers;
 
 use App\Enums\RedirectType;
 use App\Http\Controllers\Controller;
+use App\Services\GoogleReviews\GoogleReviewSyncService;
 use App\Traits\RedirectHelperTrait;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\File;
@@ -21,7 +22,7 @@ class TestimonialController extends Controller
     {
         checkAdminHasPermissionAndThrowException('testimonial.view');
         Paginator::useBootstrap();
-        $testimonials = Testimonial::with('translation')->paginate(15);
+        $testimonials = Testimonial::with('translation')->latest()->paginate(15);
 
         return view('testimonial::index', compact('testimonials'));
     }
@@ -140,5 +141,22 @@ class TestimonialController extends Controller
             'success' => true,
             'message' => $notification,
         ]);
+    }
+
+    public function syncGoogleReviews(GoogleReviewSyncService $service)
+    {
+        checkAdminHasPermissionAndThrowException('testimonial.create');
+
+        try {
+            $stats = $service->sync();
+        } catch (\Throwable $e) {
+            report($e);
+
+            return back()->with(['messege' => __('Google review sync failed') . ': ' . $e->getMessage(), 'alert-type' => 'error']);
+        }
+
+        $message = __('Google reviews synced') . ": {$stats['created']} " . __('new') . ", {$stats['updated']} " . __('updated') . ", {$stats['skipped']} " . __('skipped');
+
+        return back()->with(['messege' => $message, 'alert-type' => 'success']);
     }
 }

@@ -37,6 +37,12 @@ class Kernel extends ConsoleKernel {
             $service->releaseHeldAmounts();
         })->daily();
 
+        // Import new / updated Google reviews into testimonials once a day.
+        $schedule->command('google-reviews:sync')
+            ->dailyAt(config('google-reviews.schedule_time', '02:00'))
+            ->withoutOverlapping()
+            ->runInBackground();
+
         //live mail notification send command
         $live_mail_send_minutes = cache()->get('setting')?->live_mail_send ?? 5;
         $cronExpression = "*/$live_mail_send_minutes * * * *";

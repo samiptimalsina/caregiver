@@ -21,6 +21,11 @@
                                 <h4>{{ __('Testimonials') }}</h4>
                                 <div>
                                     @adminCan('testimonial.create')
+                                        <form action="{{ route('admin.testimonial.sync-google') }}" method="POST" class="d-inline">
+                                            @csrf
+                                            <button type="submit" class="btn btn-info"><i class="fab fa-google"></i>
+                                                {{ __('Sync Google Reviews') }}</button>
+                                        </form>
                                         <a href="{{ route('admin.testimonial.create') }}" class="btn btn-primary"><i
                                                 class="fa fa-plus"></i>
                                             {{ __('Add New') }}</a>
@@ -45,7 +50,12 @@
                                                 <tr>
                                                     <td>{{ $loop->index + 1 }}</td>
                                                     <td>{{ $testimonial->name }}</td>
-                                                    <td>{{ $testimonial->designation }}</td>
+                                                    <td>
+                                                        {{ $testimonial->designation }}
+                                                        @if ($testimonial->isFromGoogle())
+                                                            <br><span class="badge badge-info"><i class="fab fa-google"></i> {{ $testimonial->rating }}/5</span>
+                                                        @endif
+                                                    </td>
                                                     <td><img src="{{ asset($testimonial->image) }}" alt=""
                                                             class="rounded-circle my-2">
                                                     </td>
