@@ -289,21 +289,27 @@
     var businessReviewSlides = $('.business_testimonial .swiper-slide').length;
     var testimonialSwiper = new Swiper('.testimonial-active-four', {
         // Optional parameters
-        slidesPerView: isBusinessReviewCarousel ? 3 : 1,
+        slidesPerView: isBusinessReviewCarousel ? 4 : 1,
         spaceBetween: isBusinessReviewCarousel ? 18 : 30,
         observer: true,
         observeParents: true,
-        loop: !isBusinessReviewCarousel || businessReviewSlides > 3,
+        loop: !isBusinessReviewCarousel || businessReviewSlides > 4,
         centeredSlides: isBusinessReviewCarousel,
+        autoplay: isBusinessReviewCarousel && businessReviewSlides > 1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches ? {
+            delay: 4500,
+            disableOnInteraction: false,
+            pauseOnMouseEnter: true,
+            stopOnLastSlide: businessReviewSlides <= 4,
+        } : false,
         breakpoints: {
             '1500': {
-                slidesPerView: isBusinessReviewCarousel ? 3 : 1,
+                slidesPerView: isBusinessReviewCarousel ? 4 : 1,
             },
             '1200': {
-                slidesPerView: isBusinessReviewCarousel ? 3 : 1,
+                slidesPerView: isBusinessReviewCarousel ? 4 : 1,
             },
             '992': {
-                slidesPerView: isBusinessReviewCarousel ? 2 : 1,
+                slidesPerView: isBusinessReviewCarousel ? 3 : 1,
                 spaceBetween: isBusinessReviewCarousel ? 16 : 24,
             },
             '768': {
