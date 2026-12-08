@@ -313,7 +313,7 @@
             position: relative;
             display: flex;
             width: 100%;
-            min-height: 258px;
+            min-height: 312px;
             flex-direction: column;
             padding: 22px 24px 18px;
             border: 1px solid #eeeafc;
@@ -402,6 +402,30 @@
             line-height: 1.5;
             -webkit-box-orient: vertical;
             -webkit-line-clamp: 4;
+        }
+
+        .home_business .business-review-comment.is-expanded {
+            display: block;
+            overflow: visible;
+            -webkit-line-clamp: unset;
+        }
+
+        .home_business .business-review-toggle {
+            align-self: flex-start;
+            margin: -8px 0 12px;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            color: #5423e7;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .home_business .business-review-toggle:hover,
+        .home_business .business-review-toggle:focus-visible {
+            color: #32119a;
+            text-decoration: underline;
         }
 
         .home_business .business-review-category {
@@ -631,10 +655,6 @@
                 padding: 6px 2px 12px;
             }
 
-            .home_business .business-review-card {
-                min-height: 245px;
-            }
-
             .home_business .business-testimonial-arrows {
                 position: static;
                 justify-content: center;
@@ -697,7 +717,6 @@
             }
 
             .home_business .business-review-card {
-                min-height: 235px;
                 padding: 18px;
             }
 
@@ -713,6 +732,46 @@
             }
         }
     </style>
+@endpush
+
+@push('scripts')
+    <script>
+        (() => {
+            const comments = document.querySelectorAll('.home_business .business-review-comment');
+
+            const updateReadMoreButtons = () => {
+                comments.forEach((comment) => {
+                    const button = comment.parentElement.querySelector('.business-review-toggle');
+                    if (!button || button.getAttribute('aria-expanded') === 'true') {
+                        return;
+                    }
+
+                    button.hidden = comment.scrollHeight <= comment.clientHeight;
+                });
+            };
+
+            updateReadMoreButtons();
+            window.addEventListener('resize', updateReadMoreButtons);
+
+            document.addEventListener('click', (event) => {
+                const button = event.target.closest('.home_business .business-review-toggle');
+                if (!button) {
+                    return;
+                }
+
+                const comment = document.getElementById(button.getAttribute('aria-controls'));
+                if (!comment) {
+                    return;
+                }
+
+                const expanded = button.getAttribute('aria-expanded') === 'true';
+                comment.classList.toggle('is-expanded', !expanded);
+                button.setAttribute('aria-expanded', String(!expanded));
+                button.textContent = expanded ? @json(__('Read more')) : @json(__('Read less'));
+                updateReadMoreButtons();
+            });
+        })();
+    </script>
 @endpush
 
 @section('contents')

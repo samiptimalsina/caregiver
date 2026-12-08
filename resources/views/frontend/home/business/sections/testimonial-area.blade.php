@@ -58,7 +58,14 @@
                                             <i class="fas fa-star {{ $star >= $rating ? 'is-empty' : '' }}" aria-hidden="true"></i>
                                         @endfor
                                     </div>
-                                    <p class="business-review-comment">{{ $testimonial->translation_comment }}</p>
+                                    <p class="business-review-comment" id="business-review-comment-{{ $loop->index }}">{{ $testimonial->translation_comment }}</p>
+                                    <button
+                                        type="button"
+                                        class="business-review-toggle"
+                                        aria-controls="business-review-comment-{{ $loop->index }}"
+                                        aria-expanded="false"
+                                        hidden
+                                    >{{ __('Read more') }}</button>
                                     <div class="business-review-category">
                                         <i class="fas fa-graduation-cap" aria-hidden="true"></i>
                                         <span>{{ __('Student Experience') }}</span>
