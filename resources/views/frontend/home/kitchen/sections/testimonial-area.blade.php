@@ -38,12 +38,12 @@
                                     <span>{{ $testimonial?->translation_designation }}</span>
                                 </div>
                             </div>
-                            @include('frontend.partials.google-review-button')
                         </div>
                     </div>
                 @endforeach
             </div>
         </div>
+        @include('frontend.partials.google-review-button')
     </div>
     <div class="testimonial__shape-wrap-two">
         <img src="{{ asset('frontend/img/others/h8_testimonial_shape01.svg') }}" alt="shape"
