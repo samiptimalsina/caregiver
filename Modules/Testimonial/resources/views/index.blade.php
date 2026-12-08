@@ -33,61 +33,78 @@
                                 </div>
                             </div>
                             <div class="card-body">
-                                <div class="table-responsive max-h-400">
-                                    <table class="table table-striped">
-                                        <thead>
-                                            <tr>
-                                                <th>{{ __('SN') }}</th>
-                                                <th>{{ __('Name') }}</th>
-                                                <th>{{ __('Designation') }}</th>
-                                                <th>{{ __('Image') }}</th>
-                                                <th>{{ __('Status') }}</th>
-                                                <th>{{ __('Action') }}</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            @forelse ($testimonials as $testimonial)
+                                <form action="{{ route('admin.testimonial.bulk-delete') }}" method="POST" id="testimonial-bulk-delete-form">
+                                    @csrf
+                                    <div class="d-flex justify-content-end align-items-center mb-3">
+                                        <button type="submit" class="btn btn-danger" id="testimonial-bulk-delete-button" disabled>
+                                            <i class="fa fa-trash" aria-hidden="true"></i> {{ __('Delete Selected') }}
+                                        </button>
+                                    </div>
+                                    <div class="table-responsive max-h-400">
+                                        <table class="table table-striped">
+                                            <thead>
                                                 <tr>
-                                                    <td>{{ $loop->index + 1 }}</td>
-                                                    <td>{{ $testimonial->name }}</td>
-                                                    <td>
-                                                        {{ $testimonial->designation }}
-                                                        @if ($testimonial->isFromGoogle())
-                                                            <br><span class="badge badge-info"><i class="fab fa-google"></i> {{ $testimonial->rating }}/5</span>
-                                                        @endif
-                                                    </td>
-                                                    <td><img src="{{ asset($testimonial->image) }}" alt=""
-                                                            class="rounded-circle my-2">
-                                                    </td>
-                                                    <td>
-                                                        <input onchange="changeStatus({{ $testimonial->id }})"
-                                                            id="status_toggle" type="checkbox"
-                                                            {{ $testimonial->status ? 'checked' : '' }}
-                                                            data-toggle="toggle" data-on="{{ __('Active') }}"
-                                                            data-off="{{ __('Inactive') }}" data-onstyle="success"
-                                                            data-offstyle="danger">
-                                                    </td>
-                                                    <td>
-                                                        <a href="{{ route('admin.testimonial.edit', ['testimonial' => $testimonial->id, 'code' => getSessionLanguage()]) }}"
-                                                            class="btn btn-primary btn-sm"><i class="fa fa-edit"
-                                                                aria-hidden="true"></i></a>
-                                                        <a href="javascript:;" data-toggle="modal"
-                                                            data-target="#deleteModal" class="btn btn-danger btn-sm"
-                                                            onclick="deleteData({{ $testimonial->id }})"><i
-                                                                class="fa fa-trash" aria-hidden="true"></i></a>
-                                                    </td>
+                                                    <th>
+                                                        <input type="checkbox" id="select-all-testimonials"
+                                                            aria-label="{{ __('Select all testimonials on this page') }}">
+                                                    </th>
+                                                    <th>{{ __('SN') }}</th>
+                                                    <th>{{ __('Name') }}</th>
+                                                    <th>{{ __('Designation') }}</th>
+                                                    <th>{{ __('Image') }}</th>
+                                                    <th>{{ __('Status') }}</th>
+                                                    <th>{{ __('Action') }}</th>
                                                 </tr>
-                                            @empty
-                                                <x-empty-table :name="__('Testimonial')" route="admin.testimonial.create"
-                                                    create="yes" :message="__('No data found!')" colspan="6">
-                                                </x-empty-table>
-                                            @endforelse
-                                        </tbody>
-                                    </table>
-                                </div>
-                                <div class="float-right">
-                                    {{ $testimonials->onEachSide(3)->onEachSide(3)->links() }}
-                                </div>
+                                            </thead>
+                                            <tbody>
+                                                @forelse ($testimonials as $testimonial)
+                                                    <tr>
+                                                        <td>
+                                                            <input type="checkbox" class="testimonial-select" name="testimonial_ids[]"
+                                                                value="{{ $testimonial->id }}"
+                                                                aria-label="{{ __('Select testimonial :id', ['id' => $testimonial->id]) }}">
+                                                        </td>
+                                                        <td>{{ $loop->index + 1 }}</td>
+                                                        <td>{{ $testimonial->name }}</td>
+                                                        <td>
+                                                            {{ $testimonial->designation }}
+                                                            @if ($testimonial->isFromGoogle())
+                                                                <br><span class="badge badge-info"><i class="fab fa-google"></i> {{ $testimonial->rating }}/5</span>
+                                                            @endif
+                                                        </td>
+                                                        <td><img src="{{ asset($testimonial->image) }}" alt=""
+                                                                class="rounded-circle my-2">
+                                                        </td>
+                                                        <td>
+                                                            <input onchange="changeStatus({{ $testimonial->id }})"
+                                                                id="status_toggle" type="checkbox"
+                                                                {{ $testimonial->status ? 'checked' : '' }}
+                                                                data-toggle="toggle" data-on="{{ __('Active') }}"
+                                                                data-off="{{ __('Inactive') }}" data-onstyle="success"
+                                                                data-offstyle="danger">
+                                                        </td>
+                                                        <td>
+                                                            <a href="{{ route('admin.testimonial.edit', ['testimonial' => $testimonial->id, 'code' => getSessionLanguage()]) }}"
+                                                                class="btn btn-primary btn-sm"><i class="fa fa-edit"
+                                                                    aria-hidden="true"></i></a>
+                                                            <a href="javascript:;" data-toggle="modal"
+                                                                data-target="#deleteModal" class="btn btn-danger btn-sm"
+                                                                onclick="deleteData({{ $testimonial->id }})"><i
+                                                                    class="fa fa-trash" aria-hidden="true"></i></a>
+                                                        </td>
+                                                    </tr>
+                                                @empty
+                                                    <x-empty-table :name="__('Testimonial')" route="admin.testimonial.create"
+                                                        create="yes" :message="__('No data found!')" colspan="7">
+                                                    </x-empty-table>
+                                                @endforelse
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <div class="float-right">
+                                        {{ $testimonials->onEachSide(3)->onEachSide(3)->links() }}
+                                    </div>
+                                </form>
                             </div>
                         </div>
                     </div>
@@ -105,6 +122,38 @@
         function deleteData(id) {
             $("#deleteForm").attr("action", "{{ url('/admin/testimonial/') }}" + "/" + id)
         }
+
+        $(function () {
+            const selectAll = $('#select-all-testimonials');
+            const testimonialCheckboxes = $('.testimonial-select');
+            const deleteButton = $('#testimonial-bulk-delete-button');
+
+            function updateSelection() {
+                const selectedCount = testimonialCheckboxes.filter(':checked').length;
+                deleteButton.prop('disabled', selectedCount === 0);
+                selectAll
+                    .prop('checked', selectedCount === testimonialCheckboxes.length && selectedCount > 0)
+                    .prop('indeterminate', selectedCount > 0 && selectedCount < testimonialCheckboxes.length);
+            }
+
+            selectAll.on('change', function () {
+                testimonialCheckboxes.prop('checked', this.checked);
+                updateSelection();
+            });
+
+            testimonialCheckboxes.on('change', updateSelection);
+
+            $('#testimonial-bulk-delete-form').on('submit', function (event) {
+                if (!testimonialCheckboxes.filter(':checked').length) {
+                    event.preventDefault();
+                    return;
+                }
+
+                if (!window.confirm(@json(__('Delete the selected testimonials? This action cannot be undone.')))) {
+                    event.preventDefault();
+                }
+            });
+        });
 
         function changeStatus(id) {
             var isDemo = "{{ env('PROJECT_MODE') ?? 1 }}"

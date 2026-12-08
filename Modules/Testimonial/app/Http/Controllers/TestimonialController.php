@@ -6,6 +6,7 @@ use App\Enums\RedirectType;
 use App\Http\Controllers\Controller;
 use App\Services\GoogleReviews\GoogleReviewSyncService;
 use App\Traits\RedirectHelperTrait;
+use Illuminate\Http\Request;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\File;
 use Modules\Language\app\Enums\TranslationModels;
@@ -113,6 +114,34 @@ class TestimonialController extends Controller
         checkAdminHasPermissionAndThrowException('testimonial.delete');
 
         $testimonial = Testimonial::findOrFail($id);
+        $this->deleteTestimonial($testimonial);
+
+        return $this->redirectWithMessage(RedirectType::DELETE->value, 'admin.testimonial.index');
+    }
+
+    public function bulkDestroy(Request $request)
+    {
+        checkAdminHasPermissionAndThrowException('testimonial.delete');
+
+        $validated = $request->validate([
+            'testimonial_ids' => ['required', 'array', 'min:1'],
+            'testimonial_ids.*' => ['required', 'integer', 'distinct', 'exists:testimonials,id'],
+        ]);
+
+        $testimonials = Testimonial::whereIn('id', $validated['testimonial_ids'])->get();
+
+        foreach ($testimonials as $testimonial) {
+            $this->deleteTestimonial($testimonial);
+        }
+
+        return redirect()->route('admin.testimonial.index')->with([
+            'messege' => __(':count testimonials deleted successfully.', ['count' => $testimonials->count()]),
+            'alert-type' => 'success',
+        ]);
+    }
+
+    private function deleteTestimonial(Testimonial $testimonial): void
+    {
         $testimonial->translations()->each(function ($translation) {
             $translation->testimonial()->dissociate();
             $translation->delete();
@@ -124,8 +153,6 @@ class TestimonialController extends Controller
             }
         }
         $testimonial->delete();
-
-        return $this->redirectWithMessage(RedirectType::DELETE->value, 'admin.testimonial.index');
     }
 
     public function statusUpdate($id)
