@@ -917,7 +917,7 @@
                 const expanded = button.getAttribute('aria-expanded') === 'true';
                 comment.classList.toggle('is-expanded', !expanded);
                 button.setAttribute('aria-expanded', String(!expanded));
-                button.textContent = expanded ? @json(__('Read more')) : @json(__('Read less'));
+                button.textContent = expanded ? @json(__('')) : @json(__(''));
                 updateReadMoreButtons();
             });
         })();
