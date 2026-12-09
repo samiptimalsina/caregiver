@@ -15,7 +15,12 @@ class FaqHelper {
                 ->leftJoin('faq_translations as t', function ($q) use ($lang) {
                     $q->on('t.faq_id', '=', 'faqs.id')
                         ->where('t.lang_code', $lang);
-                })->where('status', 1)->get();
+                })
+                ->where('status', 1)
+                ->whereNotNull('t.question')
+                ->where('t.question', '!=', '')
+                ->orderBy('faqs.id')
+                ->get();
         });
     }
 }

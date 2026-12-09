@@ -28,6 +28,7 @@ use Modules\Language\app\Models\Language;
 use Modules\GlobalSetting\app\Models\Setting;
 use Modules\PageBuilder\app\Models\CustomPage;
 use Modules\PageBuilder\app\Models\CustomPageTranslation;
+use Modules\SiteAppearance\app\Models\SectionSetting;
 use Modules\Testimonial\app\Models\Testimonial;
 use Modules\Testimonial\app\Models\TestimonialTranslation;
 use Mews\Purifier\Facades\Purifier;
@@ -50,6 +51,7 @@ class NirvanCaregiverContentSeeder extends Seeder
 
         DB::transaction(function () use ($snapshot): void {
             $locale = Language::query()->where('is_default', true)->value('code') ?: 'en';
+            SectionSetting::updateOrCreate(['id' => 1], ['faq_section' => 1]);
             $instructor = $this->instructor();
             $courseCategories = $this->seedCourseCategories(
                 $snapshot['course_categories'],

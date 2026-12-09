@@ -112,7 +112,24 @@ if (!function_exists('SectionSetting')) {
     function SectionSetting()
     {
         return Cache::rememberForever('section_settings', function () {
-            return SectionSetting::first();
+            return SectionSetting::firstOrCreate(
+                ['id' => 1],
+                [
+                    'hero_section' => 1,
+                    'top_category_section' => 1,
+                    'brands_section' => 1,
+                    'about_section' => 1,
+                    'featured_course_section' => 1,
+                    'news_letter_section' => 1,
+                    'featured_instructor_section' => 1,
+                    'counter_section' => 1,
+                    'faq_section' => 1,
+                    'our_features_section' => 1,
+                    'testimonial_section' => 1,
+                    'banner_section' => 1,
+                    'latest_blog_section' => 1,
+                ]
+            );
         });
     }
 }

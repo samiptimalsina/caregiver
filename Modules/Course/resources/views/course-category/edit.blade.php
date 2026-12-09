@@ -70,7 +70,7 @@
                                     @csrf
                                     @method('PUT')
                                     <div class="row">
-                                        <div class="col-md-8 offset-md-2">
+                                        <div class="col-md-10 offset-md-1">
                                             <div class="form-group">
                                                 <label for="name">{{ __('Name') }}<span
                                                         class="text-danger">*</span></label>
@@ -82,7 +82,7 @@
                                                 @enderror
                                             </div>
                                         </div>
-                                        <div class="col-md-8 offset-md-2">
+                                        <div class="col-md-10 offset-md-1">
                                             <div class="form-group">
                                                 <label for="description">{{ __('Description') }}</label>
                                                 <textarea data-translate="true" id="description" name="description"
@@ -93,7 +93,7 @@
                                             </div>
                                         </div>
                                         @if ($code == $languages->first()->code)
-                                            <div class="col-md-8 offset-md-2">
+                                            <div class="col-md-10 offset-md-1">
                                                 <div class="form-group">
                                                     <label for="slug">{{ __('Slug') }}<span
                                                             class="text-danger">*</span></label>
@@ -105,20 +105,20 @@
                                                     @enderror
                                                 </div>
                                             </div>
-                                            <div class="offset-md-2 col-md-8">
+                                            <div class="col-md-10 offset-md-1">
                                                 <div class="form-group">
                                                     <label>{{ __('Icon') }} <code>({{ __('Recommended') }}: 64X64 PX)</code></label>
                                                     <div id="icon-preview" class="image-preview">
                                                         <label for="icon-upload"
                                                             id="icon-label">{{ __('Icon') }}</label>
-                                                        <input type="file" name="icon" id="icon-upload">
+                                                        <input type="file" name="icon" id="icon-upload" accept="image/*">
                                                     </div>
                                                     @error('icon')
                                                         <span class="text-danger">{{ $message }}</span>
                                                     @enderror
                                                 </div>
                                             </div>
-                                            <div class="offset-md-2 col-md-8">
+                                            <div class="col-md-10 offset-md-1">
                                                 <div class="form-group">
                                                     <label>{{ __('Cover Image') }} <code>({{ __('Recommended') }}: 800X400 PX)</code></label>
                                                     <div id="cover-image-preview" class="image-preview">
@@ -134,7 +134,7 @@
 
                                         @endif
 
-                                        <div class="col-md-8 offset-md-2 {{ $code == $languages->first()->code ? '' : 'd-none' }}">
+                                        <div class="col-md-10 offset-md-1 {{ $code == $languages->first()->code ? '' : 'd-none' }}">
                                             <div class="form-group">
                                                 <label for="status">{{ __('Show on homepage') }}<span
                                                         class="text-danger">*</span></label>
@@ -142,12 +142,12 @@
                                                     <option @selected($category->show_at_trending == 1) value="1">{{ __('Yes') }}</option>
                                                     <option @selected($category->show_at_trending == 0) value="0">{{ __('No') }}</option>
                                                 </select>
-                                                @error('status')
+                                                @error('show_at_trending')
                                                     <span class="text-danger">{{ $message }}</span>
                                                 @enderror
                                             </div>
                                         </div>
-                                        <div class="col-md-8 offset-md-2 {{ $code == $languages->first()->code ? '' : 'd-none' }}">
+                                        <div class="col-md-10 offset-md-1 {{ $code == $languages->first()->code ? '' : 'd-none' }}">
                                             <div class="form-group">
                                                 <label for="status">{{ __('Status') }}<span
                                                         class="text-danger">*</span></label>
@@ -161,7 +161,7 @@
                                             </div>
                                         </div>
 
-                                        <div class="text-center offset-md-2 col-md-8">
+                                        <div class="text-center col-md-10 offset-md-1">
                                             <x-admin.save-button :text="__('Save')">
                                             </x-admin.save-button>
                                         </div>
