@@ -710,6 +710,17 @@ if (!function_exists('minutesToHours')) {
     }
 }
 
+if (!function_exists('minutesToDecimalHours')) {
+    function minutesToDecimalHours($minutes)
+    {
+        if ($minutes === null) {
+            return '';
+        }
+
+        return rtrim(rtrim(number_format($minutes / 60, 4, '.', ''), '0'), '.');
+    }
+}
+
 /** Set enrollment ids in session */
 
 if (!function_exists('setEnrollmentIdsInSession')) {
@@ -815,6 +826,7 @@ if (!function_exists('extractAndFilterImageSrc')) {
 
         }
     }
+
 }
 if (!function_exists('replaceImageSources')) {
     function replaceImageSources($html)

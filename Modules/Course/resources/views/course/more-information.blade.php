@@ -42,7 +42,7 @@
                                                     <label for="course_duration">{{ __('Course Duration (Hours)') }}
                                                         <code>*</code></label>
                                                     <input id="course_duration" name="course_duration" class="form-control"
-                                                        type="text" value="{{ $course?->duration === null ? '' : rtrim(rtrim(number_format($course->duration / 60, 4, '.', ''), '0'), '.') }}">
+                                                        type="text" value="{{ minutesToDecimalHours($course?->duration) }}">
                                                 </div>
                                             </div>
 
