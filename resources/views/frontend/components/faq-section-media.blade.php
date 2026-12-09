@@ -23,12 +23,35 @@
         .faq__img.faq__img-video,
         .faq__mask-img.faq__mask-img-video {
             width: 100%;
-            height: auto;
-            aspect-ratio: 1.72;
+            height: 100%;
+            aspect-ratio: auto;
             overflow: hidden;
             border-radius: 28px;
             background: #000;
             box-shadow: none;
+        }
+
+        .faq__img-wrap:has(.faq__img-video),
+        .faq__mask-img:has(.about-section-video-shell),
+        .faq__area-three .faq__img-four,
+        .faq__area-three .faq__img-four .main-img {
+            height: 100%;
+        }
+
+        .faq__img-video .about-section-video-shell,
+        .faq__img-video .about-section-video-preview,
+        .faq__mask-img-video .about-section-video-shell,
+        .faq__mask-img-video .about-section-video-preview,
+        .faq__area-three .main-img .about-section-video-shell,
+        .faq__area-three .main-img .about-section-video-preview,
+        .faq__img-video .about-section-video-frame,
+        .faq__mask-img-video .about-section-video-frame,
+        .faq__area-three .main-img .about-section-video-frame,
+        .faq__img-video .about-section-video-preview > summary,
+        .faq__mask-img-video .about-section-video-preview > summary,
+        .faq__area-three .main-img .about-section-video-preview > summary {
+            height: 100%;
+            aspect-ratio: auto;
         }
 
         .faq__mask-img.faq__mask-img-video {

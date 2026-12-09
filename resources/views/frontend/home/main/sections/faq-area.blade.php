@@ -1,6 +1,6 @@
 <section class="faq__area">
   <div class="container">
-      <div class="row align-items-center">
+      <div class="row align-items-stretch">
           <div class="col-lg-6">
               <div class="faq__img-wrap tg-svg">
                   <div class="faq__img {{ data_get($faqSection, 'global_content.video_url') ? 'faq__img-video' : '' }}">

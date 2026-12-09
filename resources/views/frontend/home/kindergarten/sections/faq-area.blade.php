@@ -1,6 +1,6 @@
 <section class="faq__area-two tg-motion-effects section-py-140">
     <div class="container">
-        <div class="row align-items-center justify-content-center">
+        <div class="row align-items-stretch justify-content-center">
             <div class="col-lg-6 col-md-8 order-0 order-lg-2">
                 <div class="faq__img-three">
                     <div class="faq__mask-img {{ data_get($faqSection, 'global_content.video_url') ? 'faq__mask-img-video' : '' }}">

@@ -1,6 +1,6 @@
 <section class="faq__area-three tg-motion-effects section-py-140">
     <div class="container">
-        <div class="row align-items-center justify-content-center">
+        <div class="row align-items-stretch justify-content-center">
             <div class="col-lg-7 col-md-10 order-0 order-lg-2">
                 <div class="faq__img-four">
                     <div class="main-img">

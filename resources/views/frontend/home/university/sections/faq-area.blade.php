@@ -1,6 +1,6 @@
 <section class="faq__area faq__area_3 mt-0">
     <div class="container">
-        <div class="row align-items-center">
+        <div class="row align-items-stretch">
             <div class="col-lg-6">
                 <div class="faq__content">
                     <div class="section__title pb-10">

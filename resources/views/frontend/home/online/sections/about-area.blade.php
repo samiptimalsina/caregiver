@@ -1,6 +1,6 @@
 <section class="about-area-two tg-motion-effects section-pb-120">
     <div class="container">
-        <div class="row align-items-center justify-content-center">
+        <div class="row align-items-stretch justify-content-center">
             <div class="col-lg-6">
                 <div class="faq__img-wrap tg-svg">
                     <div class="faq__img faq__img-two {{ data_get($faqSection, 'global_content.video_url') ? 'faq__img-video' : '' }}">
