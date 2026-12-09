@@ -493,16 +493,6 @@
                                 <i class="fas fa-graduation-cap" aria-hidden="true"></i>
                                 <span>{{ __('Apply Now') }}</span>
                             </a>
-                            <div class="tgmenu__search d-none d-md-block">
-                                <form action="{{ route('courses') }}" class="tgmenu__search-form">
-                                    <div class="input-grp">
-                                        <input type="text" placeholder="{{ __('Search For Course') }} . . ."
-                                            name="search" value="{{ request('search') }}">
-                                        <button type="submit" aria-label="Search"><i
-                                                class="flaticon-search"></i></button>
-                                    </div>
-                                </form>
-                            </div>
                             <div class="tgmenu__action">
                                 <ul class="list-wrap">
                                     <li class="mini-cart-icon">
@@ -638,12 +628,6 @@
                                 @endauth
                             </ul>
 
-                            <div class="tgmobile__search">
-                                <form action="{{ route('courses') }}">
-                                    <input type="text" placeholder="{{ __('Search here') }}..." name="search">
-                                    <button aria-label="Search"><i class="fas fa-search"></i></button>
-                                </form>
-                            </div>
                             <div class="tgmobile__menu-outer">
                                 <!--Here Menu Will Come Automatically Via Javascript / Same Menu as in Header-->
                             </div>

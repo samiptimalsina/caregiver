@@ -27,6 +27,9 @@ class CourseCategoryHelper {
         return Cache::remember($cacheKey, now()->addHours($hours), function () use ($lang) {
             return CourseCategory::select('course_categories.*')
             ->selectRaw('(
+                    SELECT COUNT(*) FROM courses
+                    WHERE courses.category_id = course_categories.id AND courses.status = "active"
+                ) + (
                     SELECT COUNT(*) FROM course_categories as sub
                     INNER JOIN courses ON courses.category_id = sub.id
                     WHERE sub.parent_id = course_categories.id AND courses.status = "active"

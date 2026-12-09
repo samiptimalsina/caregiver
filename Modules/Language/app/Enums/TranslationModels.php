@@ -14,6 +14,7 @@ enum TranslationModels: string
     case Faq = "Modules\Faq\app\Models\FaqTranslation";
     case CourseCategory = "Modules\Course\app\Models\CourseCategoryTranslation";
     case CourseLevel = "Modules\Course\app\Models\CourseLevelTranslation";
+    case Service = "Modules\Frontend\app\Models\ServiceTranslation";
     case FeaturedInstructorSection = "Modules\Frontend\app\Models\FeaturedInstructorTranslation";
     case Menu = "Modules\Menubuilder\app\Models\MenuTranslation";
     case MenuItem = "Modules\Menubuilder\app\Models\MenuItemTranslation";
@@ -31,6 +32,7 @@ enum TranslationModels: string
             self::Faq->value,
             self::CourseCategory->value,
             self::CourseLevel->value,
+            self::Service->value,
             self::FeaturedInstructorSection->value,
             self::Menu->value,
             self::MenuItem->value,

@@ -14,6 +14,7 @@
                 'admin.newsletter-section.*',
                 'admin.featured-instructor-section.*',
                 'admin.gallery.*',
+                'admin.services.*',
             ],
             'active',
         ) }}">
@@ -21,6 +22,9 @@
                 class="fas fa-puzzle-piece"></i><span>{{ __('Sections') }}</span></a>
 
         <ul class="dropdown-menu">
+            <li class="{{ isRoute('admin.services.*', 'active') }}">
+                <a class="nav-link" href="{{ route('admin.services.index') }}">{{ __('Services') }}</a>
+            </li>
             <li class="{{ isRoute('admin.gallery.*', 'active') }}">
                 <a class="nav-link" href="{{ route('admin.gallery.index') }}">{{ __('Media Gallery') }}</a>
             </li>

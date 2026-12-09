@@ -93,7 +93,7 @@
                                                 <th>{{ __('Icon') }}</th>
                                                 <th>{{ __('Name') }}</th>
                                                 <th>{{ __('Slug') }}</th>
-                                                <th >{{ __('Show at Trading') }}</th>
+                                                <th>{{ __('Show on homepage') }}</th>
 
                                                 <th>{{ __('Status') }}</th>
                                                 <th class="text-center">{{ __('Actions') }}</th>

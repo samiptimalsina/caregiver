@@ -16,10 +16,12 @@ class FeaturedCourseSectionController extends Controller {
 
         checkAdminHasPermissionAndThrowException('section.management');
 
-        $allCourses = Course::active()->whereHas('category.parentCategory', function ($q) {
-            $q->where('status', 1);
+        $allCourses = Course::active()->whereHas('category', function ($query) {
+            $query->where('status', 1)->where(function ($query) {
+                $query->whereNull('parent_id')->orWhereHas('parentCategory', fn ($parent) => $parent->where('status', 1));
+            });
         })->select(['title', 'id'])->get();
-        $categories = CourseCategory::whereNull('parent_id')->where('status', 1)->get();
+        $categories = CourseCategory::whereNull('parent_id')->where('status', 1)->with('translation')->get();
         $featured = FeaturedCourseSection::first();
 
         return view('frontend::featured-course-section', compact('allCourses', 'categories', 'featured'));
@@ -29,12 +31,13 @@ class FeaturedCourseSectionController extends Controller {
 
         checkAdminHasPermissionAndThrowException('section.management');
 
-        $courses = Course::select('id', 'title')->whereHas('category', function ($query) use ($id) {
-            $query->whereHas('parentCategory', function ($query) use ($id) {
-                $query->where('id', $id);
-            });
-        })
-            ->where('status', 'active')->get();
+        $courses = Course::select('id', 'title')
+            ->whereHas('category', function ($query) use ($id) {
+                $query->where('parent_id', $id)->orWhere('id', $id);
+            })
+            ->where('status', 'active')
+            ->where('is_approved', 'approved')
+            ->get();
 
         return $courses;
     }

@@ -54,7 +54,7 @@
                                                 <label for="name">{{ __('Select Courses') }}<span
                                                         class="text-danger"></span></label>
                                                 @php
-                                                    $allCoursesIds = json_decode($featured?->all_category_ids ? $featured->all_category_ids : '[]');
+                                                    $allCoursesIds = json_decode($featured?->all_category_ids ?? '[]', true) ?? [];
                                                 @endphp
                                                 <select name="all_category_ids[]" class="form-control select2" multiple>
                                                     @foreach ($allCourses as $course)
@@ -81,7 +81,7 @@
                                                     <option value="">{{ __('Select Category') }}</option>
                                                     @foreach ($categories as $category)
                                                         <option @selected($featured?->category_one == $category->id) value="{{ $category->id }}">
-                                                            {{ $category->translation->name }}</option>
+                                                            {{ $category->translation?->name ?? $category->slug }}</option>
                                                     @endforeach
                                                 </select>
                                                 @error('category_one')
@@ -96,14 +96,10 @@
                                                     $id = $featured?->category_one;
                                                     $courses = \App\Models\Course::select('id', 'title')
                                                         ->whereHas('category', function ($query) use ($id) {
-                                                            $query->whereHas('parentCategory', function ($query) use (
-                                                                $id,
-                                                            ) {
-                                                                $query->where('id', $id);
-                                                            });
+                                                            $query->where('parent_id', $id)->orWhere('id', $id);
                                                         })
                                                         ->get();
-                                                    $coursesIds = json_decode($featured?->category_one_ids);
+                                                    $coursesIds = json_decode($featured?->category_one_ids ?? '[]', true) ?? [];
                                                 @endphp
 
                                                 <label for="name">{{ __('Select Courses') }}<span
@@ -146,7 +142,7 @@
                                                     <option value="">{{ __('Select Category') }}</option>
                                                     @foreach ($categories as $category)
                                                         <option @selected($featured?->category_two == $category->id) value="{{ $category->id }}">
-                                                            {{ $category->translation->name }}</option>
+                                                            {{ $category->translation?->name ?? $category->slug }}</option>
                                                     @endforeach
                                                 </select>
                                                 @error('category_two')
@@ -160,12 +156,10 @@
                                                 $id = $featured?->category_two;
                                                 $courses = \App\Models\Course::select('id', 'title')
                                                     ->whereHas('category', function ($query) use ($id) {
-                                                        $query->whereHas('parentCategory', function ($query) use ($id) {
-                                                            $query->where('id', $id);
-                                                        });
+                                                        $query->where('parent_id', $id)->orWhere('id', $id);
                                                     })
                                                     ->get();
-                                                $coursesIds = json_decode($featured?->category_two_ids);
+                                                    $coursesIds = json_decode($featured?->category_two_ids ?? '[]', true) ?? [];
                                             @endphp
 
                                             <div class="form-group">
@@ -209,7 +203,7 @@
                                                     <option value="">{{ __('Select Category') }}</option>
                                                     @foreach ($categories as $category)
                                                         <option @selected($featured?->category_three == $category->id) value="{{ $category->id }}">
-                                                            {{ $category->translation->name }}</option>
+                                                            {{ $category->translation?->name ?? $category->slug }}</option>
                                                     @endforeach
                                                 </select>
                                                 @error('category_three')
@@ -223,12 +217,10 @@
                                                 $id = $featured?->category_three;
                                                 $courses = \App\Models\Course::select('id', 'title')
                                                     ->whereHas('category', function ($query) use ($id) {
-                                                        $query->whereHas('parentCategory', function ($query) use ($id) {
-                                                            $query->where('id', $id);
-                                                        });
+                                                        $query->where('parent_id', $id)->orWhere('id', $id);
                                                     })
                                                     ->get();
-                                                $coursesIds = json_decode($featured?->category_three_ids);
+                                                $coursesIds = json_decode($featured?->category_three_ids ?? '[]', true) ?? [];
                                             @endphp
                                             <div class="form-group">
                                                 <label for="name">{{ __('Select Courses') }}<span
@@ -271,7 +263,7 @@
                                                     <option value="">{{ __('Select Category') }}</option>
                                                     @foreach ($categories as $category)
                                                         <option @selected($featured?->category_four == $category->id) value="{{ $category->id }}">
-                                                            {{ $category->translation->name }}</option>
+                                                            {{ $category->translation?->name ?? $category->slug }}</option>
                                                     @endforeach
                                                 </select>
                                                 @error('category_four')
@@ -285,12 +277,10 @@
                                                 $id = $featured?->category_four;
                                                 $courses = \App\Models\Course::select('id', 'title')
                                                     ->whereHas('category', function ($query) use ($id) {
-                                                        $query->whereHas('parentCategory', function ($query) use ($id) {
-                                                            $query->where('id', $id);
-                                                        });
+                                                        $query->where('parent_id', $id)->orWhere('id', $id);
                                                     })
                                                     ->get();
-                                                $coursesIds = json_decode($featured?->category_four_ids);
+                                                $coursesIds = json_decode($featured?->category_four_ids ?? '[]', true) ?? [];
                                             @endphp
                                             <div class="form-group">
                                                 <label for="name">{{ __('Select Courses') }}<span
@@ -334,7 +324,7 @@
                                                     <option value="">{{ __('Select Category') }}</option>
                                                     @foreach ($categories as $category)
                                                         <option @selected($featured?->category_five == $category->id) value="{{ $category->id }}">
-                                                            {{ $category->translation->name }}</option>
+                                                            {{ $category->translation?->name ?? $category->slug }}</option>
                                                     @endforeach
                                                 </select>
                                                 @error('category_five')
@@ -348,12 +338,10 @@
                                                 $id = $featured?->category_five;
                                                 $courses = \App\Models\Course::select('id', 'title')
                                                     ->whereHas('category', function ($query) use ($id) {
-                                                        $query->whereHas('parentCategory', function ($query) use ($id) {
-                                                            $query->where('id', $id);
-                                                        });
+                                                        $query->where('parent_id', $id)->orWhere('id', $id);
                                                     })
                                                     ->get();
-                                                $coursesIds = json_decode($featured?->category_five_ids);
+                                                $coursesIds = json_decode($featured?->category_five_ids ?? '[]', true) ?? [];
                                             @endphp
                                             <div class="form-group">
                                                 <label for="name">{{ __('Select Courses') }}<span

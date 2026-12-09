@@ -31,9 +31,10 @@
         <!-- instructor-area-two-end -->
     @endif
     @if ($sectionSetting?->top_category_section)
-        <!-- categories-area -->
-        @include('frontend.home.kitchen.sections.category-area')
-        <!-- categories-area-end -->
+        @include('frontend.home.partials.services-area')
+        @if ($trendingCategories->isNotEmpty())
+            @include('frontend.home.kitchen.sections.category-area')
+        @endif
     @endif
     @if ($sectionSetting?->testimonial_section)
         <!-- testimonial-area -->

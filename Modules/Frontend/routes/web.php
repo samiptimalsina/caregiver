@@ -13,9 +13,11 @@ use Modules\Frontend\app\Http\Controllers\FeaturedInstructorController;
 use Modules\Frontend\app\Http\Controllers\OurFeaturesSectionController;
 use Modules\Frontend\app\Http\Controllers\FeaturedCourseSectionController;
 use Modules\Frontend\app\Http\Controllers\GalleryController;
+use Modules\Frontend\app\Http\Controllers\ServiceController;
 
 
 Route::group(['middleware' => 'auth:admin', 'prefix' => 'admin', 'as' => 'admin.'], function () {
+    Route::resource('services', ServiceController::class)->except(['show']);
     Route::resource('gallery', GalleryController::class)->except(['show']);
     Route::get('hero-section', [HeroSectionController::class, 'index'])->name('hero-section.index');
     Route::put('hero-section', [HeroSectionController::class, 'update'])->name('hero-section.update');

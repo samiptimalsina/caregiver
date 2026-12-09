@@ -135,14 +135,19 @@
                                                         <option value="">{{ __('Select') }}</option>
                                                         @foreach ($categories as $category)
                                                             @if ($category->subCategories->isNotEmpty())
-                                                                <optgroup label="{{ $category->translation?->name }}">
+                                                                <optgroup label="{{ $category->translation?->name ?? $category->slug }}">
                                                                     @foreach ($category->subCategories as $subCategory)
                                                                         <option @selected($course?->category_id == $subCategory->id)
                                                                             value="{{ $subCategory->id }}">
-                                                                            {{ $subCategory->translation?->name }}
+                                                                            {{ $subCategory->translation?->name ?? $subCategory->slug }}
                                                                         </option>
                                                                     @endforeach
                                                                 </optgroup>
+                                                            @else
+                                                                <option @selected($course?->category_id == $category->id)
+                                                                    value="{{ $category->id }}">
+                                                                    {{ $category->translation?->name ?? $category->slug }}
+                                                                </option>
                                                             @endif
                                                         @endforeach
                                                     </select>

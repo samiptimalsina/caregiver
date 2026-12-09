@@ -92,7 +92,7 @@
                                         </div>
                                         <div class="col-md-8 offset-md-2">
                                             <div class="form-group">
-                                                <label for="status">{{ __('Show at trading') }}<span
+                                                <label for="status">{{ __('Show on homepage') }}<span
                                                         class="text-danger">*</span></label>
                                                 <select class="form-control" name="show_at_trending">
                                                     <option value="1">{{ __('Yes') }}</option>

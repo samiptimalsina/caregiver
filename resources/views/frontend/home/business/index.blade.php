@@ -786,9 +786,10 @@
         <!-- brand-area-end -->
     @endif
     @if ($sectionSetting?->top_category_section)
-        <!-- categories-area -->
-        @include('frontend.home.business.sections.category-area')
-        <!-- categories-area-end -->
+        @include('frontend.home.partials.services-area')
+        @if ($trendingCategories->isNotEmpty())
+            @include('frontend.home.business.sections.category-area')
+        @endif
     @endif
     @if ($sectionSetting?->our_features_section)
         <!-- features-area -->

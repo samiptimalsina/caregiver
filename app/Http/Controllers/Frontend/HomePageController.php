@@ -27,6 +27,7 @@ use Modules\Faq\app\Helper\FaqHelper;
 use Modules\Frontend\app\Helper\FeaturedInstructorHelper;
 use Modules\Frontend\app\Helper\SectionHelper;
 use Modules\Frontend\app\Models\GalleryItem;
+use Modules\Frontend\app\Models\Service;
 use Modules\GlobalSetting\app\Models\EmailTemplate;
 use Modules\Location\app\Models\City;
 use Modules\Location\app\Models\Country;
@@ -54,6 +55,12 @@ class HomePageController extends Controller {
 
         $data['faqs'] = FaqHelper::getAll();
         $data['trendingCategories'] = CourseCategoryHelper::getTrendingCategories();
+        $data['services'] = Service::query()
+            ->where('status', 1)
+            ->where('show_on_homepage', 1)
+            ->with('translation')
+            ->orderBy('id')
+            ->get();
         $data['certificates'] = certificates();
 
         $featuredInstructorSection = FeaturedInstructorHelper::getAll();

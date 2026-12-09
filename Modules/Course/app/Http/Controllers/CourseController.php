@@ -44,7 +44,14 @@ class CourseController extends Controller {
         $courses = $request->par_page == 'all' ?
         $query->orderBy('id', $orderBy)->get() :
         $query->orderBy('id', $orderBy)->paginate($request->par_page ?? null)->withQueryString();
-        $categories = CourseCategory::where('status', 1)->get();
+        $categories = CourseCategory::query()
+            ->whereNull('parent_id')
+            ->where('status', 1)
+            ->with([
+                'translation',
+                'subCategories' => fn ($query) => $query->where('status', 1)->with('translation'),
+            ])
+            ->get();
         $instructors = User::where('role', 'instructor')->get();
         return view('course::course.index', compact('courses', 'categories', 'instructors'));
     }

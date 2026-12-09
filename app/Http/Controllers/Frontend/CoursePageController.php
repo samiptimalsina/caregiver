@@ -98,11 +98,11 @@ class CoursePageController extends Controller {
         $query = Course::query();
         $query->where('is_approved', 'approved')
             ->where('courses.status', 'active');
-        $query->whereHas('category.parentCategory', function ($q) use ($request) {
-            $q->where('status', 1);
-        });
-        $query->whereHas('category', function ($q) use ($request) {
-            $q->where('status', 1);
+        $query->whereHas('category', function ($q) {
+            $q->where('status', 1)->where(function ($q) {
+                $q->whereNull('parent_id')
+                    ->orWhereHas('parentCategory', fn ($parent) => $parent->where('status', 1));
+            });
         });
 
         $query->when($request->search, function ($q) use ($request) {
@@ -110,8 +110,11 @@ class CoursePageController extends Controller {
         });
         $query->when($request->main_category, function ($q) use ($request) {
             $q->whereHas('category', function ($q) use ($request) {
-                $q->whereHas('parentCategory', function ($q) use ($request) {
-                    $q->where('slug', $request->main_category);
+                $q->where(function ($q) use ($request) {
+                    $q->where('slug', $request->main_category)
+                        ->orWhereHas('parentCategory', function ($parent) use ($request) {
+                            $parent->where('slug', $request->main_category);
+                        });
                 });
             });
         });
