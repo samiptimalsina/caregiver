@@ -237,7 +237,7 @@ class InstructorCourseController extends Controller {
         $course = Course::findOrFail($request->course_id);
         abort_if($course->instructor_id != userAuth()->id, 403);
         $course->capacity = $request->capacity;
-        $course->duration = $request->course_duration;
+        $course->duration = round((float) $request->course_duration * 60);
         $course->category_id = $request->category;
         $course->qna = $request->qna;
         $course->downloadable = $request->downloadable;

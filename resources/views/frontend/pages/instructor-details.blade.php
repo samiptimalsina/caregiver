@@ -251,7 +251,7 @@
                                                         <p class="author">{{ __('By') }} <a
                                                                 href="{{ route('instructor-details', ['id' => $course->instructor->id, 'slug' => Str::slug($course->instructor->name)]) }}">{{ $course->instructor->name }}</a>
                                                         </p>
-                                                        <div class="courses__item-bottom">
+                                                        <div class="courses__item-bottom instructor-course-actions">
                                                             @if (in_array($course->id, session('enrollments') ?? []))
                                                                 <div class="button">
                                                                     <a href="{{ route('student.enrolled-courses') }}"
@@ -332,6 +332,22 @@
     </section>
     <!-- instructor-details-area-end -->
 @endsection
+@push('styles')
+    <style>
+        .instructor__details-courses .instructor-course-actions {
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: flex-start;
+            gap: 14px;
+        }
+
+        .instructor__details-courses .instructor-course-actions .price {
+            max-width: 100%;
+            line-height: 1.2;
+            overflow-wrap: anywhere;
+        }
+    </style>
+@endpush
 @if (session('instructorQuickContact') && $setting->google_tagmanager_status == 'active' && $marketing_setting?->instructor_contact)
     @php
         $instructorQuickContact = session('instructorQuickContact');

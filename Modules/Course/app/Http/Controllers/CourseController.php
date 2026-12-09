@@ -280,7 +280,7 @@ class CourseController extends Controller {
         checkAdminHasPermissionAndThrowException('course.management');
         $course = Course::findOrFail($request->course_id);
         $course->capacity = $request->capacity;
-        $course->duration = $request->course_duration;
+        $course->duration = round((float) $request->course_duration * 60);
         $course->category_id = $request->category;
         $course->qna = $request->qna;
         $course->downloadable = $request->downloadable;

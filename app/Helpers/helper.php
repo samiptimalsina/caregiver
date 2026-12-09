@@ -706,7 +706,7 @@ if (!function_exists('minutesToHours')) {
 
         $hours = floor($minutesToHours / 60);
         $minutes = $minutesToHours % 60;
-        return $hours . 'h ' . ($minutes ? $minutes . 'm' : '');
+        return $hours . ' hrs' . ($minutes ? ' ' . $minutes . ' mins' : '');
     }
 }
 

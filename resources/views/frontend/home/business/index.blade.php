@@ -21,6 +21,55 @@
             background: color-mix(in srgb, var(--tg-theme-primary) 4%, #fff);
         }
 
+        .home_business .business-home-blog-section {
+            padding: 68px 0 74px;
+            background: linear-gradient(180deg, #f8f8fc 0%, #fff 100%);
+        }
+
+        .home_business .business-home-blog-section .section__title {
+            margin-bottom: 34px;
+        }
+
+        .home_business .business-home-blog-section .blog__post-item-five {
+            height: calc(100% - 30px);
+            border: 1px solid #e9e9f2;
+            border-radius: 20px;
+            box-shadow: 0 10px 28px rgba(25, 27, 64, .07);
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+
+        .home_business .business-home-blog-section .blog__post-item-five:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 34px rgba(25, 27, 64, .12);
+        }
+
+        .home_business .business-home-blog-section .blog__post-thumb-five .shine__animate-link {
+            height: 230px;
+            overflow: hidden;
+        }
+
+        .home_business .business-home-blog-section .blog__post-thumb-five img {
+            transition: transform .35s ease;
+        }
+
+        .home_business .business-home-blog-section .blog__post-item-five:hover .blog__post-thumb-five img {
+            transform: scale(1.04);
+        }
+
+        .home_business .business-home-blog-section .blog__post-content-five {
+            padding: 24px 28px 28px;
+        }
+
+        .home_business .business-home-blog-section .blog__post-content-five .title {
+            margin-bottom: 16px;
+            line-height: 1.35;
+        }
+
+        .home_business .faq__area {
+            margin-top: 0;
+            padding: 72px 0 88px;
+        }
+
         .home_business .home-gallery-heading {
             margin-bottom: 36px;
         }
@@ -140,6 +189,18 @@
             .home_business .business-home-blog-section {
                 padding-top: 36px;
                 padding-bottom: 36px;
+            }
+
+            .home_business .business-home-blog-section {
+                padding: 44px 0 52px;
+            }
+
+            .home_business .business-home-blog-section .blog__post-thumb-five .shine__animate-link {
+                height: 210px;
+            }
+
+            .home_business .faq__area {
+                padding: 48px 0 60px;
             }
 
             .home_business .home-gallery-section {

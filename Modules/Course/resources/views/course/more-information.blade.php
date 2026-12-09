@@ -39,10 +39,10 @@
                                             </div>
                                             <div class="col-md-6">
                                                 <div class="from-group">
-                                                    <label for="course_duration">{{ __('Course Duration (Minutes)') }}
+                                                    <label for="course_duration">{{ __('Course Duration (Hours)') }}
                                                         <code>*</code></label>
                                                     <input id="course_duration" name="course_duration" class="form-control"
-                                                        type="text" value="{{ $course?->duration }}">
+                                                        type="text" value="{{ $course?->duration === null ? '' : rtrim(rtrim(number_format($course->duration / 60, 4, '.', ''), '0'), '.') }}">
                                                 </div>
                                             </div>
 

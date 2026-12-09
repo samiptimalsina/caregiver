@@ -142,7 +142,7 @@
 
                                                 <div class="col-md-6">
                                                     <div class="form-group">
-                                                        <label for="price">{{ __('Price') }} <code>*</code></label>
+                                                        <label for="price">{{ __('Price') }}</label>
                                                         <input id="price" name="price" type="text"
                                                             class="form-control" value="{{ @$course?->price }}">
                                                     </div>
