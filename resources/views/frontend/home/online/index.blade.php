@@ -20,7 +20,7 @@
         <!-- features-area-end -->
     @endif
 
-    @if ($sectionSetting?->faq_section)
+    @if ($sectionSetting?->faq_section && data_get($faqSection?->global_content, 'show_on_homepage', true))
         <!-- about-area -->
         @include('frontend.home.online.sections.about-area')
         <!-- about-area-end -->

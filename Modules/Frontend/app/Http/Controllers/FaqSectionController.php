@@ -44,6 +44,7 @@ class FaqSectionController extends Controller {
             'image_two'       => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
             'video_url'       => ['nullable', 'url', 'max:2048'],
             'show_image'      => ['sometimes', 'boolean'],
+            'show_on_homepage' => ['sometimes', 'boolean'],
         ], [
             'short_title.required' => __('The short title is required'),
             'short_title.string'   => __('The short title must be a string'),
@@ -62,7 +63,7 @@ class FaqSectionController extends Controller {
         $section = Section::getByName('faq_section');
 
         // Update global content
-        $global_content = $this->updateSectionContent($section?->global_content, $request, ['show_image'], ['image', 'image_two']);
+        $global_content = $this->updateSectionContent($section?->global_content, $request, ['show_image', 'show_on_homepage'], ['image', 'image_two']);
         if ($request->has('video_url')) {
             $global_content->video_url = $request->input('video_url');
         }

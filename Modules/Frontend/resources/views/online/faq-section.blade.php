@@ -82,6 +82,15 @@
                                                 <span class="custom-switch-indicator"></span>
                                                 <span class="custom-switch-description">{{ __('Show image') }}</span>
                                             </label>
+                                            <input type="hidden" name="show_on_homepage" value="0"
+                                                {{ $code == $languages->first()->code ? '' : 'disabled' }}>
+                                            <label class="custom-switch mt-2 d-block">
+                                                <input type="checkbox" name="show_on_homepage" value="1" class="custom-switch-input"
+                                                    {{ $code == $languages->first()->code ? '' : 'disabled' }}
+                                                    @checked(data_get($faqSection?->global_content, 'show_on_homepage', true))>
+                                                <span class="custom-switch-indicator"></span>
+                                                <span class="custom-switch-description">{{ __('Show on homepage') }}</span>
+                                            </label>
                                         </div>
                                         <div class="form-group">
                                             <label for="video_url">{{ __('Video URL') }}</label>

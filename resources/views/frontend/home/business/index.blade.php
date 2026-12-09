@@ -830,6 +830,12 @@
         <!-- blog-area-end -->
     @endif
 
+    @if ($sectionSetting?->faq_section && data_get($faqSection?->global_content, 'show_on_homepage', true))
+        <!-- faq-area -->
+        @include('frontend.home.main.sections.faq-area')
+        <!-- faq-area-end -->
+    @endif
+
     @if ($homeGalleryItems->isNotEmpty())
         @include('frontend.home.business.sections.gallery-area')
     @endif
