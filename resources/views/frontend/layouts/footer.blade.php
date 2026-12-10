@@ -116,7 +116,7 @@
         line-height: 1.35;
     }
 
-    @media (max-width: 767.98px) {
+    @media (max-width: 991.98px) {
         .footer-contact-strip__grid {
             grid-template-columns: 1fr;
             gap: 16px;

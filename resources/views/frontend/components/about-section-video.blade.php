@@ -239,6 +239,18 @@
             background: #6958d6;
             color: #fff;
         }
+        @media (max-width: 991.98px) {
+            .about-video-layout .about-section-video-shell::before {
+                width: 160px;
+                height: 160px;
+                top: -24px;
+                left: -12px;
+            }
+            .about-video-layout .about-section-video-shell::after {
+                top: -40px;
+                left: 0;
+            }
+        }
         @media (max-width: 575px) {
             .about-section-video-frame,
             .about-section-video-unavailable,

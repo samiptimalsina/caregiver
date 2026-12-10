@@ -647,7 +647,9 @@
         }
 
         @media (max-width: 991px) {
-            .media-gallery-hero-art { width: 320px; transform: scale(.85); transform-origin: right center; }
+            .media-gallery-hero-inner { gap: 20px; }
+            .media-gallery-hero-copy { flex: 1 1 auto; min-width: 0; }
+            .media-gallery-hero-art { flex: 0 0 300px; width: 300px; margin-right: 0; transform: scale(.8); transform-origin: right center; }
             .media-gallery-image-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
         }
 
