@@ -120,20 +120,18 @@
                                                 @enderror
                                             </div>
                                         </div>
-                                        @if ($code == $languages->first()->code)
-                                            <div class="offset-md-2 col-md-8">
-                                                <div class="form-group">
-                                                    <label>{{ __('Cover Image') }} <code>({{ __('Recommended') }}: 800X400 PX)</code></label>
-                                                    <div id="cover-image-preview" class="image-preview">
-                                                        <label for="cover-image-upload" id="cover-image-label">{{ __('Cover Image') }}</label>
-                                                        <input type="file" name="cover_image" id="cover-image-upload" accept="image/*">
-                                                    </div>
-                                                    @error('cover_image')
-                                                        <span class="text-danger">{{ $message }}</span>
-                                                    @enderror
+                                        <div class="offset-md-2 col-md-8">
+                                            <div class="form-group">
+                                                <label>{{ __('Cover Image') }} <code>({{ __('Recommended') }}: 800X400 PX)</code></label>
+                                                <div id="cover-image-preview" class="image-preview">
+                                                    <label for="cover-image-upload" id="cover-image-label">{{ __('Cover Image') }}</label>
+                                                    <input type="file" name="cover_image" id="cover-image-upload" accept="image/*">
                                                 </div>
+                                                @error('cover_image')
+                                                    <span class="text-danger">{{ $message }}</span>
+                                                @enderror
                                             </div>
-                                        @endif
+                                        </div>
                                         <div
                                             class="col-md-8 offset-md-2 {{ $code == $languages->first()->code ? '' : 'd-none' }}">
                                             <div class="form-group">
@@ -190,6 +188,24 @@
                     'background-repeat': 'no-repeat'
                 });
             @endif
+
+            $.uploadPreview({
+                input_field: "#cover-image-upload",
+                preview_box: "#cover-image-preview",
+                label_field: "#cover-image-label",
+                label_default: "{{ __('Choose Cover Image') }}",
+                label_selected: "{{ __('Change Cover Image') }}",
+                no_label: false,
+                success_callback: null
+            });
+            @if ($subCategory->cover_image)
+                $('#cover-image-preview').css({
+                    'background-image': 'url({{ asset($subCategory->cover_image) }})',
+                    'background-size': 'cover',
+                    'background-position': 'center',
+                    'background-repeat': 'no-repeat'
+                });
+            @endif
         });
     </script>
 @endpush
@@ -214,23 +230,6 @@
                         .replace(/-+/g, "-"); // Replace multiple - with single -
                 }
 
-                $.uploadPreview({
-                    input_field: "#cover-image-upload",
-                    preview_box: "#cover-image-preview",
-                    label_field: "#cover-image-label",
-                    label_default: "{{ __('Choose Cover Image') }}",
-                    label_selected: "{{ __('Change Cover Image') }}",
-                    no_label: false,
-                    success_callback: null
-                });
-                @if ($subCategory->cover_image)
-                    $('#cover-image-preview').css({
-                        'background-image': 'url({{ asset($subCategory->cover_image) }})',
-                        'background-size': 'cover',
-                        'background-position': 'center',
-                        'background-repeat': 'no-repeat'
-                    });
-                @endif
             });
         </script>
     @endpush

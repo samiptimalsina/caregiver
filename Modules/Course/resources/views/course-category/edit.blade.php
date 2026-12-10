@@ -105,34 +105,33 @@
                                                     @enderror
                                                 </div>
                                             </div>
-                                            <div class="col-md-10 offset-md-1">
-                                                <div class="form-group">
-                                                    <label>{{ __('Icon') }} <code>({{ __('Recommended') }}: 64X64 PX)</code></label>
-                                                    <div id="icon-preview" class="image-preview">
-                                                        <label for="icon-upload"
-                                                            id="icon-label">{{ __('Icon') }}</label>
-                                                        <input type="file" name="icon" id="icon-upload" accept="image/*">
-                                                    </div>
-                                                    @error('icon')
-                                                        <span class="text-danger">{{ $message }}</span>
-                                                    @enderror
-                                                </div>
-                                            </div>
-                                            <div class="col-md-10 offset-md-1">
-                                                <div class="form-group">
-                                                    <label>{{ __('Cover Image') }} <code>({{ __('Recommended') }}: 800X400 PX)</code></label>
-                                                    <div id="cover-image-preview" class="image-preview">
-                                                        <label for="cover-image-upload"
-                                                            id="cover-image-label">{{ __('Cover Image') }}</label>
-                                                        <input type="file" name="cover_image" id="cover-image-upload">
-                                                    </div>
-                                                    @error('cover_image')
-                                                        <span class="text-danger">{{ $message }}</span>
-                                                    @enderror
-                                                </div>
-                                            </div>
-
                                         @endif
+                                        <div class="col-md-10 offset-md-1">
+                                            <div class="form-group">
+                                                <label>{{ __('Icon') }} <code>({{ __('Recommended') }}: 64X64 PX)</code></label>
+                                                <div id="icon-preview" class="image-preview">
+                                                    <label for="icon-upload"
+                                                        id="icon-label">{{ __('Icon') }}</label>
+                                                    <input type="file" name="icon" id="icon-upload" accept="image/*">
+                                                </div>
+                                                @error('icon')
+                                                    <span class="text-danger">{{ $message }}</span>
+                                                @enderror
+                                            </div>
+                                        </div>
+                                        <div class="col-md-10 offset-md-1">
+                                            <div class="form-group">
+                                                <label>{{ __('Cover Image') }} <code>({{ __('Recommended') }}: 800X400 PX)</code></label>
+                                                <div id="cover-image-preview" class="image-preview">
+                                                    <label for="cover-image-upload"
+                                                        id="cover-image-label">{{ __('Cover Image') }}</label>
+                                                    <input type="file" name="cover_image" id="cover-image-upload" accept="image/*">
+                                                </div>
+                                                @error('cover_image')
+                                                    <span class="text-danger">{{ $message }}</span>
+                                                @enderror
+                                            </div>
+                                        </div>
 
                                         <div class="col-md-10 offset-md-1 {{ $code == $languages->first()->code ? '' : 'd-none' }}">
                                             <div class="form-group">
@@ -177,10 +176,50 @@
 @endsection
 
 
+@push('js')
+    <script src="{{ asset('backend/js/jquery.uploadPreview.min.js') }}"></script>
+    <script>
+        "use strict";
+        $(function() {
+            $.uploadPreview({
+                input_field: "#icon-upload",
+                preview_box: "#icon-preview",
+                label_field: "#icon-label",
+                label_default: "{{ __('Choose Icon') }}",
+                label_selected: "{{ __('Change Icon') }}",
+                no_label: false,
+                success_callback: null
+            });
+            $('#icon-preview').css({
+                'background-image': 'url({{ asset($category->icon) }})',
+                'background-size': 'contain',
+                'background-position': 'center',
+                'background-repeat': 'no-repeat'
+            });
+
+            $.uploadPreview({
+                input_field: "#cover-image-upload",
+                preview_box: "#cover-image-preview",
+                label_field: "#cover-image-label",
+                label_default: "{{ __('Choose Cover Image') }}",
+                label_selected: "{{ __('Change Cover Image') }}",
+                no_label: false,
+                success_callback: null
+            });
+            @if ($category->cover_image)
+                $('#cover-image-preview').css({
+                    'background-image': 'url({{ asset($category->cover_image) }})',
+                    'background-size': 'cover',
+                    'background-position': 'center',
+                    'background-repeat': 'no-repeat'
+                });
+            @endif
+        });
+    </script>
+@endpush
+
 @if ($code == $languages->first()->code)
     @push('js')
-    <script src="{{ asset('backend/js/jquery.uploadPreview.min.js') }}"></script>
-
         <script>
             "use strict";
             $(function() {
@@ -198,41 +237,6 @@
                         .replace(/\s+/g, "-") // Replace spaces with -
                         .replace(/-+/g, "-"); // Replace multiple - with single -
                 }
-
-                $.uploadPreview({
-                    input_field: "#icon-upload",
-                    preview_box: "#icon-preview",
-                    label_field: "#icon-label",
-                    label_default: "{{ __('Choose Icon') }}",
-                    label_selected: "{{ __('Change Icon') }}",
-                    no_label: false,
-                    success_callback: null
-                });
-
-                $('#icon-preview').css({
-                    'background-image': 'url({{ asset($category->icon) }})',
-                    'background-size': 'contain',
-                    'background-position': 'center',
-                    'background-repeat': 'no-repeat'
-                });
-                $.uploadPreview({
-                    input_field: "#cover-image-upload",
-                    preview_box: "#cover-image-preview",
-                    label_field: "#cover-image-label",
-                    label_default: "{{ __('Choose Cover Image') }}",
-                    label_selected: "{{ __('Change Cover Image') }}",
-                    no_label: false,
-                    success_callback: null
-                });
-
-                @if ($category->cover_image)
-                    $('#cover-image-preview').css({
-                        'background-image': 'url({{ asset($category->cover_image) }})',
-                        'background-size': 'cover',
-                        'background-position': 'center',
-                        'background-repeat': 'no-repeat'
-                    });
-                @endif
             });
         </script>
     @endpush

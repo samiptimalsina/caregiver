@@ -16,7 +16,8 @@
                             @if ($service->cover_image || $service->icon)
                                 <div class="home-service-card__image">
                                     <img src="{{ asset($service->cover_image ?: $service->icon) }}"
-                                        alt="{{ $service->translation?->name ?? $service->slug }}" loading="lazy">
+                                        alt="{{ $service->translation?->name ?? $service->slug }}" loading="lazy"
+                                        class="home-service-card__image-content">
                                 </div>
                             @endif
                             <div class="home-service-card__content">
@@ -54,10 +55,10 @@
             background: #f1f3f8;
         }
 
-        .home-service-card__image img {
+        .home-service-card__image-content {
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            object-fit: contain;
         }
 
         .home-service-card__content {
