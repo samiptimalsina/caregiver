@@ -24,7 +24,7 @@
                     <div class="row">
                         @foreach ($selectedInstructors as $index => $instructor)
                             @if ($index < 4)
-                                <div class="col-sm-6">
+                                <div class="col-md-6">
                                     <div class="instructor__item">
                                         <div class="instructor__thumb">
                                             <a href="{{ route('instructor-details', $instructor->id) }}"><img
@@ -375,90 +375,226 @@
             }
         }
 
+        /* Keep every card the same layout: overrides theme's centered mobile rules */
+        .instructor-premium .instructor__item {
+            justify-content: flex-start;
+            align-items: center;
+            text-align: left;
+            flex: 1 1 auto;
+        }
+
+        .instructor-premium .instructor__item-wrap .row > [class*="col-"] {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .instructor-premium .instructor__thumb {
+            margin: 0;
+        }
+
+        .instructor-premium .instructor__content {
+            flex: 1 1 auto;
+        }
+
+        .instructor-premium .instructor__content .title a {
+            display: -webkit-box;
+            overflow: hidden;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+
+        .instructor-premium .instructor__content .designation {
+            display: -webkit-box;
+            overflow: hidden;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            line-height: 1.4;
+        }
+
+        .instructor-premium .instructor__content .avg-rating {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .instructor-premium .instructor__social .list-wrap {
+            flex-wrap: wrap;
+            justify-content: flex-start;
+        }
+
+        /* Laptop / small desktop: list goes full width under the heading */
         @media (max-width: 1199.98px) {
             .instructor-premium .instructor__content-wrap {
                 width: 100%;
                 margin-bottom: 38px;
             }
+
+            .instructor-premium .section__title .title,
+            .instructor-premium .instructor__content-wrap > p {
+                max-width: 640px;
+            }
         }
 
-        @media (max-width: 767.98px) {
-            .instructor-premium {
-                padding: 76px 0 54px;
+        /* Tablet: two columns, compact horizontal cards */
+        @media (max-width: 991.98px) {
+            .instructor-premium .instructor__item {
+                min-height: 0;
+                gap: 16px;
+                padding: 16px;
+                border-radius: 22px;
             }
 
-            .instructor-premium .instructor__item {
-                min-height: 184px;
-                gap: 15px;
-                padding: 18px 15px;
+            .instructor-premium .instructor__thumb,
+            .instructor-premium .instructor__thumb::before,
+            .instructor-premium .instructor__thumb a {
+                width: 104px;
+                height: 104px;
             }
 
             .instructor-premium .instructor__thumb {
-                width: 104px;
-                margin: 0;
+                flex: 0 0 104px;
+                align-self: center;
             }
 
-            .instructor-premium .instructor__thumb::before {
-                width: 102px;
-                height: 102px;
-            }
-
+            .instructor-premium .instructor__thumb::before,
             .instructor-premium .instructor__thumb a {
-                width: 96px;
-                height: 96px;
+                border-radius: 50%;
+            }
+
+            .instructor-premium .instructor__verified {
+                top: 0;
+                right: 0;
+                width: 26px;
+                height: 26px;
+                border: 2px solid #fff;
+                font-size: 11px;
+            }
+
+            .instructor-premium .instructor__content {
+                padding: 0;
             }
 
             .instructor-premium .instructor__content .title {
-                font-size: 18px;
+                font-size: 19px;
+            }
+
+            .instructor-premium .instructor__content .designation {
+                margin-bottom: 6px;
+                font-size: 14px;
+            }
+
+            .instructor-premium .instructor__content .avg-rating {
+                margin-bottom: 8px;
+                font-size: 14px;
             }
 
             .instructor-premium .instructor__social .list-wrap li a {
                 width: 31px;
                 height: 31px;
-                font-size: 15px;
+                font-size: 14px;
             }
         }
 
+        @media (max-width: 767.98px) {
+            .instructor-premium {
+                padding: 72px 0 50px;
+            }
+
+            .instructor-premium .instructor__item {
+                margin-bottom: 18px;
+            }
+        }
+
+        /* Mobile: single column */
         @media (max-width: 575.98px) {
             .instructor-premium {
-                padding: 64px 0 42px;
+                padding: 60px 0 40px;
             }
 
             .instructor-premium .instructor__content-wrap {
-                margin-bottom: 30px;
+                margin-bottom: 28px;
+            }
+
+            .instructor-premium .section__title .sub-title {
+                margin-bottom: 16px;
+                font-size: 14px;
             }
 
             .instructor-premium .section__title .title {
-                font-size: clamp(30px, 8vw, 38px);
+                font-size: clamp(28px, 8vw, 36px);
             }
 
             .instructor-premium .instructor__content-wrap > p {
+                margin: 18px 0 22px;
                 font-size: 16px;
             }
 
-            .instructor-premium .instructor__item {
-                min-height: 0;
+            .instructor-premium .tg-button-wrap .btn {
+                min-width: 0;
+                padding: 14px 22px;
             }
-        }
 
-        @media (max-width: 359.98px) {
             .instructor-premium .instructor__item {
-                gap: 12px;
-                padding: 15px 12px;
+                gap: 14px;
+                padding: 14px;
+                border-radius: 18px;
+            }
+
+            .instructor-premium .instructor__thumb,
+            .instructor-premium .instructor__thumb::before,
+            .instructor-premium .instructor__thumb a {
+                width: 84px;
+                height: 84px;
             }
 
             .instructor-premium .instructor__thumb {
-                width: 82px;
+                flex-basis: 84px;
             }
 
-            .instructor-premium .instructor__thumb::before {
-                width: 80px;
-                height: 80px;
+            .instructor-premium .instructor__verified {
+                width: 24px;
+                height: 24px;
+                font-size: 10px;
             }
 
+            .instructor-premium .instructor__content .title {
+                font-size: 17px;
+            }
+
+            .instructor-premium .instructor__content .designation {
+                font-size: 13px;
+            }
+
+            .instructor-premium .instructor__content .avg-rating {
+                font-size: 13px;
+            }
+        }
+
+        /* Very small phones */
+        @media (max-width: 359.98px) {
+            .instructor-premium .instructor__item {
+                gap: 12px;
+                padding: 12px;
+            }
+
+            .instructor-premium .instructor__thumb,
+            .instructor-premium .instructor__thumb::before,
             .instructor-premium .instructor__thumb a {
-                width: 76px;
-                height: 76px;
+                width: 70px;
+                height: 70px;
+            }
+
+            .instructor-premium .instructor__thumb {
+                flex-basis: 70px;
+            }
+
+            .instructor-premium .instructor__verified {
+                width: 22px;
+                height: 22px;
+            }
+
+            .instructor-premium .instructor__content .title {
+                font-size: 16px;
             }
         }
 
