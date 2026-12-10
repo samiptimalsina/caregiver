@@ -20,8 +20,7 @@
 
 @if ($videoUrl)
     <style>
-        .faq__img.faq__img-video,
-        .faq__mask-img.faq__mask-img-video {
+        .faq__img.faq__img-video {
             width: 100%;
             height: 100%;
             aspect-ratio: auto;
@@ -32,9 +31,7 @@
         }
 
         .faq__img-wrap:has(.faq__img-video),
-        .faq__mask-img:has(.about-section-video-shell),
-        .faq__area-three .faq__img-four,
-        .faq__area-three .faq__img-four .main-img {
+        .faq__mask-img:has(.about-section-video-shell) {
             height: 100%;
         }
 
@@ -42,14 +39,10 @@
         .faq__img-video .about-section-video-preview,
         .faq__mask-img-video .about-section-video-shell,
         .faq__mask-img-video .about-section-video-preview,
-        .faq__area-three .main-img .about-section-video-shell,
-        .faq__area-three .main-img .about-section-video-preview,
         .faq__img-video .about-section-video-frame,
         .faq__mask-img-video .about-section-video-frame,
-        .faq__area-three .main-img .about-section-video-frame,
         .faq__img-video .about-section-video-preview > summary,
-        .faq__mask-img-video .about-section-video-preview > summary,
-        .faq__area-three .main-img .about-section-video-preview > summary {
+        .faq__mask-img-video .about-section-video-preview > summary {
             height: 100%;
             aspect-ratio: auto;
         }
@@ -64,6 +57,53 @@
             left: auto;
             bottom: auto;
             transform: none;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .faq__mask-img-video .about-section-video-preview > summary img,
+        .faq__mask-img-video .about-section-video-frame iframe,
+        .faq__mask-img-video .about-section-video-frame video {
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .faq__area-three .faq__img-four .main-img .about-section-video-shell,
+        .faq__area-three .faq__img-four .main-img .about-section-video-preview {
+            width: 100%;
+            height: auto;
+            min-width: 0;
+        }
+
+        .faq__area-three .faq__img-four .main-img .about-section-video-frame,
+        .faq__area-three .faq__img-four .main-img .about-section-video-preview > summary {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 1.72;
+        }
+
+        .faq__area-three .faq__img-four .main-img .about-section-video-preview > summary img,
+        .faq__area-three .faq__img-four .main-img .about-section-video-frame iframe,
+        .faq__area-three .faq__img-four .main-img .about-section-video-frame video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        @media (max-width: 767.98px) {
+            .faq__img.faq__img-video,
+            .faq__img-wrap:has(.faq__img-video) {
+                height: 420px;
+                max-width: 400px;
+            }
+
+            .faq__mask-img.faq__mask-img-video {
+                width: 100%;
+                height: auto;
+                min-height: 257px;
+                aspect-ratio: 1.285;
+            }
         }
     </style>
 @endif
