@@ -17,6 +17,8 @@
     @include('frontend.layouts.styles')
     <!-- CustomCSS here -->
     @stack('styles')
+    <!-- Responsive polish: after section styles so it wins on equal specificity -->
+    <link rel="stylesheet" href="{{ asset('frontend/css/responsive.css') }}?v={{ filemtime(public_path('frontend/css/responsive.css')) }}">
     @if (cache()->get('customCode')?->css)
         <style>
             {!! cache()->get('customCode')?->css !!}

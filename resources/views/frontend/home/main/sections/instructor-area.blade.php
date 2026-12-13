@@ -11,12 +11,6 @@
                         <h2 class="title">{!! str_replace('One Place', '<span>One Place</span>', $instructorTitle) !!}</h2>
                     </div>
                     <p>{!! clean(processText($featuredInstructorSection?->translation_sub_title)) !!}</p>
-                    <div class="tg-button-wrap">
-                        <a href="{{ $featuredInstructorSection->button_url }}"
-                            class="btn arrow-btn">{{ $featuredInstructorSection?->translation_button_text }} <img
-                                src="{{ asset('frontend/img/icons/right_arrow.svg') }}" alt="img"
-                                class="injectable"></a>
-                    </div>
                 </div>
             </div>
             <div class="col-xl-8">
@@ -64,6 +58,12 @@
                             @endif
                         @endforeach
                     </div>
+                </div>
+                <div class="tg-button-wrap instructor__button-wrap">
+                    <a href="{{ $featuredInstructorSection->button_url }}"
+                        class="btn arrow-btn">{{ $featuredInstructorSection?->translation_button_text }} <img
+                            src="{{ asset('frontend/img/icons/right_arrow.svg') }}" alt="img"
+                            class="injectable"></a>
                 </div>
             </div>
         </div>
@@ -213,6 +213,12 @@
         .instructor-premium .tg-button-wrap .btn:focus-visible {
             transform: translateY(-3px);
             box-shadow: 0 16px 32px rgba(87, 81, 225, .32);
+        }
+
+        .instructor-premium .instructor__button-wrap {
+            display: flex;
+            justify-content: center;
+            margin-top: 2px;
         }
 
         .instructor-premium .instructor__item {
@@ -532,6 +538,10 @@
             .instructor-premium .tg-button-wrap .btn {
                 min-width: 0;
                 padding: 14px 22px;
+            }
+
+            .instructor-premium .instructor__button-wrap {
+                margin-top: 4px;
             }
 
             .instructor-premium .instructor__item {

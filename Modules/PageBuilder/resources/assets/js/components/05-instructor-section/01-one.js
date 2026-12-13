@@ -79,9 +79,6 @@ export default (editor,{folderName, fileName},baseUrl ) => {
                                         <h2 class="title">${this.get('title')}</h2>
                                     </div>
                                     <p>${this.get('description')}</p>
-                                    <div class="tg-button-wrap">
-                                        <a href="${this.get('btnLink')}" class="btn arrow-btn">${this.get('btnText')} <img src="${baseUrl}/frontend/img/icons/right_arrow.svg" alt="${this.get('btnText')}" class="injectable"></a>
-                                    </div>
                                 </div>
                             </div>
                             <!-- DYNAMIC_PART_START:instructor -->
@@ -90,6 +87,9 @@ export default (editor,{folderName, fileName},baseUrl ) => {
                                     <div class="row">
                                         ${generateHTML()}
                                     </div>
+                                </div>
+                                <div class="tg-button-wrap instructor__button-wrap">
+                                    <a href="${this.get('btnLink')}" class="btn arrow-btn">${this.get('btnText')} <img src="${baseUrl}/frontend/img/icons/right_arrow.svg" alt="${this.get('btnText')}" class="injectable"></a>
                                 </div>
                             </div>
                             <!-- DYNAMIC_PART_END -->

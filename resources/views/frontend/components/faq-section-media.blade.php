@@ -91,13 +91,29 @@
             object-position: center;
         }
 
-        @media (max-width: 767.98px) {
-            .faq__img.faq__img-video,
+        /* Columns stack below lg, so "height: 100%" has nothing to fill:
+           give the video its own 16:9 box instead of collapsing. */
+        @media (max-width: 991.98px) {
             .faq__img-wrap:has(.faq__img-video) {
-                height: 420px;
-                max-width: 400px;
+                height: auto;
+                max-width: none;
+                margin-bottom: 40px;
             }
 
+            .faq__img.faq__img-video {
+                height: auto;
+                max-width: none;
+                aspect-ratio: 16 / 9;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .faq__img.faq__img-video {
+                border-radius: 20px;
+            }
+        }
+
+        @media (max-width: 767.98px) {
             .faq__mask-img.faq__mask-img-video {
                 width: 100%;
                 height: auto;

@@ -1,0 +1,388 @@
+/* ==========================================================================
+   Responsive & premium polish layer
+   Loaded after every section stylesheet (incl. @push('styles')) so that
+   these rules win on equal specificity. Breakpoints follow Bootstrap 5:
+   575.98 / 767.98 / 991.98 / 1199.98 / 1399.98
+   ========================================================================== */
+
+/* ---------- Global ---------- */
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3,
+.section__title .title,
+.business-review-heading h2 {
+    text-wrap: balance;
+}
+
+p {
+    text-wrap: pretty;
+}
+
+iframe,
+video {
+    max-width: 100%;
+}
+
+:focus-visible {
+    outline: 2px solid var(--tg-theme-primary);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ---------- Header: top bar ---------- */
+@media (min-width: 768px) and (max-width: 1399.98px) {
+    .tg-header__top .row {
+        flex-wrap: nowrap;
+        align-items: center;
+    }
+
+    .tg-header__top .row > .col-lg-6 {
+        width: auto;
+        min-width: 0;
+    }
+
+    .tg-header__top .row > .col-lg-6:first-child {
+        flex: 1 1 auto;
+        overflow: hidden;
+    }
+
+    .tg-header__top .row > .col-lg-6:last-child {
+        flex: 0 0 auto;
+    }
+
+    .tg-header__top-info {
+        flex-wrap: nowrap;
+        gap: 6px 18px;
+    }
+
+    .tg-header__top-info li {
+        min-width: 0;
+        white-space: nowrap;
+    }
+
+    .tg-header__top-info li > span,
+    .tg-header__top-info li > a {
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1199.98px) {
+    /* the address is repeated in the footer; drop it to give email/phone room */
+    .tg-header__top-info li:first-child {
+        display: none;
+    }
+}
+
+/* ---------- Header: main bar (burger mode) ---------- */
+@media (max-width: 1279.98px) {
+    .tgmenu__nav > .tgmenu__action {
+        margin-left: auto;
+    }
+
+    .tg-header__area .tgmenu__nav > .mobile-nav-toggler {
+        margin-left: 14px;
+    }
+}
+
+@media (max-width: 380px) {
+    .tg-header__area .tgmenu__nav {
+        gap: 6px;
+    }
+
+    .tg-header__area .tgmenu__nav > .logo img {
+        max-width: 112px;
+    }
+
+    .tg-header__area .tgmenu__nav > .tgmenu__action .list-wrap {
+        gap: 6px;
+    }
+
+    .tg-header__area .tgmenu__nav > .mobile-nav-toggler {
+        margin-left: 8px;
+        font-size: 24px;
+    }
+}
+
+/* ---------- Mobile off-canvas menu ---------- */
+@media (max-width: 1279.98px) {
+    .tgmobile__menu .tgmobile__menu-box {
+        width: min(340px, 88vw);
+        max-width: 88vw;
+    }
+}
+
+/* ---------- Cookie consent banner ---------- */
+.wpcc-container.wpcc-float {
+    box-shadow: 0 18px 48px rgba(17, 12, 72, .28);
+}
+
+@media (max-width: 767.98px) {
+    .wpcc-container.wpcc-float,
+    .wpcc-container.wpcc-float.wpcc-left,
+    .wpcc-container.wpcc-float.wpcc-bottom {
+        right: 12px;
+        bottom: 12px;
+        left: 12px;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 12px;
+        width: auto;
+        max-width: none;
+        padding: 12px 14px;
+        border-radius: 14px;
+    }
+
+    .wpcc-container .wpcc-message {
+        flex: 1 1 auto;
+        margin: 0;
+        font-size: 12.5px;
+        line-height: 1.45;
+    }
+
+    .wpcc-container .wpcc-compliance {
+        flex: 0 0 auto;
+        margin: 0;
+    }
+
+    .wpcc-container .wpcc-btn {
+        min-width: 56px;
+        padding: 8px 14px;
+        border-radius: 8px;
+        font-size: 14px;
+    }
+}
+
+/* ---------- Hero / banner slider ---------- */
+@media (max-width: 991.98px) {
+    .slider__content .title {
+        font-size: clamp(30px, 6.4vw, 46px);
+        line-height: 1.16;
+        letter-spacing: -.01em;
+    }
+
+    .slider__content .sub-title {
+        font-size: 14px;
+        letter-spacing: .12em;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    .slider__content p {
+        font-size: 16px;
+        line-height: 1.6;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .slider__content .title {
+        font-size: clamp(28px, 8.4vw, 36px);
+    }
+
+    .slider__content .sub-title {
+        font-size: 12px;
+        letter-spacing: .1em;
+    }
+
+    .slider__content p {
+        font-size: 15px;
+    }
+}
+
+/* ---------- Section headings: fluid on small screens ---------- */
+@media (max-width: 767.98px) {
+    .section__title .title,
+    .business-review-heading h2 {
+        font-size: clamp(26px, 7.2vw, 34px);
+        line-height: 1.2;
+    }
+
+    .section__title p,
+    .business-review-heading p {
+        font-size: 15px;
+    }
+
+    .breadcrumb__area {
+        padding-top: 60px;
+        padding-bottom: 60px;
+    }
+
+    .breadcrumb__content .title {
+        font-size: 26px;
+        line-height: 1.25;
+    }
+}
+
+/* ---------- Services cards ---------- */
+@media (max-width: 767.98px) {
+    .home-service-card .home-service-image {
+        height: 150px;
+        min-height: 0;
+    }
+
+    /* no image uploaded: don't render an empty 150px block on phones */
+    .home-service-card .home-service-image:not(:has(img)) {
+        display: none;
+    }
+}
+
+/* ---------- Category cards ---------- */
+@media (max-width: 575.98px) {
+    .business-category-card .business-category-image {
+        height: 170px;
+        min-height: 0;
+    }
+}
+
+/* ---------- Instructor cards (home) ---------- */
+@media (min-width: 576px) and (max-width: 991.98px) {
+    .instructor-premium .instructor__item {
+        min-height: 0;
+        align-items: center;
+        gap: 14px;
+        padding: 14px;
+    }
+
+    .instructor-premium .instructor__thumb {
+        width: 104px;
+        height: 104px;
+        flex: 0 0 104px;
+        margin: 0;
+        align-self: center;
+    }
+
+    .instructor-premium .instructor__thumb::before,
+    .instructor-premium .instructor__thumb a {
+        width: 104px;
+        height: 104px;
+    }
+
+    .instructor-premium .instructor__thumb a {
+        border-radius: 50%;
+    }
+
+    .instructor-premium .instructor__verified {
+        top: 0;
+        right: 0;
+    }
+
+    .instructor-premium .instructor__content {
+        text-align: left;
+    }
+
+    .instructor-premium .instructor__content .title {
+        font-size: 19px;
+    }
+
+    .instructor-premium .instructor__content .designation {
+        font-size: 13px;
+        line-height: 1.4;
+    }
+}
+
+@media (max-width: 1199.98px) {
+    .instructor-premium .section__title .title {
+        max-width: none;
+        font-size: clamp(28px, 4.6vw, 40px);
+    }
+
+    .instructor-premium .instructor__content-wrap > p {
+        max-width: 640px;
+        font-size: 16px;
+    }
+}
+
+/* ---------- Course slider arrows: move below cards on touch widths ---------- */
+@media (max-width: 1199.98px) {
+    .tab-pane > .courses__nav {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        gap: 14px;
+        margin-top: 26px;
+    }
+
+    .tab-pane > .courses__nav .courses-button-prev,
+    .tab-pane > .courses__nav .courses-button-next {
+        position: static;
+        width: 44px;
+        height: 44px;
+        margin: 0;
+        transform: none;
+    }
+
+    .tab-pane > .courses__nav .courses-button-prev i {
+        display: inline-block;
+        transform: rotate(180deg);
+    }
+}
+
+/* ---------- Testimonials ---------- */
+@media (max-width: 575.98px) {
+    .business-review-heading h2 span {
+        display: inline;
+    }
+}
+
+/* ---------- Footer ---------- */
+@media (max-width: 767.98px) {
+    .footer__area .footer__widget {
+        margin-bottom: 30px;
+    }
+
+    .footer__bottom {
+        text-align: center;
+    }
+
+    .footer__bottom .copy-right-text p {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .footer__bottom-menu .list-wrap {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 6px 18px;
+    }
+
+    .footer__bottom-menu .list-wrap li {
+        margin: 0;
+        padding: 0;
+    }
+
+    .footer__bottom-menu .list-wrap li::before,
+    .footer__bottom-menu .list-wrap li::after {
+        display: none;
+    }
+}
+
+/* ---------- Forms & buttons on phones ---------- */
+@media (max-width: 575.98px) {
+    input:not([type=checkbox]):not([type=radio]),
+    select,
+    textarea {
+        font-size: 16px; /* prevents iOS zoom-on-focus */
+    }
+
+}
