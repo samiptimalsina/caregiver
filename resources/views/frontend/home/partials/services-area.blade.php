@@ -1,6 +1,16 @@
 @if ($services->isNotEmpty())
-    <section class="home-services-area" aria-label="{{ __('Our Services') }}">
+    <section class="home-services-area" aria-labelledby="home-services-title">
         <div class="container">
+            <div class="home-services-heading">
+                <div class="home-services-flourish" aria-hidden="true">
+                    <span></span>
+                    <i class="fas fa-spa"></i>
+                    <span></span>
+                </div>
+                <span class="home-services-kicker">{{ __('Our Services') }}</span>
+                <h2 id="home-services-title">{{ __('Services We Provide') }}</h2>
+            </div>
+
             <div class="row g-3">
                 @foreach ($services as $service)
                     <div class="col-lg-4 col-md-6">
@@ -26,6 +36,46 @@
         .home-services-area {
             padding: 24px 0 32px;
             background: #fff;
+        }
+
+        .home-services-heading {
+            margin: 0 auto 20px;
+            text-align: center;
+        }
+
+        .home-services-flourish {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 5px;
+            color: var(--tg-theme-primary);
+            font-size: 15px;
+        }
+
+        .home-services-flourish span {
+            width: 32px;
+            height: 2px;
+            background: color-mix(in srgb, var(--tg-theme-primary) 35%, transparent);
+            border-radius: 2px;
+        }
+
+        .home-services-kicker {
+            display: block;
+            margin-bottom: 3px;
+            color: var(--tg-theme-primary);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+        }
+
+        .home-services-heading h2 {
+            margin: 0;
+            color: var(--tg-heading-color);
+            font-size: clamp(24px, 3vw, 32px);
+            font-weight: 700;
+            line-height: 1.2;
         }
 
         .home-service-card {
