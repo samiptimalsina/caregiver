@@ -78,8 +78,6 @@
                                         data-slug="{{ $course?->slug }}">
                                         <i class="{{ $course?->favorite_by_client ? 'fas' : 'far' }} fa-heart"></i>
                                     </a>
-                                    <a href="{{ route('courses', ['category' => $course->category_id]) }}"
-                                        class="courses__item-tag-three">{{ $course->category_translation_name }}</a>
                                 </div>
                                 <div class="courses__item-content-eight">
                                     <div class="courses__review">
@@ -130,8 +128,6 @@
                                         data-slug="{{ $course?->slug }}">
                                         <i class="{{ $course?->favorite_by_client ? 'fas' : 'far' }} fa-heart"></i>
                                     </a>
-                                    <a href="{{ route('courses', ['category' => $course->category_id]) }}"
-                                        class="courses__item-tag-three">{{ $course->category_translation_name }}</a>
                                 </div>
                                 <div class="courses__item-content-eight">
                                     <div class="courses__review">
@@ -182,8 +178,6 @@
                                         data-slug="{{ $course?->slug }}">
                                         <i class="{{ $course?->favorite_by_client ? 'fas' : 'far' }} fa-heart"></i>
                                     </a>
-                                    <a href="{{ route('courses', ['category' => $course->category_id]) }}"
-                                        class="courses__item-tag-three">{{ $course->category_translation_name }}</a>
                                 </div>
                                 <div class="courses__item-content-eight">
                                     <div class="courses__review">
@@ -234,8 +228,6 @@
                                         data-slug="{{ $course?->slug }}">
                                         <i class="{{ $course?->favorite_by_client ? 'fas' : 'far' }} fa-heart"></i>
                                     </a>
-                                    <a href="{{ route('courses', ['category' => $course->category_id]) }}"
-                                        class="courses__item-tag-three">{{ $course->category_translation_name }}</a>
                                 </div>
                                 <div class="courses__item-content-eight">
                                     <div class="courses__review">
@@ -286,8 +278,6 @@
                                         data-slug="{{ $course?->slug }}">
                                         <i class="{{ $course?->favorite_by_client ? 'fas' : 'far' }} fa-heart"></i>
                                     </a>
-                                    <a href="{{ route('courses', ['category' => $course->category_id]) }}"
-                                        class="courses__item-tag-three">{{ $course->category_translation_name }}</a>
                                 </div>
                                 <div class="courses__item-content-eight">
                                     <div class="courses__review">
@@ -338,8 +328,6 @@
                                         data-slug="{{ $course?->slug }}">
                                         <i class="{{ $course?->favorite_by_client ? 'fas' : 'far' }} fa-heart"></i>
                                     </a>
-                                    <a href="{{ route('courses', ['category' => $course->category_id]) }}"
-                                        class="courses__item-tag-three">{{ $course->category_translation_name }}</a>
                                 </div>
                                 <div class="courses__item-content-eight">
                                     <div class="courses__review">

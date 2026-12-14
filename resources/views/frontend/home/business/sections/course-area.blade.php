@@ -78,7 +78,6 @@
                                 <div class="courses__item-eight shine__animate-item">
                                     <div class="courses__item-thumb-seven shine__animate-link">
                                         <a href="{{ route('course.show', $course->slug) }}"><img src="{{ asset($course->thumbnail) }}" alt="img"></a>
-                                        <a href="{{ route('courses', ['category' => $course->category_id]) }}" class="courses__item-tag-three">{{ $course->category?->translation_name }}</a>
                                     </div>
                                     <div class="courses__item-content-seven">
                                         <ul class="courses__item-meta list-wrap">
@@ -134,7 +133,6 @@
                                 <div class="courses__item-eight shine__animate-item">
                                     <div class="courses__item-thumb-seven shine__animate-link">
                                         <a href="{{ route('course.show', $course->slug) }}"><img src="{{ asset($course->thumbnail) }}" alt="img"></a>
-                                        <a href="{{ route('courses', ['category' => $course->category_id]) }}" class="courses__item-tag-three">{{ $course->category?->translation_name }}</a>
                                     </div>
                                     <div class="courses__item-content-seven">
                                         <ul class="courses__item-meta list-wrap">
@@ -190,7 +188,6 @@
                                 <div class="courses__item-eight shine__animate-item">
                                     <div class="courses__item-thumb-seven shine__animate-link">
                                         <a href="{{ route('course.show', $course->slug) }}"><img src="{{ asset($course->thumbnail) }}" alt="img"></a>
-                                        <a href="{{ route('courses', ['category' => $course->category_id]) }}" class="courses__item-tag-three">{{ $course->category?->translation_name }}</a>
                                     </div>
                                     <div class="courses__item-content-seven">
                                         <ul class="courses__item-meta list-wrap">
@@ -246,7 +243,6 @@
                                 <div class="courses__item-eight shine__animate-item">
                                     <div class="courses__item-thumb-seven shine__animate-link">
                                         <a href="{{ route('course.show', $course->slug) }}"><img src="{{ asset($course->thumbnail) }}" alt="img"></a>
-                                        <a href="{{ route('courses', ['category' => $course->category_id]) }}" class="courses__item-tag-three">{{ $course->category?->translation_name }}</a>
                                     </div>
                                     <div class="courses__item-content-seven">
                                         <ul class="courses__item-meta list-wrap">
@@ -302,7 +298,6 @@
                                 <div class="courses__item-eight shine__animate-item">
                                     <div class="courses__item-thumb-seven shine__animate-link">
                                         <a href="{{ route('course.show', $course->slug) }}"><img src="{{ asset($course->thumbnail) }}" alt="img"></a>
-                                        <a href="{{ route('courses', ['category' => $course->category_id]) }}" class="courses__item-tag-three">{{ $course->category?->translation_name }}</a>
                                     </div>
                                     <div class="courses__item-content-seven">
                                         <ul class="courses__item-meta list-wrap">
@@ -358,7 +353,6 @@
                             <div class="courses__item-eight shine__animate-item">
                                 <div class="courses__item-thumb-seven shine__animate-link">
                                     <a href="{{ route('course.show', $course->slug) }}"><img src="{{ asset($course->thumbnail) }}" alt="img"></a>
-                                    <a href="{{ route('courses', ['category' => $course->category_id]) }}" class="courses__item-tag-three">{{ $course->category?->translation_name }}</a>
                                 </div>
                                 <div class="courses__item-content-seven">
                                     <ul class="courses__item-meta list-wrap">
