@@ -4,7 +4,7 @@
             <div class="row g-3">
                 @foreach ($services as $service)
                     <div class="col-lg-4 col-md-6">
-                        <a class="home-service-card" href="{{ route('services.show', ['slug' => $service->slug]) }}">
+                        <a class="home-service-card" href="#">
                             <span class="home-service-icon" aria-hidden="true">
                                 @if ($service->icon)
                                     <img src="{{ asset($service->icon) }}" alt="" loading="lazy">
