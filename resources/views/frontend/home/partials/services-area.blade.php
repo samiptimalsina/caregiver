@@ -15,7 +15,6 @@
                             <span class="home-service-name">
                                 {{ $service->translation?->name ?? $service->slug }}
                             </span>
-                            <i class="fas fa-chevron-right home-service-arrow" aria-hidden="true"></i>
                         </a>
                     </div>
                 @endforeach
