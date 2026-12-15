@@ -338,6 +338,28 @@ video {
     }
 }
 
+@media (max-width: 767.98px) {
+    .courses-area,
+    .courses-area-two,
+    .courses-area-six {
+        padding-bottom: 56px;
+    }
+
+    .tab-pane > .courses__nav {
+        margin-top: 12px;
+    }
+
+    .courses-area-two .courses__item,
+    .home_business.courses-area-six .courses__item {
+        margin-bottom: 12px;
+    }
+
+    .courses-area-two .view__courses-btn,
+    .home_business.courses-area-six .discover-courses-btn {
+        margin-top: 10px !important;
+    }
+}
+
 /* ---------- Testimonials ---------- */
 @media (max-width: 575.98px) {
     .business-review-heading h2 span {
