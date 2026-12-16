@@ -73,13 +73,14 @@
                             </div>
 
                             <div class="form-group mb-0">
-                                <label for="hero_image">{{ __('Hero image') }}</label>
-                                <input id="hero_image" type="file" name="hero_image" class="form-control" accept="image/*">
-                                <small class="form-text text-muted">{{ __('Optional. Upload a wide image to match the reference design.') }}</small>
-                                @if (!empty($opportunities['hero_image']))
-                                    <img src="{{ asset($opportunities['hero_image']) }}" alt="{{ __('Current hero image') }}"
-                                        class="mt-2" style="max-width: 320px; max-height: 180px; object-fit: cover;">
-                                @endif
+                                <label>{{ __('Hero image') }} <code>{{ __('Recommended') }}: 1200 × 600 PX</code></label>
+                                <div id="hero-image-preview" class="image-preview international-opportunity-image-preview">
+                                    <label for="hero-image-upload" id="hero-image-label">{{ __('Choose Image') }}</label>
+                                    <input id="hero-image-upload" type="file" name="hero_image" accept="image/*">
+                                </div>
+                                <small class="form-text text-muted">
+                                    {{ __('Optional. Choose a wide image for the international opportunities banner. Click the preview to upload or change it.') }}
+                                </small>
                                 @error('hero_image') <span class="text-danger">{{ $message }}</span> @enderror
                             </div>
                         </div>
@@ -168,8 +169,78 @@
     </div>
 @endsection
 
+@push('css')
+    <style>
+        .international-opportunity-image-preview {
+            width: min(100%, 560px);
+            height: auto;
+            aspect-ratio: 2 / 1;
+            margin: 10px 0 8px !important;
+            border: 2px dashed #c9cde0;
+            border-radius: 12px;
+            background-color: #f7f8fc;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            transition: border-color .2s ease, box-shadow .2s ease;
+        }
+
+        .international-opportunity-image-preview:hover,
+        .international-opportunity-image-preview:focus-within {
+            border-color: var(--primary, #6777ef);
+            box-shadow: 0 0 0 3px rgba(103, 119, 239, .12);
+        }
+
+        .international-opportunity-image-preview input {
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .international-opportunity-image-preview label {
+            top: 50%;
+            bottom: auto;
+            left: 50%;
+            width: auto;
+            height: auto;
+            margin: 0;
+            padding: 10px 18px;
+            color: #fff;
+            background: rgba(36, 45, 80, .78);
+            border: 0;
+            border-radius: 6px;
+            font-size: 13px;
+            line-height: 1.4;
+            opacity: .95;
+            transform: translate(-50%, -50%);
+            white-space: nowrap;
+        }
+    </style>
+@endpush
+
 @push('js')
+    <script src="{{ asset('backend/js/jquery.uploadPreview.min.js') }}"></script>
     <script>
+        $(function() {
+            $.uploadPreview({
+                input_field: "#hero-image-upload",
+                preview_box: "#hero-image-preview",
+                label_field: "#hero-image-label",
+                label_default: "{{ __('Choose Image') }}",
+                label_selected: "{{ __('Change Image') }}",
+                no_label: false
+            });
+
+            @if (!empty($opportunities['hero_image']))
+                $('#hero-image-preview').css({
+                    'background-image': 'url({{ asset($opportunities['hero_image']) }})',
+                    'background-size': 'cover',
+                    'background-position': 'center',
+                    'background-repeat': 'no-repeat'
+                });
+            @endif
+        });
+
         (() => {
             const list = document.getElementById('country-cards');
             const template = document.getElementById('country-card-template');
