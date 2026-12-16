@@ -1,4 +1,4 @@
-import{t as e}from"./registerComponent-C1crfR76.js";import{t}from"./default-avatar-DwxZd2sf.js";var n=new URL(`instructor-A9atjAIq.webp`,import.meta.url).href,r=(e=4)=>{let n=``;for(let r=0;r<e;r++)n+=`
+import{t as e}from"./registerComponent-vPl6l5lM.js";import{t}from"./default-avatar-CnpWT7kH.js";var n=``+new URL(`instructor-A9atjAIq.webp`,import.meta.url).href,r=(e=4)=>{let n=``;for(let r=0;r<e;r++)n+=`
             <div class="col-sm-6">
                 <div class="instructor__item">
                     <div class="instructor__thumb">
@@ -32,9 +32,6 @@ import{t as e}from"./registerComponent-C1crfR76.js";import{t}from"./default-avat
                                         <h2 class="title">${this.get(`title`)}</h2>
                                     </div>
                                     <p>${this.get(`description`)}</p>
-                                    <div class="tg-button-wrap">
-                                        <a href="${this.get(`btnLink`)}" class="btn arrow-btn">${this.get(`btnText`)} <img src="${o}/frontend/img/icons/right_arrow.svg" alt="${this.get(`btnText`)}" class="injectable"></a>
-                                    </div>
                                 </div>
                             </div>
                             <!-- DYNAMIC_PART_START:instructor -->
@@ -43,6 +40,9 @@ import{t as e}from"./registerComponent-C1crfR76.js";import{t}from"./default-avat
                                     <div class="row">
                                         ${r()}
                                     </div>
+                                </div>
+                                <div class="tg-button-wrap instructor__button-wrap">
+                                    <a href="${this.get(`btnLink`)}" class="btn arrow-btn">${this.get(`btnText`)} <img src="${o}/frontend/img/icons/right_arrow.svg" alt="${this.get(`btnText`)}" class="injectable"></a>
                                 </div>
                             </div>
                             <!-- DYNAMIC_PART_END -->

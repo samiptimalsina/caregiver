@@ -14,12 +14,12 @@
       "assets/become_student-DlNbOxgQ.webp"
     ]
   },
-  "_brand07-DcXUHnHa.js": {
-    "file": "assets/brand07-DcXUHnHa.js",
+  "_brand07-BONyxPZu.js": {
+    "file": "assets/brand07-BONyxPZu.js",
     "name": "brand07",
     "assets": [
       "assets/brand01-CwNdXQBj.png",
-      "assets/brand07-DnyqUmHK.png",
+      "assets/brand02-DnyqUmHK.png",
       "assets/brand03-D9ROZUwb.png",
       "assets/brand04-DqqyZ_qa.png",
       "assets/brand05-B_Smml_r.png",
@@ -140,7 +140,7 @@
     "src": "resources/assets/images/brand/brand01.png"
   },
   "resources/assets/images/brand/brand02.png": {
-    "file": "assets/brand07-DnyqUmHK.png",
+    "file": "assets/brand02-DnyqUmHK.png",
     "src": "resources/assets/images/brand/brand02.png"
   },
   "resources/assets/images/brand/brand03.png": {
@@ -160,7 +160,7 @@
     "src": "resources/assets/images/brand/brand06.png"
   },
   "resources/assets/images/brand/brand07.png": {
-    "file": "assets/brand07-DnyqUmHK.png",
+    "file": "assets/brand02-DnyqUmHK.png",
     "src": "resources/assets/images/brand/brand02.png"
   },
   "resources/assets/images/icons/brand_star.svg": {
@@ -788,7 +788,7 @@
     "src": "resources/assets/images/sections/trending-category.webp"
   },
   "resources/assets/js/app.js": {
-    "file": "assets/app-AS2qNFjC.js",
+    "file": "assets/app-Lb_kToT1.js",
     "name": "app",
     "src": "resources/assets/js/app.js",
     "isEntry": true,
@@ -864,6 +864,7 @@
       "resources/assets/js/components/14-join-us-section/03-three.js",
       "resources/assets/js/components/14-join-us-section/04-four.js",
       "resources/assets/js/components/15-contact-form/01-one.js",
+      "resources/assets/js/components/16-career-section/job-posts.js",
       "resources/assets/js/components/basic/column-1.js",
       "resources/assets/js/components/basic/column-2.js",
       "resources/assets/js/components/basic/column-3.js",
@@ -917,12 +918,12 @@
     ]
   },
   "resources/assets/js/components/01-hero-section/kitchen.js": {
-    "file": "assets/kitchen-C3o3yZVI.js",
+    "file": "assets/kitchen-Bm0zDzgp.js",
     "name": "kitchen",
     "src": "resources/assets/js/components/01-hero-section/kitchen.js",
     "isDynamicEntry": true,
     "imports": [
-      "_brand07-DcXUHnHa.js",
+      "_brand07-BONyxPZu.js",
       "_student_grp-C3uvedIu.js",
       "_registerComponent-vPl6l5lM.js"
     ],
@@ -1224,7 +1225,7 @@
     ]
   },
   "resources/assets/js/components/04-course-section/03-three.js": {
-    "file": "assets/03-three-CSk3JMnh.js",
+    "file": "assets/03-three-Couq-saE.js",
     "name": "03-three",
     "src": "resources/assets/js/components/04-course-section/03-three.js",
     "isDynamicEntry": true,
@@ -1292,7 +1293,7 @@
     ]
   },
   "resources/assets/js/components/05-instructor-section/01-one.js": {
-    "file": "assets/01-one-BqCQf-TF.js",
+    "file": "assets/01-one-CLV1a60z.js",
     "name": "01-one",
     "src": "resources/assets/js/components/05-instructor-section/01-one.js",
     "isDynamicEntry": true,
@@ -1686,12 +1687,12 @@
     ]
   },
   "resources/assets/js/components/11-brand-section/01-one.js": {
-    "file": "assets/01-one-DllFdPk6.js",
+    "file": "assets/01-one-CpCt4FDY.js",
     "name": "01-one",
     "src": "resources/assets/js/components/11-brand-section/01-one.js",
     "isDynamicEntry": true,
     "imports": [
-      "_brand07-DcXUHnHa.js",
+      "_brand07-BONyxPZu.js",
       "_brand_star-DIBYIcSK.js",
       "_registerComponent-vPl6l5lM.js"
     ],
@@ -1700,12 +1701,12 @@
     ]
   },
   "resources/assets/js/components/11-brand-section/02-two.js": {
-    "file": "assets/02-two-C97atk4V.js",
+    "file": "assets/02-two-CC8F40Uu.js",
     "name": "02-two",
     "src": "resources/assets/js/components/11-brand-section/02-two.js",
     "isDynamicEntry": true,
     "imports": [
-      "_brand07-DcXUHnHa.js",
+      "_brand07-BONyxPZu.js",
       "_registerComponent-vPl6l5lM.js"
     ],
     "assets": [
@@ -1713,12 +1714,12 @@
     ]
   },
   "resources/assets/js/components/11-brand-section/03-three.js": {
-    "file": "assets/03-three-KeCo-3o_.js",
+    "file": "assets/03-three-DDXNqWfX.js",
     "name": "03-three",
     "src": "resources/assets/js/components/11-brand-section/03-three.js",
     "isDynamicEntry": true,
     "imports": [
-      "_brand07-DcXUHnHa.js",
+      "_brand07-BONyxPZu.js",
       "_brand_star-DIBYIcSK.js",
       "_registerComponent-vPl6l5lM.js"
     ],
@@ -1847,8 +1848,17 @@
       "assets/contact-form-C17-__sF.webp"
     ]
   },
+  "resources/assets/js/components/16-career-section/job-posts.js": {
+    "file": "assets/job-posts-DQ6R2a86.js",
+    "name": "job-posts",
+    "src": "resources/assets/js/components/16-career-section/job-posts.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_registerComponent-vPl6l5lM.js"
+    ]
+  },
   "resources/assets/js/components/basic/column-1.js": {
-    "file": "assets/column-1-DslTqIxR.js",
+    "file": "assets/column-1-BR0hEP1o.js",
     "name": "column-1",
     "src": "resources/assets/js/components/basic/column-1.js",
     "isDynamicEntry": true,
@@ -1857,7 +1867,7 @@
     ]
   },
   "resources/assets/js/components/basic/column-2.js": {
-    "file": "assets/column-2-CLu57y7o.js",
+    "file": "assets/column-2-CSNhJpR5.js",
     "name": "column-2",
     "src": "resources/assets/js/components/basic/column-2.js",
     "isDynamicEntry": true,
@@ -1866,7 +1876,7 @@
     ]
   },
   "resources/assets/js/components/basic/column-3.js": {
-    "file": "assets/column-3-DK332z7U.js",
+    "file": "assets/column-3-Dnak-WIf.js",
     "name": "column-3",
     "src": "resources/assets/js/components/basic/column-3.js",
     "isDynamicEntry": true,
@@ -1875,7 +1885,7 @@
     ]
   },
   "resources/assets/js/components/basic/container.js": {
-    "file": "assets/container-8-FL2EWF.js",
+    "file": "assets/container-5yyWAfBB.js",
     "name": "container",
     "src": "resources/assets/js/components/basic/container.js",
     "isDynamicEntry": true,
@@ -1884,7 +1894,7 @@
     ]
   },
   "resources/assets/js/components/basic/heading.js": {
-    "file": "assets/heading-Z1GHcjd6.js",
+    "file": "assets/heading-egd3XrHf.js",
     "name": "heading",
     "src": "resources/assets/js/components/basic/heading.js",
     "isDynamicEntry": true,
@@ -1893,7 +1903,7 @@
     ]
   },
   "resources/assets/js/components/basic/list.js": {
-    "file": "assets/list-aE34j4aV.js",
+    "file": "assets/list-Dr0sieVf.js",
     "name": "list",
     "src": "resources/assets/js/components/basic/list.js",
     "isDynamicEntry": true,
@@ -1902,7 +1912,7 @@
     ]
   },
   "resources/assets/js/components/basic/row.js": {
-    "file": "assets/row-CHLAS3yA.js",
+    "file": "assets/row-OkTtwgJl.js",
     "name": "row",
     "src": "resources/assets/js/components/basic/row.js",
     "isDynamicEntry": true,
@@ -1911,7 +1921,7 @@
     ]
   },
   "resources/assets/js/components/basic/section.js": {
-    "file": "assets/section-Bhx4x5We.js",
+    "file": "assets/section-BbEDiL-W.js",
     "name": "section",
     "src": "resources/assets/js/components/basic/section.js",
     "isDynamicEntry": true,
@@ -1920,7 +1930,7 @@
     ]
   },
   "resources/assets/js/components/basic/text-tag.js": {
-    "file": "assets/text-tag-Cyr1JOeW.js",
+    "file": "assets/text-tag-DU0h4k_g.js",
     "name": "text-tag",
     "src": "resources/assets/js/components/basic/text-tag.js",
     "isDynamicEntry": true,
