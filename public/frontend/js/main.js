@@ -528,13 +528,14 @@
 
     document.querySelectorAll('.premium-brand-swiper').forEach(function (premiumBrandSlider) {
         var premiumBrandCount = Number(premiumBrandSlider.dataset.brandCount);
-        var premiumBrandSlidesPerView = premiumBrandCount < 4 ? premiumBrandCount : 4;
+        var premiumBrandSlidesPerView = Math.max(1, Math.min(premiumBrandCount - 1, 4));
         var premiumBrandOptions = {
             slidesPerView: premiumBrandSlidesPerView,
             spaceBetween: 20,
             speed: 650,
             loop: premiumBrandCount > 4,
-            autoplay: premiumBrandCount > 4 ? {
+            rewind: premiumBrandCount <= 4,
+            autoplay: premiumBrandCount > 1 ? {
                 delay: 3200,
                 disableOnInteraction: false,
                 pauseOnMouseEnter: true,
@@ -545,7 +546,7 @@
                     spaceBetween: 14,
                 },
                 576: {
-                    slidesPerView: Math.min(premiumBrandCount, 2),
+                    slidesPerView: Math.min(premiumBrandSlidesPerView, 2),
                     spaceBetween: 16,
                 },
                 992: {

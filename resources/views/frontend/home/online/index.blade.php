@@ -14,6 +14,10 @@
         <!-- banner-area-end -->
     @endif
 
+    @if ($sectionSetting?->services_section)
+        @include('frontend.home.partials.services-area')
+    @endif
+
     @if ($sectionSetting?->our_features_section)
         <!-- features-area -->
         @include('frontend.home.online.sections.features-area')
