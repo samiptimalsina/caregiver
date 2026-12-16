@@ -339,6 +339,11 @@
                             <button class="testimonial-button-next"><i class="flaticon-arrow-right"></i></button>
                         </div>
                     </div>
+                    @include('frontend.partials.google-review-button', [
+                        'url' => 'https://search.google.com/local/reviews?placeid=ChIJRbpnVeYZ6zkRjC5BXLdM54Y',
+                        'label' => __('View All Testimonials'),
+                        'iconClass' => 'fab fa-google',
+                    ])
                 </div>
             </div>
         </div>
