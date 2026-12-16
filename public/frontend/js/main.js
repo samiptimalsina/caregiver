@@ -533,8 +533,7 @@
             slidesPerView: premiumBrandSlidesPerView,
             spaceBetween: 20,
             speed: 650,
-            loop: premiumBrandCount > 4,
-            rewind: premiumBrandCount <= 4,
+            loop: premiumBrandCount > 1,
             autoplay: premiumBrandCount > 1 ? {
                 delay: 3200,
                 disableOnInteraction: false,
