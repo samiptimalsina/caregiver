@@ -27,6 +27,7 @@ use Modules\Faq\app\Helper\FaqHelper;
 use Modules\Frontend\app\Helper\FeaturedInstructorHelper;
 use Modules\Frontend\app\Helper\SectionHelper;
 use Modules\Frontend\app\Models\GalleryItem;
+use Modules\Frontend\app\Models\InternationalOpportunitySection;
 use Modules\Frontend\app\Models\Service;
 use Modules\GlobalSetting\app\Models\EmailTemplate;
 use Modules\Location\app\Models\City;
@@ -61,6 +62,10 @@ class HomePageController extends Controller {
             ->with('translation')
             ->orderBy('id')
             ->get();
+        $data['internationalOpportunities'] = array_replace(
+            InternationalOpportunitySection::DEFAULT_CONTENT,
+            InternationalOpportunitySection::first()?->content ?? [],
+        );
         $data['certificates'] = certificates();
 
         $featuredInstructorSection = FeaturedInstructorHelper::getAll();

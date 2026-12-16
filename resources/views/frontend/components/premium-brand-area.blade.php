@@ -283,5 +283,43 @@
         .premium-brand-card--certificate .premium-brand-logo { width: 58px; height: 58px; }
     }
 </style>
+@push('scripts')
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.premium-brand-swiper').forEach((container) => {
+                const count = Number(container.dataset.brandCount || 0);
+                if (count < 2) {
+                    return;
+                }
+
+                const section = container.closest('.premium-brand-area');
+                const previous = section.querySelector('.premium-brand-prev');
+                const next = section.querySelector('.premium-brand-next');
+
+                new Swiper(container, {
+                    slidesPerView: 1.2,
+                    spaceBetween: 14,
+                    speed: 650,
+                    loop: count > 4,
+                    rewind: count <= 4,
+                    autoplay: {
+                        delay: 6000,
+                        disableOnInteraction: false,
+                        pauseOnMouseEnter: true,
+                    },
+                    navigation: previous && next ? {
+                        prevEl: previous,
+                        nextEl: next,
+                    } : undefined,
+                    breakpoints: {
+                        576: { slidesPerView: 2, spaceBetween: 16 },
+                        768: { slidesPerView: 3, spaceBetween: 18 },
+                        1200: { slidesPerView: 4, spaceBetween: 20 },
+                    },
+                });
+            });
+        });
+    </script>
+@endpush
 @endonce
 @endif

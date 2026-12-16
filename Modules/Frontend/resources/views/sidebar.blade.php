@@ -15,6 +15,7 @@
                 'admin.featured-instructor-section.*',
                 'admin.gallery.*',
                 'admin.services.*',
+                'admin.international-opportunities.*',
             ],
             'active',
         ) }}">
@@ -24,6 +25,11 @@
         <ul class="dropdown-menu">
             <li class="{{ isRoute('admin.services.*', 'active') }}">
                 <a class="nav-link" href="{{ route('admin.services.index') }}">{{ __('Services') }}</a>
+            </li>
+            <li class="{{ isRoute('admin.international-opportunities.*', 'active') }}">
+                <a class="nav-link" href="{{ route('admin.international-opportunities.index') }}">
+                    {{ __('International Opportunities') }}
+                </a>
             </li>
             <li class="{{ isRoute('admin.gallery.*', 'active') }}">
                 <a class="nav-link" href="{{ route('admin.gallery.index') }}">{{ __('Media Gallery') }}</a>

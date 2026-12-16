@@ -117,6 +117,8 @@ if (!function_exists('SectionSetting')) {
                 [
                     'hero_section' => 1,
                     'top_category_section' => 1,
+                    'services_section' => 1,
+                    'international_opportunities_section' => 1,
                     'brands_section' => 1,
                     'about_section' => 1,
                     'featured_course_section' => 1,

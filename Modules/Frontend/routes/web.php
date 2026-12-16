@@ -14,10 +14,15 @@ use Modules\Frontend\app\Http\Controllers\OurFeaturesSectionController;
 use Modules\Frontend\app\Http\Controllers\FeaturedCourseSectionController;
 use Modules\Frontend\app\Http\Controllers\GalleryController;
 use Modules\Frontend\app\Http\Controllers\ServiceController;
+use Modules\Frontend\app\Http\Controllers\InternationalOpportunitySectionController;
 
 
 Route::group(['middleware' => 'auth:admin', 'prefix' => 'admin', 'as' => 'admin.'], function () {
     Route::resource('services', ServiceController::class)->except(['show']);
+    Route::get('international-opportunities', [InternationalOpportunitySectionController::class, 'index'])
+        ->name('international-opportunities.index');
+    Route::put('international-opportunities', [InternationalOpportunitySectionController::class, 'update'])
+        ->name('international-opportunities.update');
     Route::resource('gallery', GalleryController::class)->except(['show']);
     Route::get('hero-section', [HeroSectionController::class, 'index'])->name('hero-section.index');
     Route::put('hero-section', [HeroSectionController::class, 'update'])->name('hero-section.update');

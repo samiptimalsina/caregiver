@@ -16,11 +16,14 @@
         @include('frontend.home.university.sections.features-area')
         <!-- features-area-end -->
     @endif
-    @if ($sectionSetting?->top_category_section)
+    @if ($sectionSetting?->services_section)
         @include('frontend.home.partials.services-area')
-        @if ($trendingCategories->isNotEmpty())
-            @include('frontend.home.university.sections.category-area')
-        @endif
+    @endif
+    @if ($sectionSetting?->international_opportunities_section)
+        @include('frontend.home.partials.international-opportunities-area')
+    @endif
+    @if ($sectionSetting?->top_category_section && $trendingCategories->isNotEmpty())
+        @include('frontend.home.university.sections.category-area')
     @endif
     @if ($sectionSetting?->about_section)
         <!-- about-area -->

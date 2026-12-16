@@ -32,6 +32,8 @@ class SectionSettingController extends Controller
             [
                 'hero_section' => $request->has('hero_section'),
                 'top_category_section' => $request->has('top_category_section'),
+                'services_section' => $request->has('services_section'),
+                'international_opportunities_section' => $request->has('international_opportunities_section'),
                 'brands_section' => $request->has('brands_section'),
                 'about_section' => $request->has('about_section'),
                 'featured_course_section' => $request->has('featured_course_section'),
