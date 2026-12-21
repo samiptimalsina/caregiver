@@ -110,23 +110,69 @@
                                                     value="{{ $card['flag'] ?? '' }}" placeholder="🇬🇧">
                                                 @error("country_cards.$index.flag") <span class="text-danger">{{ $message }}</span> @enderror
                                             </div>
-                                            <div class="col-md-4 form-group">
+                                            <div class="col-md-2 form-group">
+                                                <label>{{ __('Country code') }}</label>
+                                                <input name="country_cards[{{ $index }}][code]" class="form-control" maxlength="10"
+                                                    value="{{ $card['code'] ?? '' }}" placeholder="GB">
+                                            </div>
+                                            <div class="col-md-3 form-group">
                                                 <label>{{ __('Country') }}</label>
                                                 <input name="country_cards[{{ $index }}][name]" class="form-control" maxlength="100" required
                                                     value="{{ $card['name'] ?? '' }}">
                                                 @error("country_cards.$index.name") <span class="text-danger">{{ $message }}</span> @enderror
                                             </div>
-                                            <div class="col-md-6 form-group">
-                                                <label>{{ __('Opportunity description') }}</label>
-                                                <input name="country_cards[{{ $index }}][description]" class="form-control" maxlength="255" required
-                                                    value="{{ $card['description'] ?? '' }}">
-                                                @error("country_cards.$index.description") <span class="text-danger">{{ $message }}</span> @enderror
+                                            <div class="col-md-2 form-group">
+                                                <label>{{ __('Courses') }}</label>
+                                                <input name="country_cards[{{ $index }}][courses_count]" type="number" min="1" max="99" class="form-control"
+                                                    value="{{ $card['courses_count'] ?? 1 }}">
+                                            </div>
+                                            <div class="col-md-3 form-group">
+                                                <label>{{ __('Course / program') }}</label>
+                                                <input name="country_cards[{{ $index }}][course_name]" class="form-control" maxlength="255"
+                                                    value="{{ $card['course_name'] ?? '' }}">
+                                            </div>
+                                            <div class="col-md-4 form-group">
+                                                <label>{{ __('Salary / income') }}</label>
+                                                <input name="country_cards[{{ $index }}][salary]" class="form-control" maxlength="255"
+                                                    value="{{ $card['salary'] ?? '' }}">
+                                            </div>
+                                            <div class="col-md-4 form-group">
+                                                <label>{{ __('Local income') }}</label>
+                                                <input name="country_cards[{{ $index }}][local_income]" class="form-control" maxlength="255"
+                                                    value="{{ $card['local_income'] ?? '' }}">
+                                            </div>
+                                            <div class="col-md-4 form-group">
+                                                <label>{{ __('Visa / pathway') }}</label>
+                                                <input name="country_cards[{{ $index }}][pathway]" class="form-control" maxlength="255"
+                                                    value="{{ $card['pathway'] ?? '' }}">
                                             </div>
                                             <div class="col-12 form-group mb-0">
                                                 <label>{{ __('Card link (optional)') }}</label>
                                                 <input name="country_cards[{{ $index }}][url]" class="form-control" maxlength="255"
                                                     value="{{ $card['url'] ?? '' }}" placeholder="#career-destinations">
                                                 @error("country_cards.$index.url") <span class="text-danger">{{ $message }}</span> @enderror
+                                            </div>
+                                            <div class="col-12 form-group mb-0">
+                                                <label>{{ __('Custom fields') }}</label>
+                                                <div class="custom-fields">
+                                                    @foreach ($card['custom_fields'] ?? [] as $fieldIndex => $field)
+                                                        <div class="row custom-field mb-2">
+                                                            <div class="col-md-5">
+                                                                <input name="country_cards[{{ $index }}][custom_fields][{{ $fieldIndex }}][label]" class="form-control"
+                                                                    maxlength="100" value="{{ $field['label'] ?? '' }}" placeholder="{{ __('Field label') }}">
+                                                            </div>
+                                                            <div class="col-md-5">
+                                                                <input name="country_cards[{{ $index }}][custom_fields][{{ $fieldIndex }}][value]" class="form-control"
+                                                                    maxlength="255" value="{{ $field['value'] ?? '' }}" placeholder="{{ __('Field value') }}">
+                                                            </div>
+                                                            <div class="col-md-2">
+                                                                <button type="button" class="btn btn-danger remove-custom-field">{{ __('Remove') }}</button>
+                                                            </div>
+                                                        </div>
+                                                    @endforeach
+                                                </div>
+                                                <button type="button" class="btn btn-outline-primary btn-sm add-custom-field"
+                                                    data-card-index="{{ $index }}">{{ __('Add Custom Field') }}</button>
                                             </div>
                                         </div>
                                     </div>
@@ -144,18 +190,59 @@
                                             <label>{{ __('Flag') }}</label>
                                             <input name="country_cards[__INDEX__][flag]" class="form-control" maxlength="16" required placeholder="🇬🇧">
                                         </div>
-                                        <div class="col-md-4 form-group">
+                                        <div class="col-md-2 form-group">
+                                            <label>{{ __('Country code') }}</label>
+                                            <input name="country_cards[__INDEX__][code]" class="form-control" maxlength="10" placeholder="GB">
+                                        </div>
+                                        <div class="col-md-3 form-group">
                                             <label>{{ __('Country') }}</label>
                                             <input name="country_cards[__INDEX__][name]" class="form-control" maxlength="100" required>
                                         </div>
-                                        <div class="col-md-6 form-group">
-                                            <label>{{ __('Opportunity description') }}</label>
-                                            <input name="country_cards[__INDEX__][description]" class="form-control" maxlength="255" required>
+                                        <div class="col-md-2 form-group">
+                                            <label>{{ __('Courses') }}</label>
+                                            <input name="country_cards[__INDEX__][courses_count]" type="number" min="1" max="99" class="form-control" value="1">
+                                        </div>
+                                        <div class="col-md-3 form-group">
+                                            <label>{{ __('Course / program') }}</label>
+                                            <input name="country_cards[__INDEX__][course_name]" class="form-control" maxlength="255">
+                                        </div>
+                                        <div class="col-md-4 form-group">
+                                            <label>{{ __('Salary / income') }}</label>
+                                            <input name="country_cards[__INDEX__][salary]" class="form-control" maxlength="255">
+                                        </div>
+                                        <div class="col-md-4 form-group">
+                                            <label>{{ __('Local income') }}</label>
+                                            <input name="country_cards[__INDEX__][local_income]" class="form-control" maxlength="255">
+                                        </div>
+                                        <div class="col-md-4 form-group">
+                                            <label>{{ __('Visa / pathway') }}</label>
+                                            <input name="country_cards[__INDEX__][pathway]" class="form-control" maxlength="255">
                                         </div>
                                         <div class="col-12 form-group mb-0">
                                             <label>{{ __('Card link (optional)') }}</label>
                                             <input name="country_cards[__INDEX__][url]" class="form-control" maxlength="255" placeholder="#career-destinations">
                                         </div>
+                                        <div class="col-12 form-group mb-0">
+                                            <label>{{ __('Custom fields') }}</label>
+                                            <div class="custom-fields"></div>
+                                            <button type="button" class="btn btn-outline-primary btn-sm add-custom-field"
+                                                data-card-index="__INDEX__">{{ __('Add Custom Field') }}</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </template>
+                            <template id="custom-field-template">
+                                <div class="row custom-field mb-2">
+                                    <div class="col-md-5">
+                                        <input name="country_cards[__CARD_INDEX__][custom_fields][__FIELD_INDEX__][label]" class="form-control"
+                                            maxlength="100" placeholder="{{ __('Field label') }}">
+                                    </div>
+                                    <div class="col-md-5">
+                                        <input name="country_cards[__CARD_INDEX__][custom_fields][__FIELD_INDEX__][value]" class="form-control"
+                                            maxlength="255" placeholder="{{ __('Field value') }}">
+                                    </div>
+                                    <div class="col-md-2">
+                                        <button type="button" class="btn btn-danger remove-custom-field">{{ __('Remove') }}</button>
                                     </div>
                                 </div>
                             </template>
@@ -244,6 +331,7 @@
         (() => {
             const list = document.getElementById('country-cards');
             const template = document.getElementById('country-card-template');
+            const customFieldTemplate = document.getElementById('custom-field-template');
             const addButton = document.getElementById('add-country-card');
 
             addButton.addEventListener('click', () => {
@@ -256,12 +344,37 @@
                 card.querySelectorAll('[name]').forEach((input) => {
                     input.name = input.name.replace('__INDEX__', index);
                 });
+                card.querySelectorAll('[data-card-index]').forEach((element) => {
+                    element.dataset.cardIndex = index;
+                });
                 list.append(card);
             });
 
             list.addEventListener('click', (event) => {
                 if (event.target.closest('.remove-country-card')) {
                     event.target.closest('.country-card').remove();
+                }
+
+                if (event.target.closest('.remove-custom-field')) {
+                    event.target.closest('.custom-field').remove();
+                }
+
+                const addFieldButton = event.target.closest('.add-custom-field');
+                if (addFieldButton) {
+                    const card = addFieldButton.closest('.country-card');
+                    const customFields = card.querySelector('.custom-fields');
+                    if (customFields.querySelectorAll('.custom-field').length >= 10) {
+                        return;
+                    }
+
+                    const fieldIndex = Date.now();
+                    const customField = customFieldTemplate.content.cloneNode(true);
+                    customField.querySelectorAll('[name]').forEach((input) => {
+                        input.name = input.name
+                            .replace('__CARD_INDEX__', addFieldButton.dataset.cardIndex)
+                            .replace('__FIELD_INDEX__', fieldIndex);
+                    });
+                    customFields.append(customField);
                 }
             });
         })();

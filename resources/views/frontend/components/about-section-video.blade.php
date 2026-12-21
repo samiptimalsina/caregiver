@@ -43,7 +43,7 @@
 @endphp
 
 @if ($embedUrl || $videoFileUrl)
-    <div class="about-section-video-shell">
+    <div class="about-section-video-shell{{ !empty($portraitVideo) ? ' about-section-video-shell--portrait' : '' }}">
         @if ($embedUrl && !empty($videoPosterUrl))
             <details class="about-section-video-preview">
                 <summary aria-label="{{ __('Play Nirvan Training Center video') }}">

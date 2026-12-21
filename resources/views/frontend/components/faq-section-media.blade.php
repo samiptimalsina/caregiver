@@ -3,6 +3,7 @@
     $image = data_get($faqSection, 'global_content.image');
     $showImage = data_get($faqSection, 'global_content.show_image', true);
     $videoPosterUrl = $showImage && $image ? asset($image) : null;
+    $isPortraitVideoUrl = preg_match('~(?:youtube(?:-nocookie)?\.com/shorts/|tiktok\.com/|instagram\.com/(?:reel|reels)/)~i', $videoUrl ?? '') === 1;
 
     if ($showImage && !$videoPosterUrl && ($youtubeVideoId = \Modules\Frontend\app\Models\GalleryItem::youtubeVideoId($videoUrl))) {
         $videoPosterUrl = "https://img.youtube.com/vi/{$youtubeVideoId}/hqdefault.jpg";
@@ -13,6 +14,7 @@
     @include('frontend.components.about-section-video', [
         'videoUrl' => $videoUrl,
         'videoPosterUrl' => $videoPosterUrl,
+        'portraitVideo' => $isPortraitVideoUrl,
     ])
 @elseif ($showImage && $image)
     <img src="{{ asset($image) }}" alt="{{ __('FAQ section image') }}">
@@ -91,6 +93,23 @@
             object-position: center;
         }
 
+        .faq__img-video:has(.about-section-video-shell--portrait),
+        .faq__img-video:has(.about-section-video-frame--portrait),
+        .faq__mask-img-video:has(.about-section-video-shell--portrait),
+        .faq__mask-img-video:has(.about-section-video-frame--portrait) {
+            aspect-ratio: 9 / 16;
+        }
+
+        .faq__img-video .about-section-video-shell--portrait .about-section-video-frame,
+        .faq__img-video .about-section-video-shell--portrait .about-section-video-preview > summary,
+        .faq__mask-img-video .about-section-video-shell--portrait .about-section-video-frame,
+        .faq__mask-img-video .about-section-video-shell--portrait .about-section-video-preview > summary,
+        .faq__img-video .about-section-video-frame--portrait,
+        .faq__mask-img-video .about-section-video-frame--portrait {
+            height: auto;
+            aspect-ratio: 9 / 16;
+        }
+
         /* Columns stack below lg, so "height: 100%" has nothing to fill:
            give the video its own 16:9 box instead of collapsing. */
         @media (max-width: 991.98px) {
@@ -104,6 +123,13 @@
                 height: auto;
                 max-width: none;
                 aspect-ratio: 16 / 9;
+            }
+
+            .faq__img.faq__img-video:has(.about-section-video-shell--portrait),
+            .faq__img.faq__img-video:has(.about-section-video-frame--portrait) {
+                width: min(100%, calc(65svh * 9 / 16));
+                margin-inline: auto;
+                aspect-ratio: 9 / 16;
             }
         }
 
@@ -120,6 +146,31 @@
                 min-height: 257px;
                 aspect-ratio: 1.285;
             }
+
+            .faq__mask-img.faq__mask-img-video:has(.about-section-video-shell--portrait),
+            .faq__mask-img.faq__mask-img-video:has(.about-section-video-frame--portrait) {
+                width: min(100%, calc(65svh * 9 / 16));
+                min-height: 0;
+                margin-inline: auto;
+                aspect-ratio: 9 / 16;
+            }
         }
     </style>
+
+    <script>
+        document.querySelectorAll('.faq__img-video video, .faq__mask-img-video video').forEach((video) => {
+            const updateVideoOrientation = () => {
+                video.closest('.about-section-video-frame')?.classList.toggle(
+                    'about-section-video-frame--portrait',
+                    video.videoHeight > video.videoWidth
+                );
+            };
+
+            if (video.readyState >= 1) {
+                updateVideoOrientation();
+            } else {
+                video.addEventListener('loadedmetadata', updateVideoOrientation, { once: true });
+            }
+        });
+    </script>
 @endif

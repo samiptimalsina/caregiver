@@ -39,9 +39,18 @@ class InternationalOpportunitySectionController extends Controller
             'hero_image' => ['nullable', 'image', 'max:5120'],
             'country_cards' => ['required', 'array', 'min:1', 'max:8'],
             'country_cards.*.flag' => ['required', 'string', 'max:16'],
+            'country_cards.*.code' => ['nullable', 'string', 'max:10'],
             'country_cards.*.name' => ['required', 'string', 'max:100'],
-            'country_cards.*.description' => ['required', 'string', 'max:255'],
+            'country_cards.*.courses_count' => ['nullable', 'integer', 'min:1', 'max:99'],
+            'country_cards.*.course_name' => ['nullable', 'string', 'max:255'],
+            'country_cards.*.salary' => ['nullable', 'string', 'max:255'],
+            'country_cards.*.local_income' => ['nullable', 'string', 'max:255'],
+            'country_cards.*.pathway' => ['nullable', 'string', 'max:255'],
+            'country_cards.*.description' => ['nullable', 'string', 'max:255'],
             'country_cards.*.url' => ['nullable', 'string', 'max:255', 'regex:/^(https?:\\/\\/|\\/|#)/i'],
+            'country_cards.*.custom_fields' => ['nullable', 'array', 'max:10'],
+            'country_cards.*.custom_fields.*.label' => ['nullable', 'string', 'max:100'],
+            'country_cards.*.custom_fields.*.value' => ['nullable', 'string', 'max:255'],
         ]);
 
         $section = InternationalOpportunitySection::firstOrNew(['id' => 1]);
