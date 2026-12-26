@@ -846,20 +846,7 @@
         @include('frontend.home.business.sections.brand-area')
         <!-- brand-area-end -->
     @endif
-    @if ($sectionSetting?->services_section)
-        @include('frontend.home.partials.services-area')
-    @endif
-    @if ($sectionSetting?->international_opportunities_section)
-        @include('frontend.home.partials.international-opportunities-area')
-    @endif
-    @if ($sectionSetting?->top_category_section && $trendingCategories->isNotEmpty())
-        @include('frontend.home.business.sections.category-area')
-    @endif
-    @if ($sectionSetting?->our_features_section)
-        <!-- features-area -->
-        @include('frontend.home.business.sections.features-area')
-        <!-- features-area-end -->
-    @endif
+
     @if ($sectionSetting?->about_section)
         <!-- about-area -->
         @include('frontend.home.business.sections.about-area')
@@ -870,22 +857,11 @@
         @include('frontend.home.business.sections.course-area')
         <!-- course-area-end -->
     @endif
-
-    @if ($sectionSetting?->featured_instructor_section && $featuredInstructorSection?->show_on_homepage)
-        <!-- instructor-area -->
-        @include('frontend.home.business.sections.instructor-area')
-        <!-- instructor-area-end -->
+    @if ($sectionSetting?->services_section)
+        @include('frontend.home.partials.services-area')
     @endif
-    @if ($sectionSetting?->news_letter_section)
-        <!-- newsletter-area -->
-        @include('frontend.home.business.sections.newsletter-area')
-        <!-- newsletter-area-end -->
-    @endif
-
-    @if ($sectionSetting?->latest_blog_section)
-        <!-- blog-area -->
-        @include('frontend.home.business.sections.blog-area')
-        <!-- blog-area-end -->
+    @if ($sectionSetting?->international_opportunities_section)
+        @include('frontend.home.partials.international-opportunities-area')
     @endif
 
     @if ($homeGalleryItems->isNotEmpty())
@@ -904,5 +880,17 @@
         <!-- faq-area -->
         @include('frontend.home.main.sections.faq-area')
         <!-- faq-area-end -->
+    @endif
+
+    @if ($sectionSetting?->featured_instructor_section && $featuredInstructorSection?->show_on_homepage)
+        <!-- instructor-area -->
+        @include('frontend.home.business.sections.instructor-area')
+        <!-- instructor-area-end -->
+    @endif
+
+    @if ($sectionSetting?->latest_blog_section)
+        <!-- blog-area -->
+        @include('frontend.home.business.sections.blog-area')
+        <!-- blog-area-end -->
     @endif
 @endsection
