@@ -24,8 +24,8 @@
     <style>
         .faq__img.faq__img-video {
             width: 100%;
-            height: 100%;
-            aspect-ratio: auto;
+            height: auto;
+            aspect-ratio: 16 / 9;
             overflow: hidden;
             border-radius: 28px;
             background: #000;
@@ -34,22 +34,28 @@
 
         .faq__img-wrap:has(.faq__img-video),
         .faq__mask-img:has(.about-section-video-shell) {
-            height: 100%;
+            height: auto;
         }
 
         .faq__img-video .about-section-video-shell,
         .faq__img-video .about-section-video-preview,
         .faq__mask-img-video .about-section-video-shell,
-        .faq__mask-img-video .about-section-video-preview,
+        .faq__mask-img-video .about-section-video-preview {
+            height: auto;
+            aspect-ratio: 16 / 9;
+        }
+
         .faq__img-video .about-section-video-frame,
         .faq__mask-img-video .about-section-video-frame,
         .faq__img-video .about-section-video-preview > summary,
         .faq__mask-img-video .about-section-video-preview > summary {
-            height: 100%;
-            aspect-ratio: auto;
+            height: auto;
+            aspect-ratio: 16 / 9;
         }
 
         .faq__mask-img.faq__mask-img-video {
+            height: auto;
+            aspect-ratio: 16 / 9;
             -webkit-mask-image: none;
             mask-image: none;
         }
@@ -100,10 +106,22 @@
             aspect-ratio: 9 / 16;
         }
 
+        .faq__img-video .about-section-video-shell--portrait,
+        .faq__mask-img-video .about-section-video-shell--portrait,
+        .faq__img-video .about-section-video-shell:has(.about-section-video-frame--portrait),
+        .faq__mask-img-video .about-section-video-shell:has(.about-section-video-frame--portrait),
+        .faq__img-video .about-section-video-preview:has(.about-section-video-frame--portrait),
+        .faq__mask-img-video .about-section-video-preview:has(.about-section-video-frame--portrait) {
+            height: auto;
+            aspect-ratio: 9 / 16;
+        }
+
         .faq__img-video .about-section-video-shell--portrait .about-section-video-frame,
         .faq__img-video .about-section-video-shell--portrait .about-section-video-preview > summary,
         .faq__mask-img-video .about-section-video-shell--portrait .about-section-video-frame,
         .faq__mask-img-video .about-section-video-shell--portrait .about-section-video-preview > summary,
+        .faq__img-video .about-section-video-shell:has(.about-section-video-frame--portrait) .about-section-video-frame,
+        .faq__mask-img-video .about-section-video-shell:has(.about-section-video-frame--portrait) .about-section-video-frame,
         .faq__img-video .about-section-video-frame--portrait,
         .faq__mask-img-video .about-section-video-frame--portrait {
             height: auto;
@@ -143,14 +161,12 @@
             .faq__mask-img.faq__mask-img-video {
                 width: 100%;
                 height: auto;
-                min-height: 257px;
-                aspect-ratio: 1.285;
+                aspect-ratio: 16 / 9;
             }
 
             .faq__mask-img.faq__mask-img-video:has(.about-section-video-shell--portrait),
             .faq__mask-img.faq__mask-img-video:has(.about-section-video-frame--portrait) {
                 width: min(100%, calc(65svh * 9 / 16));
-                min-height: 0;
                 margin-inline: auto;
                 aspect-ratio: 9 / 16;
             }
