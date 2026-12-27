@@ -67,6 +67,7 @@
         min-height: 150px;
         padding: 18px 18px 16px;
         color: #172033;
+        font-size: var(--tg-body-font-size);
         background: #fff;
         border: 1px solid #ececef;
         border-radius: 12px;
@@ -110,7 +111,7 @@
     .international-opportunity-code {
         margin-bottom: 8px;
         color: #152033;
-        font-size: 18px;
+        font-size: 1em;
         font-weight: 500;
         line-height: 1;
     }
@@ -118,7 +119,7 @@
     .international-opportunity-country strong {
         overflow: hidden;
         color: #152033;
-        font-size: 16px;
+        font-size: 1em;
         line-height: 1.25;
         text-overflow: ellipsis;
         white-space: nowrap;
@@ -134,7 +135,7 @@
         color: var(--tg-theme-primary);
         background: color-mix(in srgb, var(--tg-theme-primary) 10%, transparent);
         border-radius: 999px;
-        font-size: 11px;
+        font-size: .75em;
         font-weight: 700;
         white-space: nowrap;
     }
@@ -147,7 +148,7 @@
         margin-top: 12px;
         padding-left: 0;
         color: #667085;
-        font-size: 11px;
+        font-size: .875em;
         line-height: 1.38;
     }
 
