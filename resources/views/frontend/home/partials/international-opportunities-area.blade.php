@@ -1,13 +1,61 @@
-<section class="international-opportunities" id="career-destinations" aria-label="{{ $internationalOpportunities['title'] }}">
+@php
+    $opportunityUrl = static function ($url) {
+        if (!$url) {
+            return '#';
+        }
+
+        if (str_starts_with($url, '#') || str_starts_with($url, '/')) {
+            return $url;
+        }
+
+        return preg_match('/^https?:\/\//i', $url) ? $url : url($url);
+    };
+@endphp
+
+<section class="international-opportunities" aria-labelledby="international-opportunities-title">
     <div class="container">
-        <div class="international-opportunities-destinations">
+        <div class="international-opportunities-hero">
+            <div class="international-opportunities-copy">
+                @if (!empty($internationalOpportunities['kicker']))
+                    <span class="international-opportunities-kicker">{{ $internationalOpportunities['kicker'] }}</span>
+                @endif
+                <h2 id="international-opportunities-title">{{ $internationalOpportunities['title'] }}</h2>
+                @if (!empty($internationalOpportunities['description']))
+                    <p>{{ $internationalOpportunities['description'] }}</p>
+                @endif
+                <div class="international-opportunities-actions">
+                    @if (!empty($internationalOpportunities['primary_button_text']))
+                        <a class="international-opportunities-primary"
+                            href="{{ $opportunityUrl($internationalOpportunities['primary_button_url']) }}">
+                            {{ $internationalOpportunities['primary_button_text'] }}
+                            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    @endif
+                    @if (!empty($internationalOpportunities['secondary_button_text']))
+                        <a class="international-opportunities-secondary"
+                            href="{{ $opportunityUrl($internationalOpportunities['secondary_button_url']) }}">
+                            {{ $internationalOpportunities['secondary_button_text'] }}
+                        </a>
+                    @endif
+                </div>
+            </div>
+
+            <div class="international-opportunities-visual">
+                @if (!empty($internationalOpportunities['hero_image']))
+                    <img src="{{ asset($internationalOpportunities['hero_image']) }}"
+                        alt="{{ $internationalOpportunities['title'] }}" loading="lazy">
+                @endif
+            </div>
+        </div>
+
+        <div class="international-opportunities-destinations" id="career-destinations">
             @foreach ($internationalOpportunities['country_cards'] as $destination)
                 @php
-                    $url = $destination['url'] ?? '#';
+                    $url = $opportunityUrl($destination['url'] ?? '#');
                     $isExternal = preg_match('/^https?:\/\//i', $url);
                 @endphp
                 <a class="international-opportunity-card"
-                    href="{{ $url ?: '#' }}"
+                    href="{{ $url }}"
                     @if ($isExternal) target="_blank" rel="noopener noreferrer" @endif>
                     <div class="international-opportunity-card-main">
                         <span class="international-opportunity-flag" aria-hidden="true">{{ $destination['flag'] ?? '' }}</span>
@@ -53,6 +101,97 @@
     .international-opportunities {
         padding: 10px 0 18px;
         background: #fff;
+    }
+
+    .international-opportunities-hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(320px, .95fr);
+        align-items: center;
+        gap: 24px;
+        min-height: 270px;
+        padding: 12px 10px 24px;
+    }
+
+    .international-opportunities-copy {
+        max-width: 570px;
+    }
+
+    .international-opportunities-kicker {
+        display: inline-flex;
+        align-items: center;
+        margin-bottom: 12px;
+        color: var(--tg-theme-primary);
+        font-size: var(--tg-body-font-size);
+        font-weight: 700;
+    }
+
+    .international-opportunities-copy h2 {
+        margin: 0 0 10px;
+        color: var(--tg-heading-color);
+        font-size: clamp(29px, 3.4vw, 42px);
+        line-height: 1.08;
+    }
+
+    .international-opportunities-copy p {
+        max-width: 500px;
+        margin: 0;
+        color: var(--tg-body-color);
+        font-size: var(--tg-body-font-size);
+        line-height: 1.5;
+    }
+
+    .international-opportunities-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 16px;
+    }
+
+    .international-opportunities-primary,
+    .international-opportunities-secondary {
+        display: inline-flex;
+        min-height: 40px;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 9px 16px;
+        border-radius: 999px;
+        font-size: var(--tg-body-font-size);
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .international-opportunities-primary {
+        color: #fff;
+        background: var(--tg-theme-primary);
+    }
+
+    .international-opportunities-secondary {
+        color: var(--tg-theme-primary);
+        background: #fff;
+        border: 1px solid var(--tg-theme-primary);
+    }
+
+    .international-opportunities-primary:hover,
+    .international-opportunities-secondary:hover {
+        color: var(--tg-theme-primary);
+    }
+
+    .international-opportunities-primary:hover {
+        color: #fff;
+    }
+
+    .international-opportunities-visual {
+        display: grid;
+        min-height: 245px;
+        place-items: center;
+        overflow: hidden;
+    }
+
+    .international-opportunities-visual img {
+        width: 100%;
+        max-height: 300px;
+        object-fit: contain;
     }
 
     .international-opportunities-destinations {
@@ -173,6 +312,10 @@
     @media (max-width: 991px) {
         .international-opportunities-destinations {
             grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .international-opportunities-hero {
+            grid-template-columns: 1fr;
         }
     }
 
