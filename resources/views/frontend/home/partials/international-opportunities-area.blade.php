@@ -222,8 +222,8 @@
         display: block;
         width: 100%;
         height: 100%;
-        object-fit: cover;
-        object-position: right bottom;
+        object-fit: contain;
+        /* object-position: right bottom; */
     }
 
     .international-opportunities-copy {
