@@ -20,6 +20,7 @@ use Modules\GlobalSetting\database\seeders\GlobalSettingInfoSeeder;
 use Modules\PageBuilder\database\seeders\PageBuilderDatabaseSeeder;
 use Modules\BasicPayment\database\seeders\BasicPaymentDatabaseSeeder;
 use Modules\Frontend\database\seeders\FeaturedInstructorSectionSeeder;
+use Modules\Frontend\database\seeders\InternationalOpportunitySectionSeeder;
 use Modules\InstructorRequest\database\seeders\InstructorRequestSeeder;
 use Modules\CertificateBuilder\database\seeders\CertificateBuilderSeeder;
 use Modules\CertificateBuilder\database\seeders\CertificateBuilderItemSeeder;
@@ -54,6 +55,7 @@ class DatabaseSeeder extends Seeder
             InstructorRequestSeeder::class,
             BadgeSeeder::class,
             NirvanCaregiverContentSeeder::class,
+            InternationalOpportunitySectionSeeder::class,
         ]);
     }
 }

@@ -63,14 +63,14 @@
 
     .international-opportunity-card {
         display: grid;
-        grid-template-columns: 72px minmax(0, 1fr);
-        min-height: 130px;
-        padding: 20px 18px 14px;
+        grid-template-columns: minmax(0, 1fr);
+        min-height: 150px;
+        padding: 18px 18px 16px;
         color: #172033;
         background: #fff;
         border: 1px solid #ececef;
-        border-radius: 8px;
-        box-shadow: 0 2px 7px rgba(17, 24, 39, .13);
+        border-radius: 12px;
+        box-shadow: 0 2px 5px rgba(17, 24, 39, .08);
         text-decoration: none;
         transition: transform .18s ease, box-shadow .18s ease;
     }
@@ -88,87 +88,85 @@
     }
 
     .international-opportunity-card-main {
-        display: contents;
+        display: grid;
+        grid-column: 1 / -1;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: start;
+        gap: 8px;
     }
 
     .international-opportunity-flag {
-        display: grid;
-        width: 58px;
-        height: 58px;
-        grid-row: 1;
-        align-items: center;
-        justify-items: center;
-        overflow: hidden;
-        background: #fff;
-        border-radius: 50%;
-        font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
-        font-size: 38px;
-        line-height: 1;
+        display: none;
     }
 
     .international-opportunity-country {
         display: grid;
-        grid-column: 2;
+        grid-column: 1;
         grid-row: 1;
         align-content: start;
         min-width: 0;
     }
 
     .international-opportunity-code {
-        color: #3327a3;
-        font-size: 14px;
-        font-weight: 800;
-        line-height: 1.2;
+        margin-bottom: 8px;
+        color: #152033;
+        font-size: 18px;
+        font-weight: 500;
+        line-height: 1;
     }
 
     .international-opportunity-country strong {
         overflow: hidden;
         color: #152033;
-        font-size: 18px;
-        line-height: 1.2;
+        font-size: 16px;
+        line-height: 1.25;
         text-overflow: ellipsis;
         white-space: nowrap;
     }
 
     .international-opportunity-course-count {
-        grid-column: 3;
+        grid-column: 2;
         grid-row: 1;
         align-self: start;
         justify-self: end;
         margin-top: -2px;
-        padding: 4px 8px;
-        color: #19a271;
-        background: #eaf9f3;
-        border-radius: 12px;
+        padding: 3px 8px;
+        color: var(--tg-theme-primary);
+        background: color-mix(in srgb, var(--tg-theme-primary) 10%, transparent);
+        border-radius: 999px;
         font-size: 11px;
         font-weight: 700;
         white-space: nowrap;
     }
 
-    .international-opportunity-card-main {
-        grid-column: 1 / -1;
-        grid-template-columns: 72px minmax(0, 1fr) auto;
-    }
-
     .international-opportunity-card-details {
         display: flex;
-        grid-column: 2;
-        grid-row: 2;
+        grid-column: 1 / -1;
         flex-direction: column;
-        gap: 2px;
-        margin-top: 0;
+        gap: 3px;
+        margin-top: 12px;
         padding-left: 0;
         color: #667085;
-        font-size: 12px;
+        font-size: 11px;
         line-height: 1.38;
     }
 
     .international-opportunity-card-details .international-opportunity-positive {
-        color: #0878c9;
+        color: var(--tg-theme-primary);
     }
 
     .international-opportunity-card-details .international-opportunity-local {
-        color: #0878c9;
+        color: var(--tg-theme-primary);
+    }
+
+    .international-opportunity-card-details > span:last-child:not(.international-opportunity-positive):not(.international-opportunity-local) {
+        align-self: flex-start;
+        margin-top: 4px;
+        padding: 3px 8px;
+        background: #f7f7fa;
+        border: 1px solid #ececef;
+        border-radius: 999px;
+        white-space: normal;
     }
 
     @media (max-width: 991px) {
