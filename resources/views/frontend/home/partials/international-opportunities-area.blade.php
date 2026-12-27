@@ -100,9 +100,7 @@
         justify-items: center;
         overflow: hidden;
         background: #fff;
-        border: 1px solid #ececef;
         border-radius: 50%;
-        box-shadow: 0 2px 5px rgba(17, 24, 39, .12);
         font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
         font-size: 38px;
         line-height: 1;
@@ -126,7 +124,7 @@
     .international-opportunity-country strong {
         overflow: hidden;
         color: #152033;
-        font-size: 15px;
+        font-size: 18px;
         line-height: 1.2;
         text-overflow: ellipsis;
         white-space: nowrap;
@@ -142,7 +140,7 @@
         color: #19a271;
         background: #eaf9f3;
         border-radius: 12px;
-        font-size: 10px;
+        font-size: 11px;
         font-weight: 700;
         white-space: nowrap;
     }
@@ -161,7 +159,7 @@
         margin-top: 0;
         padding-left: 0;
         color: #667085;
-        font-size: 11px;
+        font-size: 12px;
         line-height: 1.38;
     }
 
